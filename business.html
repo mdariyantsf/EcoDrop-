@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F4FBF8">
+<title>Business & Impact Hub | EcoDrop</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#F4FBF8;
+  color:#16352D;
+  line-height:1.6;
+}
+
+header{
+  background:#fff;
+  padding:12px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+
+.top{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+
+.top a,.tabs a{
+  text-decoration:none;
+  color:#0A6B49;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:4px;
+}
+
+.tabs a{
+  padding:10px 14px;
+  border-radius:20px;
+  background:#DFF5EA;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.tabs .active{
+  background:#0A6B49;
+  color:#fff;
+}
+
+.hero{
+  text-align:center;
+  padding:48px 20px;
+  background:linear-gradient(135deg,#C9F4DF,#EEFDF6);
+}
+
+.hero h1{
+  font-size:clamp(27px,5vw,36px);
+  margin:10px 0;
+}
+
+.hero p{
+  font-size:17px;
+  line-height:1.7;
+  max-width:760px;
+  margin:auto;
+}
+
+.wrap{
+  max-width:960px;
+  margin:auto;
+  padding:18px;
+}
+
+.card{
+  background:#fff;
+  border-radius:22px;
+  padding:22px;
+  margin:18px 0;
+  box-shadow:0 5px 18px rgba(0,0,0,.055);
+}
+
+h2{
+  font-size:23px;
+  color:#0A6B49;
+  margin-bottom:15px;
+}
+
+h3{font-size:17px}
+
+p{line-height:1.7}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.box{
+  padding:17px;
+  border-radius:16px;
+  line-height:1.7;
+}
+
+.green{background:#DCFCE7}
+.blue{background:#DBEAFE}
+.yellow{background:#FEF3C7}
+.red{background:#FEE2E2}
+
+.flow{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  text-align:center;
+}
+
+.flow div{
+  background:#E8F6EF;
+  padding:14px 6px;
+  border-radius:12px;
+  font-weight:bold;
+  font-size:13px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-top:16px;
+}
+
+input,select{
+  width:100%;
+  padding:14px;
+  border:1px solid #D5EBDD;
+  border-radius:12px;
+  font-size:16px;
+  margin-top:6px;
+  background:#fff;
+  color:#16352D;
+}
+
+input:focus,select:focus{
+  outline:2px solid #0A6B49;
+  border-color:#0A6B49;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  background:#0A6B49;
+  color:#fff;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:18px;
+  cursor:pointer;
+}
+
+button:focus-visible,a:focus-visible{
+  outline:3px solid #F59E0B;
+  outline-offset:3px;
+}
+
+.secondary{
+  background:#64748B;
+}
+
+.metric{
+  background:#F8FFFB;
+  border:1px solid #D7F0E3;
+  border-radius:17px;
+  padding:18px;
+  text-align:center;
+  min-width:0;
+}
+
+.metric h3{
+  font-size:14px;
+  color:#456;
+}
+
+.metric h2{
+  font-size:25px;
+  margin-top:8px;
+  overflow-wrap:anywhere;
+}
+
+.small{
+  font-size:13px;
+  color:#56786C;
+  margin-top:5px;
+}
+
+.notice{
+  background:#FFF7DF;
+  border-left:5px solid #D69E22;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+  font-size:14px;
+}
+
+.info{
+  background:#EFF8F3;
+  padding:15px;
+  border-radius:12px;
+  margin-top:12px;
+  font-size:14px;
+}
+
+.status{
+  margin-top:14px;
+  padding:13px;
+  border-radius:12px;
+  display:none;
+  font-size:14px;
+}
+
+.status.error{
+  display:block;
+  background:#FEE2E2;
+  color:#991B1B;
+}
+
+.status.success{
+  display:block;
+  background:#DCFCE7;
+  color:#166534;
+}
+
+.chart{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+.chart-label{
+  font-size:10px;
+  fill:#56786C;
+}
+
+.partner{
+  background:#F1F8F4;
+  border:1px dashed #9ABBA8;
+  border-radius:14px;
+  padding:16px;
+  text-align:center;
+}
+
+.timeline{
+  border-left:3px solid #0A6B49;
+  padding-left:18px;
+  margin-left:8px;
+}
+
+.step{
+  padding:12px;
+  margin:12px 0;
+  background:#F1F8F4;
+  border-radius:10px;
+}
+
+.step h3{
+  color:#0A6B49;
+  margin-bottom:5px;
+}
+
+ul{
+  padding-left:20px;
+  line-height:1.9;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#56786C;
+  font-size:13px;
+}
+
+@media(max-width:600px){
+  .wrap{padding:10px}
+  .card{padding:16px}
+  .grid{gap:9px}
+  .box{padding:12px}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .flow div:last-child{grid-column:span 2}
+  .top{justify-content:center}
+  .metric{padding:12px 6px}
+  .metric h2{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <a href="index.html">🏠 Home</a>
+    <a href="explore.html">🌍 Explore</a>
+    <a href="founder.html">👤 Founder</a>
+  </div>
+
+  <nav class="tabs" aria-label="EcoDrop navigation">
+    <a href="climate.html">Knowledge</a>
+    <a href="ai.html">AI Lab</a>
+    <a href="map.html">Map</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="simulator.html">Simulator</a>
+    <a href="game.html">Game</a>
+    <a class="active" href="business.html" aria-current="page">Business</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>United Nations SDG 13</div>
+  <h1>Business & Impact Hub</h1>
+  <p>
+    Transform waste management into community participation,
+    circular economy opportunities and measurable environmental action.
+  </p>
+</section>
+
+<main class="wrap">
+
+<!-- HOW TO USE -->
+
+<section class="card">
+  <h2>📖 How to Use</h2>
+
+  <div class="grid">
+    <div class="box green">
+      <b>1. Enter Data</b><br>
+      Add plastic, e-waste and community participation figures.
+    </div>
+
+    <div class="box blue">
+      <b>2. Calculate</b><br>
+      Generate an illustrative impact estimate.
+    </div>
+
+    <div class="box yellow">
+      <b>3. Understand</b><br>
+      Explore simulated rewards and estimated material value.
+    </div>
+
+    <div class="box red">
+      <b>4. Plan Growth</b><br>
+      Explore EcoDrop's potential business and expansion model.
+    </div>
+  </div>
+</section>
+
+<!-- CIRCULAR ECONOMY -->
+
+<section class="card">
+  <h2>♻ Circular Economy Flow</h2>
+
+  <div class="flow">
+    <div>📥<br>Collect</div>
+    <div>🔍<br>Sort</div>
+    <div>♻️<br>Recycle</div>
+    <div>🪙<br>EcoCoin</div>
+    <div>🎁<br>Rewards</div>
+  </div>
+
+  <div class="info">
+    <b>How it works:</b>
+    Community members submit recyclable materials.
+    Materials are sorted and transferred to suitable recycling partners.
+    A future EcoDrop reward system could recognize verified participation.
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+
+<section class="card">
+  <h2>🌍 Problems We Address</h2>
+
+  <div class="grid">
+    <div class="box red">
+      <b>E-Waste</b><br>
+      Improper disposal can release hazardous substances
+      and contaminate the environment.
+    </div>
+
+    <div class="box yellow">
+      <b>Plastic Waste</b><br>
+      Mismanaged plastic waste can pollute rivers,
+      land and marine ecosystems.
+    </div>
+
+    <div class="box blue">
+      <b>Low Awareness</b><br>
+      Communities may lack accessible recycling
+      information and collection opportunities.
+    </div>
+
+    <div class="box green">
+      <b>Climate Challenge</b><br>
+      Better material recovery can reduce demand
+      for some virgin resources and associated emissions.
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="card">
+  <h2>🧮 Interactive Impact Estimator</h2>
+
+  <p>
+    Enter hypothetical or recorded collection data.
+    The calculator provides educational estimates,
+    not verified environmental measurements.
+  </p>
+
+  <label for="country">Country / Currency</label>
+  <select id="country">
+    <option value="BDT">Bangladesh — BDT</option>
+    <option value="GBP">United Kingdom — GBP</option>
+    <option value="USD">United States — USD</option>
+    <option value="CAD">Canada — CAD</option>
+    <option value="JPY">Japan — JPY</option>
+    <option value="INR">India — INR</option>
+    <option value="AUD">Australia — AUD</option>
+    <option value="EUR">Germany / France — EUR</option>
+    <option value="SGD">Singapore — SGD</option>
+  </select>
+
+  <label for="plasticInput">Plastic Collected (kg)</label>
+  <input id="plasticInput" type="number"
+    min="0" max="1000000" step="0.1"
+    placeholder="Example: 25">
+
+  <label for="ewasteInput">E-Waste Collected (kg)</label>
+  <input id="ewasteInput" type="number"
+    min="0" max="1000000" step="0.1"
+    placeholder="Example: 8">
+
+  <label for="peopleInput">Community Participants</label>
+  <input id="peopleInput" type="number"
+    min="0" max="1000000" step="1"
+    placeholder="Example: 40">
+
+  <button type="button" id="calculateBtn">
+    Calculate Impact Estimate
+  </button>
+
+  <button type="button" class="secondary" id="clearBtn">
+    Reset Calculator
+  </button>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <div class="notice">
+    <b>Scientific note:</b>
+    This demonstration uses configurable illustrative assumptions.
+    It does not calculate verified CO₂ reductions or actual market prices.
+    Real results require material-specific data, local market information,
+    transport and processing data, and a documented methodology.
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="card">
+  <h2>📊 Impact Estimation Dashboard</h2>
+
+  <div class="grid">
+
+    <div class="metric">
+      <h3>Illustrative CO₂ Impact</h3>
+      <h2 id="co2Result">—</h2>
+      <div class="small">kg CO₂-equivalent estimate</div>
+    </div>
+
+    <div class="metric">
+      <h3>Simulated EcoCoins</h3>
+      <h2 id="coinResult">—</h2>
+      <div class="small">Non-monetary reward points</div>
+    </div>
+
+    <div class="metric">
+      <h3>Estimated Material Value</h3>
+      <h2 id="revenueResult">—</h2>
+      <div class="small">Illustrative value, not actual revenue</div>
+    </div>
+
+    <div class="metric">
+      <h3>Participation Level</h3>
+      <h2 id="impactResult">—</h2>
+      <div class="small">Based on entered collection data</div>
+    </div>
+
+  </div>
+
+  <p id="impactText" style="margin-top:18px;line-height:1.8">
+    Enter your collection data to see an illustrative estimate.
+  </p>
+</section>
+
+<!-- BUSINESS MODEL -->
+
+<section class="card">
+  <h2>💰 Sustainable Revenue Model</h2>
+
+  <div class="grid">
+
+    <div class="box green">
+      <b>Recycling Partners</b><br>
+      Potential income from properly sorted and recovered materials.
+    </div>
+
+    <div class="box blue">
+      <b>EcoCoin Marketplace</b><br>
+      A proposed reward system where verified participation
+      could unlock community benefits.
+    </div>
+
+    <div class="box yellow">
+      <b>School Programs</b><br>
+      Environmental education and recycling awareness initiatives.
+    </div>
+
+    <div class="box red">
+      <b>CSR & Municipalities</b><br>
+      Potential partnerships for community projects and
+      waste-management initiatives.
+    </div>
+
+  </div>
+
+  <div class="notice">
+    These are proposed revenue and sustainability pathways.
+    EcoDrop does not currently claim to have active commercial
+    partnerships or a functioning payment system through this page.
+  </div>
+</section>
+
+<!-- COMMUNITY GRAPH -->
+
+<section class="card">
+  <h2>📈 Community Growth Scenario</h2>
+
+  <p>
+    This illustrative graph represents a possible growth pathway.
+    It is not historical or live community data.
+  </p>
+
+  <svg class="chart" viewBox="0 0 320 180"
+       role="img"
+       aria-label="Illustrative community growth scenario from 2027 to 2030">
+
+    <line x1="38" y1="20" x2="38" y2="145" stroke="#999"/>
+    <line x1="38" y1="145" x2="295" y2="145" stroke="#999"/>
+
+    <line x1="38" y1="85" x2="295" y2="85"
+          stroke="#E2E8E5" stroke-dasharray="4 4"/>
+
+    <polyline
+      fill="none"
+      stroke="#0A6B49"
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      points="40,125 115,105 190,80 265,45"/>
+
+    <circle cx="40" cy="125" r="5" fill="#0A6B49"/>
+    <circle cx="115" cy="105" r="5" fill="#0A6B49"/>
+    <circle cx="190" cy="80" r="5" fill="#0A6B49"/>
+    <circle cx="265" cy="45" r="5" fill="#0A6B49"/>
+
+    <g class="chart-label">
+      <text x="40" y="163" text-anchor="middle">2027</text>
+      <text x="115" y="163" text-anchor="middle">2028</text>
+      <text x="190" y="163" text-anchor="middle">2029</text>
+      <text x="265" y="163" text-anchor="middle">2030</text>
+    </g>
+  </svg>
+
+  <div class="notice">
+    <b>Scenario only:</b>
+    The graph illustrates a hypothetical expansion pathway.
+    It does not represent measured progress, confirmed targets
+    or guaranteed future growth.
+  </div>
+</section>
+
+<!-- PARTNERS -->
+
+<section class="card">
+  <h2>🤝 Potential Partnerships</h2>
+
+  <p style="margin-bottom:15px">
+    EcoDrop could explore collaboration with the following
+    organizations and community groups.
+  </p>
+
+  <div class="grid">
+    <div class="partner">
+      🏫<br><b>Schools</b><br>
+      Environmental clubs and collection campaigns.
+    </div>
+
+    <div class="partner">
+      🌱<br><b>Environmental NGOs</b><br>
+      Awareness and community engagement.
+    </div>
+
+    <div class="partner">
+      🏙️<br><b>Municipal Authorities</b><br>
+      Local waste-management coordination.
+    </div>
+
+    <div class="partner">
+      ♻️<br><b>Recycling Organizations</b><br>
+      Responsible material processing.
+    </div>
+  </div>
+
+  <div class="info">
+    These are potential partner categories, not confirmed
+    EcoDrop partnerships.
+  </div>
+</section>
+
+<!-- ROADMAP -->
+
+<section class="card">
+  <h2>🚀 2027–2030 Growth Roadmap</h2>
+
+  <div class="timeline">
+
+    <div class="step">
+      <h3>2027 — Pilot Prototype</h3>
+      Develop the platform and explore a small-scale
+      school-based recycling pilot.
+    </div>
+
+    <div class="step">
+      <h3>2028 — Education Network</h3>
+      Expand environmental education and test a
+      community reward concept.
+    </div>
+
+    <div class="step">
+      <h3>2029 — City Expansion</h3>
+      Explore cooperation with local authorities
+      and responsible recycling organizations.
+    </div>
+
+    <div class="step">
+      <h3>2030 — Replication</h3>
+      Adapt the platform for other communities
+      based on pilot evidence and local needs.
+    </div>
+
+  </div>
+
+  <p class="small">
+    This roadmap represents proposed milestones,
+    not completed achievements or guaranteed outcomes.
+  </p>
+</section>
+
+<!-- GLOBAL SCALABILITY -->
+
+<section class="card">
+  <h2>🌐 Global Scalability</h2>
+
+  <p>
+    EcoDrop is designed around a flexible circular-economy concept.
+    Its platform could be adapted for different communities by
+    considering local waste categories, collection systems,
+    regulations, recycling infrastructure and market conditions.
+  </p>
+
+  <div class="info">
+    A successful local pilot, reliable recycling partners,
+    transparent impact measurement and sustainable funding
+    would be important before expanding to other regions.
+  </div>
+</section>
+
+<!-- SCIENTIFIC FOUNDATION -->
+
+<section class="card">
+  <h2>📚 Scientific Foundation</h2>
+
+  <ul>
+    <li>United Nations Sustainable Development Goal 13 — Climate Action</li>
+    <li>United Nations Sustainable Development Goal 12 — Responsible Consumption and Production</li>
+    <li>Circular Economy Principles</li>
+    <li>Waste Prevention and Material Recovery</li>
+    <li>Life Cycle Assessment (LCA) Principles</li>
+    <li>Community-Based Environmental Education</li>
+  </ul>
+
+  <div class="notice">
+    <b>Methodology limitation:</b>
+    Listing these scientific concepts does not mean the calculator
+    has completed a formal Life Cycle Assessment. Verified emission
+    factors and documented sources must be added before presenting
+    numerical results as scientific findings.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Created by Ariyan Tausif<br>
+  EcoDrop | Business & Environmental Impact Hub
+</footer>
+
+<script>
+"use strict";
+
+/*
+  EDUCATIONAL MODEL ONLY
+
+  These coefficients are illustrative demonstration assumptions.
+  They are NOT verified emission factors or market prices.
+*/
+
+const MODEL = {
+  plasticCO2: 1.7,
+  ewasteCO2: 2.8,
+
+  plasticValue: 0.35,
+  ewasteValue: 0.90,
+
+  plasticCoins: 5,
+  ewasteCoins: 12,
+  participantCoins: 2,
+
+  maximumInput: 1000000
+};
+
+const currencySymbols = {
+  BDT:"৳",
+  GBP:"£",
+  USD:"$",
+  CAD:"CA$",
+  JPY:"¥",
+  INR:"₹",
+  AUD:"A$",
+  EUR:"€",
+  SGD:"S$"
+};
+
+const $ = id => document.getElementById(id);
+
+function showStatus(message,type){
+  const box = $("status");
+  box.textContent = message;
+  box.className = "status " + type;
+}
+
+function validateInput(id,label,integerOnly=false){
+  const field = $(id);
+  const raw = field.value.trim();
+
+  if(raw === ""){
+    return {error:label+" is required."};
+  }
+
+  const value = Number(raw);
+
+  if(!Number.isFinite(value)){
+    return {error:"Please enter a valid number for "+label+"."};
+  }
+
+  if(value < 0){
+    return {error:label+" cannot be negative."};
+  }
+
+  if(value > MODEL.maximumInput){
+    return {error:label+" exceeds the maximum allowed value."};
+  }
+
+  if(integerOnly && !Number.isInteger(value)){
+    return {error:label+" must be a whole number."};
+  }
+
+  return {value};
+}
+
+function formatMoney(value,currency){
+  try{
+    return new Intl.NumberFormat("en-US",{
+      style:"currency",
+      currency:currency,
+      maximumFractionDigits:2
+    }).format(value);
+  }catch(error){
+    return currencySymbols[currency] + value.toFixed(2);
+  }
+}
+
+function calculateImpact(){
+
+  const plasticData = validateInput(
+    "plasticInput","Plastic collected"
+  );
+
+  const ewasteData = validateInput(
+    "ewasteInput","E-waste collected"
+  );
+
+  const peopleData = validateInput(
+    "peopleInput","Community participants",true
+  );
+
+  if(plasticData.error){
+    showStatus(plasticData.error,"error");
+    return;
+  }
+
+  if(ewasteData.error){
+    showStatus(ewasteData.error,"error");
+    return;
+  }
+
+  if(peopleData.error){
+    showStatus(peopleData.error,"error");
+    return;
+  }
+
+  const plastic = plasticData.value;
+  const ewaste = ewasteData.value;
+  const people = peopleData.value;
+
+  if(plastic===0 && ewaste===0 && people===0){
+    showStatus(
+      "Please enter at least one positive value.",
+      "error"
+    );
+    return;
+  }
+
+  const currency = $("country").value;
+
+  const co2 =
+    plastic*MODEL.plasticCO2 +
+    ewaste*MODEL.ewasteCO2;
+
+  const coins = Math.round(
+    plastic*MODEL.plasticCoins +
+    ewaste*MODEL.ewasteCoins +
+    people*MODEL.participantCoins
+  );
+
+  const materialValue =
+    plastic*MODEL.plasticValue +
+    ewaste*MODEL.ewasteValue;
+
+  let level = "Low";
+
+  if(coins>=150) level = "Moderate";
+  if(coins>=300) level = "High";
+
+  $("co2Result").textContent =
+    co2.toFixed(1)+" kg";
+
+  $("coinResult").textContent =
+    coins.toLocaleString("en-US");
+
+  $("revenueResult").textContent =
+    formatMoney(materialValue,currency);
+
+  $("impactResult").textContent = level;
+
+  $("impactText").textContent =
+    "Based on the demonstration assumptions, your entered data " +
+    "produces an illustrative CO2-equivalent estimate of " +
+    co2.toFixed(1) +
+    " kg, "+coins.toLocaleString("en-US")+
+    " simulated EcoCoins, and an estimated material value of "+
+    formatMoney(materialValue,currency)+
+    ". These are not verified environmental or commercial results.";
+
+  showStatus(
+    "Calculation completed. Remember: these results are illustrative estimates, not verified measurements.",
+    "success"
+  );
+}
+
+function clearCalculator(){
+  $("plasticInput").value="";
+  $("ewasteInput").value="";
+  $("peopleInput").value="";
+
+  $("co2Result").textContent="—";
+  $("coinResult").textContent="—";
+  $("revenueResult").textContent="—";
+  $("impactResult").textContent="—";
+
+  $("impactText").textContent =
+    "Enter your collection data to see an illustrative estimate.";
+
+  $("status").textContent="";
+  $("status").className="status";
+}
+
+$("calculateBtn").addEventListener(
+  "click",calculateImpact
+);
+
+$("clearBtn").addEventListener(
+  "click",clearCalculator
+);
+
+</script>
+
+</body>
+</html>

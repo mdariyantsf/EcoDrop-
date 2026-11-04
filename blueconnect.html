@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061923">
+<title>BlueConnect | BluePulse — EcoDrop</title>
+
+<style>
+:root{
+--bg:#061923;--panel:#0d2d3a;--panel2:#103746;
+--line:rgba(123,218,235,.16);--text:#e9fbff;
+--muted:#9bbbc5;--cyan:#55d9ef;--blue:#4f9dff;
+--green:#61e0b0;--danger:#ff8585;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:
+radial-gradient(circle at 12% 0%,#104052 0,transparent 32%),
+radial-gradient(circle at 100% 30%,#0b3544 0,transparent 28%),var(--bg);
+color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.55
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.shell{max-width:1180px;margin:auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(5,22,31,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topinner{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-weight:800}
+.brandmark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#38d9eb,#2679c9);color:#03212a;font-size:21px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.7px}
+.menu-wrap{position:relative}
+.menu-btn{width:44px;height:42px;border:1px solid var(--line);border-radius:13px;background:#0d2d3a;color:var(--text);font-size:21px}
+.menu{display:none;position:absolute;right:0;top:51px;width:190px;padding:8px;background:#0b2935;border:1px solid var(--line);border-radius:15px}
+.menu.open{display:block}
+.menu a{display:block;padding:11px 12px;text-decoration:none;border-radius:9px}
+.menu a:hover{background:#164353}
+.modulebar{border-top:1px solid rgba(255,255,255,.035);overflow-x:auto}
+.modulelinks{display:flex;gap:8px;min-width:max-content;padding:11px 0}
+.modulelinks a{padding:9px 17px;border:1px solid var(--line);border-radius:999px;color:#b9d5dd;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.modulelinks a.active{background:linear-gradient(110deg,#48d8e9,#5cafff);color:#04222c;border-color:transparent}
+.hero{padding:48px 0 24px;text-align:center}
+.eyebrow{display:inline-flex;padding:7px 12px;border:1px solid #4bcde54a;border-radius:99px;color:#83e8f4;background:#0b3442;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-2px;margin:18px 0 13px}
+.gradient{background:linear-gradient(90deg,#5be2ee,#72b9ff,#75edc2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:720px;margin:auto;color:var(--muted);font-size:15px}
+.content{padding:20px 0 70px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 15px}
+.section-head h2{font-size:23px;margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:linear-gradient(145deg,rgba(17,55,69,.95),rgba(10,39,51,.95));border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 18px 55px rgba(0,0,0,.22);min-width:0}
+.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.card h3{margin:0 0 7px;font-size:17px}
+.muted{color:var(--muted)}.small{font-size:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}
+.field label{font-size:12px;color:#b8d2da;font-weight:700}
+.field input,.field textarea,.field select,.search{
+width:100%;background:#061f2a;border:1px solid #34708466;border-radius:11px;padding:11px 12px;color:var(--text);outline:none
+}
+.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:var(--cyan)}
+.field textarea{min-height:95px;resize:vertical}
+.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:800;font-size:13px;color:#03222b;background:linear-gradient(110deg,#55d9ef,#72baff)}
+.btn.secondary{background:#164454;color:#d9f8ff;border:1px solid #4aa5bb44}
+.btn.danger{background:#542d36;color:#ffdfe2;border:1px solid #ff858555}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:#9fe9f2;font-size:10px;font-weight:800;letter-spacing:.5px}
+.post{padding:15px 0;border-top:1px solid var(--line)}
+.post h4{margin:8px 0 5px;font-size:15px}
+.post p{margin:5px 0;color:#c1d8df;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-meta{font-size:11px;color:#8eafb9}
+.post-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.post-actions button{border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:#0a2935;color:#b9e9f1;font-size:11px}
+.empty{padding:23px;text-align:center;border:1px dashed #43809466;border-radius:13px;color:var(--muted);font-size:13px}
+.result{padding:12px;border-radius:12px;background:#082a35;border:1px solid var(--line);margin-top:10px;font-size:13px;color:#cce8ee;white-space:pre-wrap}
+.tabbar{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}
+.tabbar button{border:1px solid var(--line);background:#0a2935;color:#b9d5dd;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700}
+.tabbar button.active{background:#164c5c;color:#8deafa;border-color:#4acde566}
+.module-panel{display:none}.module-panel.active{display:block}
+
+/* REAL MARINE PHOTO GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:17px}
+.gallery-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#082632;cursor:pointer;transition:.25s}
+.gallery-card:hover{transform:translateY(-4px);border-color:#55d9ef88}
+.gallery-card img{width:100%;height:190px;object-fit:cover;display:block;background:#123b4a}
+.gallery-info{padding:13px}
+.gallery-info h4{margin:0 0 5px;font-size:14px}
+.gallery-info p{margin:0;color:var(--muted);font-size:12px}
+.image-credit{display:block;margin-top:9px;font-size:11px;color:#75d9e8;text-decoration:underline}
+.image-credit:hover{color:#fff}
+.gallery-card .image-unavailable{height:190px;display:grid;place-items:center;padding:15px;text-align:center;color:var(--muted);font-size:12px;background:#0b3542}
+.upload-box{border:1px dashed #55d9ef66;border-radius:15px;padding:20px;background:#082632;margin-top:17px}
+.upload-box input{max-width:100%;color:var(--muted)}
+.upload-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.upload-preview img{width:100%;height:130px;object-fit:cover;border-radius:12px}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,8,14,.92);padding:20px;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-content{width:min(760px,100%);max-height:90vh;overflow:auto;background:#0b2935;border:1px solid var(--line);border-radius:18px;padding:16px}
+.modal-content img{width:100%;max-height:55vh;object-fit:contain;border-radius:12px;background:#041821}
+.modal-close{float:right;background:#164454;border:1px solid var(--line);color:white;padding:7px 12px;border-radius:9px}
+.footer{border-top:1px solid var(--line);padding:22px 0;color:#789aa5;text-align:center;font-size:11px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d8fbff;color:#04232c;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:800;z-index:150;display:none;max-width:90%;text-align:center}
+.storage-note{padding:13px;border:1px solid #55d9ef44;border-radius:13px;background:#082a35;color:#cce8ee;font-size:12px;margin:12px 0}
+@media(max-width:760px){
+.shell{padding:0 15px}.hero{padding-top:35px}
+.span4,.span6,.span8{grid-column:span 12}
+.section-head{align-items:start;flex-direction:column}
+.topinner{height:64px}.modulelinks a{padding:8px 13px}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.gallery-card img,.gallery-card .image-unavailable{height:145px}
+.upload-preview{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:420px){
+.gallery{grid-template-columns:1fr}
+.gallery-card img,.gallery-card .image-unavailable{height:190px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+<div class="shell topinner">
+<a class="brand" href="ocean.html">
+<span class="brandmark">≋</span>
+<span>BLUEPULSE<small>AN ECODROP MODULE</small></span>
+</a>
+<div class="menu-wrap">
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">☰</button>
+<nav class="menu" id="menu">
+<a href="index.html">Home</a>
+<a href="explore.html">Explore</a>
+<a href="founder.html">Meet the Founder</a>
+</nav>
+</div>
+</div>
+<div class="modulebar"><nav class="shell modulelinks">
+<a href="ocean.html">BluePulse</a>
+<a href="bluelab.html">BlueLab</a>
+<a href="bluewatch.html">BlueWatch</a>
+<a class="active" href="blueconnect.html" aria-current="page">BlueConnect</a>
+<a href="blueimpact.html">BlueImpact</a>
+</nav></div>
+</header>
+
+<main class="shell">
+<section class="hero">
+<span class="eyebrow">🌊 SDG 14 · LIFE BELOW WATER</span>
+<h1>Protect Our Oceans.<br><span class="gradient">Connect for a Blue Future.</span></h1>
+<p>BlueConnect brings together ocean enthusiasts, marine researchers, students and environmental communities to share marine knowledge, document aquatic challenges and support the protection of life below water.</p>
+</section>
+
+<section class="content">
+<div class="section-head">
+<div>
+<h2>BlueConnect Workspace</h2>
+<p>A dedicated collaboration space for Life Below Water.</p>
+</div>
+<span class="pill">SDG 14 ONLY</span>
+</div>
+
+<div class="storage-note">
+<strong>Your data, your choice.</strong><br>
+Workspace records are kept temporarily in this browser tab's session. They are not uploaded to a server. Download records you want to keep. You can import a backup to replace the current workspace or delete records whenever you choose.
+</div>
+
+<!-- DATA MANAGEMENT -->
+<article class="card" style="margin-bottom:18px">
+<div class="between">
+<div>
+<h3>Workspace Data Manager</h3>
+<p class="muted small">Download, restore or clear your own records.</p>
+</div>
+<span class="pill">USER CONTROL</span>
+</div>
+<div class="row" style="margin-top:12px">
+<button class="btn" id="downloadAll">Download All Records</button>
+<button class="btn secondary" id="importBtn">Import & Replace Workspace</button>
+<button class="btn danger" id="clearAll">Clear Entire Workspace</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+<p class="muted small">Import replaces all current records. It does not merge them. Keep a downloaded backup if you may need the current records later.</p>
+</article>
+
+<div class="tabbar" id="mainTabs" role="tablist" aria-label="BlueConnect sections">
+<button class="active" data-panel="community" role="tab" aria-selected="true" aria-controls="community">Ocean Community</button>
+<button data-panel="reports" role="tab" aria-selected="false" aria-controls="reports">Marine Reports</button>
+<button data-panel="projects" role="tab" aria-selected="false" aria-controls="projects">Ocean Projects</button>
+<button data-panel="research" role="tab" aria-selected="false" aria-controls="research">Marine Research</button>
+<button data-panel="gallery" role="tab" aria-selected="false" aria-controls="gallery">Ocean Discovery</button>
+<button data-panel="learn" role="tab" aria-selected="false" aria-controls="learn">Ocean Learning</button>
+</div>
+
+<!-- COMMUNITY -->
+<section class="module-panel active" id="community" role="tabpanel">
+<div class="grid">
+<article class="card span8">
+<h3>Ocean Community</h3>
+<p class="muted small">Share marine conservation ideas, ocean questions, water pollution observations and project updates.</p>
+<div class="field">
+<label for="postTitle">Post title</label>
+<input id="postTitle" maxlength="100" placeholder="e.g. Reducing plastic pollution in coastal areas">
+</div>
+<div class="field">
+<label for="postBody">Your message</label>
+<textarea id="postBody" maxlength="1200" placeholder="Share your ocean-related idea..."></textarea>
+</div>
+<button class="btn" id="publishPost">Publish</button>
+<p class="muted small">Posts are local session drafts, not public posts. Download a post to keep a copy.</p>
+<div class="section-head">
+<div><h3>Community Feed</h3><p>Only records in this browser session are shown.</p></div>
+</div>
+<input class="search" id="postSearch" aria-label="Search ocean discussions" placeholder="Search ocean discussions...">
+<div id="postFeed" aria-live="polite"></div>
+</article>
+
+<aside class="card span4">
+<h3>Community Guidelines</h3>
+<div class="post"><span class="pill">MARINE FOCUS</span><p>Keep discussions related to oceans, seas, marine biodiversity and aquatic ecosystems.</p></div>
+<div class="post"><span class="pill">SCIENTIFIC ACCURACY</span><p>Separate personal observations from verified scientific information.</p></div>
+<div class="post"><span class="pill">RESPECT</span><p>Respect other community members and their research.</p></div>
+<div class="post"><span class="pill">PRIVACY</span><p>Do not publish private addresses, phone numbers or personal information.</p></div>
+</aside>
+</div>
+</section>
+
+<!-- REPORTS -->
+<section class="module-panel" id="reports" role="tabpanel">
+<div class="grid">
+<article class="card span6">
+<span class="pill">MARINE OBSERVATION</span>
+<h3 style="margin-top:12px">Create a Marine Environmental Report</h3>
+<p class="muted small">Document observations related to marine pollution, aquatic habitats and water ecosystems.</p>
+<form id="reportForm">
+<div class="field">
+<label for="reportType">Report category</label>
+<select id="reportType" required>
+<option value="">Select category</option>
+<option>Marine Plastic Pollution</option>
+<option>Ocean Water Pollution</option>
+<option>Coral Reef Damage</option>
+<option>Marine Wildlife Concern</option>
+<option>Coastal Habitat Damage</option>
+<option>Fishing Pressure</option>
+<option>Other Marine Issue</option>
+</select>
+</div>
+<div class="field">
+<label for="reportArea">General location</label>
+<input id="reportArea" required maxlength="100" placeholder="Coastal area / district / country">
+</div>
+<div class="field">
+<label for="reportDate">Observation date</label>
+<input id="reportDate" type="date" required>
+</div>
+<div class="field">
+<label for="reportDesc">Observation details</label>
+<textarea id="reportDesc" required maxlength="1000" placeholder="Describe what you observed..."></textarea>
+</div>
+<button class="btn" type="submit">Add Local Report</button>
+</form>
+<p class="muted small">This is a local record only. It is not sent to an environmental authority or reviewed by a scientist.</p>
+</article>
+
+<article class="card span6">
+<h3>Marine Observation Records</h3>
+<p class="muted small">Every record is marked unverified until an actual review takes place outside this demo.</p>
+<div id="reportList" aria-live="polite"></div>
+<div class="result">
+<strong>STATUS DEFINITIONS</strong><br>
+Submitted — recorded locally, not verified.<br>
+Under Review — requires a real human review process.<br>
+Needs More Information — reviewer requests further evidence.<br>
+Verified — only after authorized human verification.<br>
+Rejected — only after an actual review decision.<br><br>
+This prototype does not perform those reviews.
+</div>
+</article>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="module-panel" id="projects" role="tabpanel">
+<div class="grid">
+<article class="card span4">
+<span class="pill">OCEAN ACTION</span>
+<h3 style="margin-top:12px">Marine Conservation Ideas</h3>
+<div class="post"><h4>Marine Plastic Reduction</h4><p>Ideas to reduce plastic entering oceans and waterways.</p></div>
+<div class="post"><h4>Marine Biodiversity Awareness</h4><p>Educational activities about aquatic species and habitats.</p></div>
+<div class="post"><h4>Coastal Ecosystem Protection</h4><p>Community awareness and habitat conservation planning.</p></div>
+</article>
+
+<article class="card span8">
+<h3>Create an Ocean Project Draft</h3>
+<form id="projectForm">
+<div class="field">
+<label for="projectName">Project name</label>
+<input id="projectName" maxlength="100" required placeholder="e.g. Coastal Plastic Awareness Initiative">
+</div>
+<div class="field">
+<label for="projectGoal">Project objective and activities</label>
+<textarea id="projectGoal" maxlength="1000" required placeholder="Explain the marine problem and your planned solution..."></textarea>
+</div>
+<div class="field">
+<label for="projectArea">General project location</label>
+<input id="projectArea" maxlength="100" placeholder="Coastal region / district / country">
+</div>
+<button class="btn" type="submit">Save Local Project Draft</button>
+</form>
+<div id="projectList" aria-live="polite"></div>
+</article>
+</div>
+</section>
+
+<!-- RESEARCH -->
+<section class="module-panel" id="research" role="tabpanel">
+<div class="grid">
+<article class="card span6">
+<span class="pill">MARINE SCIENCE</span>
+<h3 style="margin-top:12px">Marine Research Notebook</h3>
+<p class="muted small">Create research outlines about marine biodiversity, ocean pollution, coral reefs and aquatic ecosystems.</p>
+<form id="researchForm">
+<div class="field">
+<label for="researchTitle">Research topic</label>
+<input id="researchTitle" maxlength="120" required placeholder="e.g. Plastic pollution in marine ecosystems">
+</div>
+<div class="field">
+<label for="researchQuestion">Research question</label>
+<textarea id="researchQuestion" maxlength="1000" required placeholder="What do you want to investigate?"></textarea>
+</div>
+<div class="field">
+<label for="researchSource">Reference link (optional)</label>
+<input id="researchSource" type="url" maxlength="500" placeholder="https://...">
+</div>
+<button class="btn" type="submit">Save Research Outline</button>
+</form>
+<p class="muted small">Research outlines are local session records. They are not uploaded.</p>
+</article>
+
+<article class="card span6">
+<h3>Research Records</h3>
+<div id="researchList" aria-live="polite"></div>
+<div class="result">
+<strong>RESEARCH REMINDER</strong><br>
+Use credible scientific sources. Record dates and methods. Identify limitations. Do not present unverified observations as established scientific conclusions.
+</div>
+</article>
+</div>
+</section>
+
+<!-- OCEAN DISCOVERY GALLERY -->
+<section class="module-panel" id="gallery" role="tabpanel">
+<div class="card">
+<span class="pill">VISUAL MARINE EXPLORATION</span>
+<h3 style="margin-top:12px">Ocean Discovery Gallery</h3>
+<p class="muted small">Explore real marine wildlife and underwater habitats. Select an image to open its larger view. Use the image-source link to visit the original provider.</p>
+
+<div class="gallery" id="oceanGallery">
+
+<!-- SEA TURTLE -->
+<div class="gallery-card" tabindex="0" role="button"
+data-title="Sea Turtles"
+data-description="Sea turtles are marine reptiles that depend on healthy ocean habitats. Plastic pollution, habitat degradation and accidental capture in fishing gear are among the threats affecting many populations.">
+<img loading="lazy"
+src="https://delivery-cqucontenthub.stylelabs.cloud/api/public/content/turtle-swimming-2023-appeal-cmerc-full-page.jpg?t=w1920Compressed&v=0aa54bd8"
+alt="A real sea turtle swimming underwater">
+<div class="gallery-info">
+<h4>Sea Turtles</h4>
+<p>Marine reptiles and ocean conservation</p>
+<a class="image-credit" href="https://www.cqu.edu.au/" target="_blank" rel="noopener noreferrer">Image source: CQUniversity ↗</a>
+</div>
+</div>
+
+<!-- CORAL REEF -->
+<div class="gallery-card" tabindex="0" role="button"
+data-title="Coral Reefs"
+data-description="Coral reefs are complex marine ecosystems that support a wide range of species. Warming oceans, pollution and ocean acidification threaten reef health.">
+<img loading="lazy"
+src="https://cff2.earth.com/uploads/2025/06/01041755/World-Reef-Day-1400x850.jpg"
+alt="A coral reef ecosystem underwater">
+<div class="gallery-info">
+<h4>Coral Reefs</h4>
+<p>Important underwater ecosystems</p>
+<a class="image-credit" href="https://www.earth.com/" target="_blank" rel="noopener noreferrer">Image source: Earth.com ↗</a>
+</div>
+</div>
+
+<!-- DOLPHINS -->
+<div class="gallery-card" tabindex="0" role="button"
+data-title="Dolphins"
+data-description="Dolphins are marine mammals that live in social groups. Healthy marine habitats and responsible fishing practices help reduce threats to many dolphin populations.">
+<img loading="lazy"
+src="https://www.worldanimalprotection.us/cdn-cgi/image/fit%3Dcover%2Cwidth%3D1280/siteassets/article/1014804_3.jpg"
+alt="Dolphins swimming in the ocean">
+<div class="gallery-info">
+<h4>Dolphins</h4>
+<p>Marine mammals and biodiversity</p>
+<a class="image-credit" href="https://www.worldanimalprotection.us/" target="_blank" rel="noopener noreferrer">Image source: World Animal Protection ↗</a>
+</div>
+</div>
+
+<!-- MARINE FISH -->
+<div class="gallery-card" tabindex="0" role="button"
+data-title="Marine Fish"
+data-description="Marine fish occupy many different ocean habitats. Healthy populations depend on balanced ecosystems and sustainable fishing practices.">
+<img loading="lazy"
+src="https://images.unsplash.com/photo-1644913054797-6fd09344940f?auto=format&fit=crop&fm=jpg&q=85&w=1200"
+alt="A group of marine fish swimming above a coral reef">
+<div class="gallery-info">
+<h4>Marine Fish</h4>
+<p>Ocean biodiversity and reef fish</p>
+<a class="image-credit" href="https://unsplash.com/photos/a-large-group-of-fish-swimming-over-a-coral-reef-WPelNwuI-Ds" target="_blank" rel="noopener noreferrer">Image source: Unsplash ↗</a>
+</div>
+</div>
+
+<!-- JELLYFISH -->
+<div class="gallery-card" tabindex="0" role="button"
+data-title="Jellyfish"
+data-description="Jellyfish are important members of marine food webs. Their abundance can vary with environmental conditions, and they are found in many ocean regions.">
+<img loading="lazy"
+src="https://api.ndla.no/image-api/raw/WsBgQjOQ.jpg?width=1024"
+alt="A jellyfish floating in the water">
+<div class="gallery-info">
+<h4>Jellyfish</h4>
+<p>Marine ecosystem inhabitants</p>
+<a class="image-credit" href="https://ndla.no/" target="_blank" rel="noopener noreferrer">Image source: NDLA ↗</a>
+</div>
+</div>
+
+<!-- OCEAN ECOSYSTEM -->
+<div class="gallery-card" tabindex="0" role="button"
+data-title="Ocean Ecosystems"
+data-description="Ocean ecosystems include open water, coastal environments, seagrass beds, mangroves, coral reefs and deep-sea habitats. Protecting these habitats supports life below water.">
+<img loading="lazy"
+src="https://greenhouse.agency/wp-content/uploads/2024/01/2.webp"
+alt="An underwater coastal marine habitat">
+<div class="gallery-info">
+<h4>Ocean Ecosystems</h4>
+<p>Underwater habitats and marine life</p>
+<a class="image-credit" href="https://greenhouse.agency/" target="_blank" rel="noopener noreferrer">Image source: Greenhouse ↗</a>
+</div>
+</div>
+
+</div>
+
+<p class="muted small">
+Photographs are loaded from external providers. Their availability depends on those providers and your internet connection. Image credits link to the respective source websites. Check each provider's specific image licence and attribution requirements before formal publication or competition use.
+</p>
+
+<div class="upload-box">
+<h3>My Marine Discovery</h3>
+<p class="muted small">Choose an image from your device to preview it. The image is not uploaded or saved by this page.</p>
+<input type="file" id="imageUpload" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+<div class="upload-preview" id="uploadPreview"></div>
+</div>
+</div>
+</section>
+
+<!-- LEARNING -->
+<section class="module-panel" id="learn" role="tabpanel">
+<div class="grid">
+<article class="card span6">
+<span class="pill">MARINE EDUCATION</span>
+<h3 style="margin-top:12px">Learn About Life Below Water</h3>
+<div class="post">
+<h4>Ocean and Marine Conservation</h4>
+<p>Explore marine conservation topics and ocean protection initiatives.</p>
+<a href="https://www.unep.org/topics/ocean-seas-and-coasts" target="_blank" rel="noopener noreferrer">UNEP Ocean Resources ↗</a>
+</div>
+<div class="post">
+<h4>Marine Biodiversity</h4>
+<p>Explore marine species, habitats and biodiversity information.</p>
+<a href="https://ocean.si.edu/" target="_blank" rel="noopener noreferrer">Smithsonian Ocean ↗</a>
+</div>
+</article>
+
+<article class="card span6">
+<span class="pill">SCIENTIFIC RESOURCES</span>
+<h3 style="margin-top:12px">Explore Ocean Science</h3>
+<div class="post">
+<h4>NOAA Ocean Service</h4>
+<p>Ocean science, marine environments and educational resources.</p>
+<a href="https://oceanservice.noaa.gov/" target="_blank" rel="noopener noreferrer">Visit NOAA Ocean Service ↗</a>
+</div>
+<div class="post">
+<h4>UN Ocean Decade</h4>
+<p>International ocean science and sustainable ocean initiatives.</p>
+<a href="https://oceandecade.org/" target="_blank" rel="noopener noreferrer">Explore Ocean Decade ↗</a>
+</div>
+<div class="post">
+<h4>SDG 14 — Life Below Water</h4>
+<p>Learn about global goals for conserving oceans and marine resources.</p>
+<a href="https://sdgs.un.org/goals/goal14" target="_blank" rel="noopener noreferrer">Explore SDG 14 ↗</a>
+</div>
+</article>
+</div>
+</section>
+
+</section>
+</main>
+
+<footer class="footer">
+<div class="shell">
+BlueConnect · Life Below Water · BluePulse / EcoDrop<br>
+Created by Ariyan Tausif
+</div>
+</footer>
+
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-content">
+<button class="modal-close" id="closeModal">Close ✕</button>
+<h3 id="modalTitle" style="margin-top:18px"></h3>
+<img id="modalImage" src="" alt="Selected marine discovery">
+<p id="modalDescription" class="muted"></p>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'blueconnect_workspace_v2';
+
+const emptyData = () => ({
+version:2,
+posts:[],
+reports:[],
+projects:[],
+research:[]
+});
+
+let data = emptyData();
+let toastTimer = null;
+const temporaryImageURLs = [];
+
+function toast(message){
+const el=$('toast');
+el.textContent=message;
+el.style.display='block';
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>{el.style.display='none'},2800);
+}
+
+function safe(value){
+return String(value ?? '').replace(/[&<>"']/g,char=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[char]));
+}
+
+function makeId(){
+return 'bc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
+}
+
+function localDate(){
+const d=new Date();
+const offset=d.getTimezoneOffset()*60000;
+return new Date(d.getTime()-offset).toISOString().slice(0,10);
+}
+
+function saveSession(){
+try{
+sessionStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}catch(error){
+toast('Browser session storage is unavailable. Download a backup to keep your records.');
+}
+}
+
+function loadSession(){
+try{
+const raw=sessionStorage.getItem(STORAGE_KEY);
+if(!raw)return;
+const parsed=JSON.parse(raw);
+const checked=validateData(parsed);
+if(checked)data=checked;
+}catch(error){
+data=emptyData();
+toast('Previous session data could not be read.');
+}
+}
+
+function validateData(input){
+if(!input || typeof input!=='object')return null;
+const keys=['posts','reports','projects','research'];
+if(!keys.every(k=>Array.isArray(input[k])))return null;
+if(keys.some(k=>input[k].length>500))return null;
+
+const clean={
+version:2,
+posts:input.posts.map(p=>({
+id:String(p.id||makeId()),
+title:String(p.title||'').slice(0,100),
+body:String(p.body||'').slice(0,1200),
+date:String(p.date||''),
+likes:Math.max(0,Math.min(100000,Number(p.likes)||0))
+})),
+reports:input.reports.map(r=>({
+id:String(r.id||makeId()),
+type:String(r.type||'').slice(0,100),
+area:String(r.area||'').slice(0,100),
+date:String(r.date||''),
+desc:String(r.desc||'').slice(0,1000),
+status:'UNVERIFIED · LOCAL RECORD'
+})),
+projects:input.projects.map(p=>({
+id:String(p.id||makeId()),
+name:String(p.name||'').slice(0,100),
+goal:String(p.goal||'').slice(0,1000),
+area:String(p.area||'').slice(0,100)
+})),
+research:input.research.map(r=>({
+id:String(r.id||makeId()),
+title:String(r.title||'').slice(0,120),
+question:String(r.question||'').slice(0,1000),
+source:validHttpUrl(r.source||'')?r.source:''
+}))
+};
+return clean;
+}
+
+function validHttpUrl(value){
+if(!value)return true;
+try{
+const url=new URL(value);
+return url.protocol==='https:' || url.protocol==='http:';
+}catch{
+return false;
+}
+}
+
+function downloadJSON(filename,content){
+const blob=new Blob([JSON.stringify(content,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download=filename;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function downloadRecord(type,id){
+const record=data[type].find(item=>item.id===id);
+if(!record)return;
+downloadJSON('blueconnect-'+type+'-'+id+'.json',{
+format:'BlueConnect record',
+version:2,
+recordType:type,
+record
+});
+toast('Record download started.');
+}
+
+function deleteRecord(type,id){
+const record=data[type].find(item=>item.id===id);
+if(!record)return;
+if(!confirm('Delete this record from the current workspace?'))return;
+data[type]=data[type].filter(item=>item.id!==id);
+saveSession();
+renderAll();
+toast('Record deleted from this workspace.');
+}
+
+function actionButtons(type,id){
+return `<div class="post-actions">
+<button type="button" data-download="${safe(type)}" data-id="${safe(id)}">Download</button>
+<button type="button" data-delete="${safe(type)}" data-id="${safe(id)}">Delete</button>
+</div>`;
+}
+
+/* MENU */
+$('menuBtn').addEventListener('click',()=>{
+const open=$('menu').classList.toggle('open');
+$('menuBtn').setAttribute('aria-expanded',String(open));
+});
+
+document.addEventListener('click',e=>{
+if(!e.target.closest('.menu-wrap')){
+$('menu').classList.remove('open');
+$('menuBtn').setAttribute('aria-expanded','false');
+}
+});
+
+/* TABS */
+$('mainTabs').addEventListener('click',e=>{
+const btn=e.target.closest('button[data-panel]');
+if(!btn)return;
+
+document.querySelectorAll('#mainTabs button').forEach(b=>{
+const active=b===btn;
+b.classList.toggle('active',active);
+b.setAttribute('aria-selected',String(active));
+});
+
+document.querySelectorAll('.module-panel').forEach(panel=>{
+panel.classList.toggle('active',panel.id===btn.dataset.panel);
+});
+});
+
+/* COMMUNITY */
+function renderPosts(){
+const query=$('postSearch').value.trim().toLowerCase();
+const items=data.posts.filter(p=>(p.title+' '+p.body).toLowerCase().includes(query));
+
+$('postFeed').innerHTML=items.length
+?items.slice().reverse().map(p=>`
+<div class="post">
+<div class="post-meta">Local session post · ${safe(p.date)}</div>
+<h4>${safe(p.title)}</h4>
+<p>${safe(p.body)}</p>
+<div class="post-actions">
+<button type="button" data-like="${safe(p.id)}">♡ Helpful (${p.likes})</button>
+</div>
+${actionButtons('posts',p.id)}
+</div>`).join('')
+:'<div class="empty">No ocean discussions found.</div>';
+}
+
+$('publishPost').addEventListener('click',()=>{
+const title=$('postTitle').value.trim();
+const body=$('postBody').value.trim();
+
+if(!title||!body){
+toast('Please complete both fields.');
+return;
+}
+
+if(title.length>100||body.length>1200){
+toast('The text is longer than the allowed limit.');
+return;
+}
+
+if(data.posts.length>=500){
+toast('Workspace limit reached. Download or delete older records.');
+return;
+}
+
+data.posts.push({
+id:makeId(),
+title,
+body,
+date:new Date().toLocaleString(),
+likes:0
+});
+
+$('postTitle').value='';
+$('postBody').value='';
+saveSession();
+renderPosts();
+toast('Post added to this session.');
+});
+
+$('postSearch').addEventListener('input',renderPosts);
+
+$('postFeed').addEventListener('click',e=>{
+const like=e.target.closest('[data-like]');
+if(like){
+const post=data.posts.find(p=>p.id===like.dataset.like);
+if(post){
+post.likes++;
+saveSession();
+renderPosts();
+}
+}
+});
+
+/* REPORTS */
+function renderReports(){
+$('reportList').innerHTML=data.reports.length
+?data.reports.slice().reverse().map(r=>`
+<div class="post">
+<span class="pill">${safe(r.status)}</span>
+<h4>${safe(r.type)}</h4>
+<p><strong>Area:</strong> ${safe(r.area)}</p>
+<p>${safe(r.desc)}</p>
+<div class="post-meta">Observation date: ${safe(r.date)}</div>
+${actionButtons('reports',r.id)}
+</div>`).join('')
+:'<div class="empty">No marine reports yet.</div>';
+}
+
+$('reportDate').value=localDate();
+
+$('reportForm').addEventListener('submit',e=>{
+e.preventDefault();
+
+const type=$('reportType').value;
+const area=$('reportArea').value.trim();
+const date=$('reportDate').value;
+const desc=$('reportDesc').value.trim();
+
+if(!type||!area||!date||!desc){
+toast('Complete all required report fields.');
+return;
+}
+
+if(new Date(date+'T00:00:00')>new Date(localDate()+'T23:59:59')){
+toast('Observation date cannot be in the future.');
+return;
+}
+
+if(data.reports.length>=500){
+toast('Workspace limit reached.');
+return;
+}
+
+data.reports.push({
+id:makeId(),
+type,
+area,
+date,
+desc,
+status:'UNVERIFIED · LOCAL RECORD'
+});
+
+e.target.reset();
+$('reportDate').value=localDate();
+saveSession();
+renderReports();
+toast('Local report created. It has not been verified or submitted.');
+});
+
+/* PROJECTS */
+function renderProjects(){
+$('projectList').innerHTML=data.projects.length
+?data.projects.slice().reverse().map(p=>`
+<div class="post">
+<span class="pill">LOCAL PROJECT DRAFT</span>
+<h4>${safe(p.name)}</h4>
+<p>${safe(p.goal)}</p>
+<p class="post-meta">${safe(p.area||'Location not specified')}</p>
+${actionButtons('projects',p.id)}
+</div>`).join('')
+:'<div class="empty">No ocean project drafts yet.</div>';
+}
+
+$('projectForm').addEventListener('submit',e=>{
+e.preventDefault();
+
+const name=$('projectName').value.trim();
+const goal=$('projectGoal').value.trim();
+const area=$('projectArea').value.trim();
+
+if(!name||!goal){
+toast('Project name and objective are required.');
+return;
+}
+
+if(data.projects.length>=500){
+toast('Workspace limit reached.');
+return;
+}
+
+data.projects.push({id:makeId(),name,goal,area});
+e.target.reset();
+saveSession();
+renderProjects();
+toast('Project draft saved in this session.');
+});
+
+/* RESEARCH */
+function renderResearch(){
+$('researchList').innerHTML=data.research.length
+?data.research.slice().reverse().map(r=>`
+<div class="post">
+<span class="pill">RESEARCH OUTLINE</span>
+<h4>${safe(r.title)}</h4>
+<p>${safe(r.question)}</p>
+${r.source?`<a href="${safe(r.source)}" target="_blank" rel="noopener noreferrer">Open reference ↗</a>`:''}
+${actionButtons('research',r.id)}
+</div>`).join('')
+:'<div class="empty">No marine research outlines yet.</div>';
+}
+
+$('researchForm').addEventListener('submit',e=>{
+e.preventDefault();
+
+const title=$('researchTitle').value.trim();
+const question=$('researchQuestion').value.trim();
+const source=$('researchSource').value.trim();
+
+if(!title||!question){
+toast('Research topic and question are required.');
+return;
+}
+
+if(source&&!validHttpUrl(source)){
+toast('Only valid HTTP or HTTPS reference links are allowed.');
+return;
+}
+
+if(data.research.length>=500){
+toast('Workspace limit reached.');
+return;
+}
+
+data.research.push({id:makeId(),title,question,source});
+e.target.reset();
+saveSession();
+renderResearch();
+toast('Research outline saved in this session.');
+});
+
+/* RECORD DOWNLOAD / DELETE */
+document.addEventListener('click',e=>{
+const download=e.target.closest('[data-download]');
+
+if(download){
+const type=download.dataset.download;
+const id=download.dataset.id;
+
+if(['posts','reports','projects','research'].includes(type)){
+downloadRecord(type,id);
+}
+}
+
+const del=e.target.closest('[data-delete]');
+
+if(del){
+const type=del.dataset.delete;
+const id=del.dataset.id;
+
+if(['posts','reports','projects','research'].includes(type)){
+deleteRecord(type,id);
+}
+}
+});
+
+/* DOWNLOAD ALL */
+$('downloadAll').addEventListener('click',()=>{
+const count=data.posts.length+data.reports.length+data.projects.length+data.research.length;
+
+if(!count){
+toast('There are no records to download yet.');
+return;
+}
+
+downloadJSON('blueconnect-backup-'+localDate()+'.json',{
+app:'EcoDrop BlueConnect',
+format:'BlueConnect workspace backup',
+version:2,
+exportedAt:new Date().toISOString(),
+data
+});
+
+toast('Workspace backup download started.');
+});
+
+/* IMPORT AND REPLACE */
+$('importBtn').addEventListener('click',()=>{
+$('importFile').click();
+});
+
+$('importFile').addEventListener('change',async e=>{
+const file=e.target.files&&e.target.files[0];
+if(!file)return;
+
+try{
+if(file.size>2*1024*1024){
+throw new Error('File is too large. Maximum import size is 2 MB.');
+}
+
+const text=await file.text();
+const parsed=JSON.parse(text);
+const candidate=validateData(parsed.data||parsed);
+
+if(!candidate){
+throw new Error('This is not a valid BlueConnect backup.');
+}
+
+if(!confirm('Replace ALL current workspace records with the imported backup? This cannot be undone unless you downloaded a backup first.')){
+return;
+}
+
+data=candidate;
+saveSession();
+renderAll();
+toast('Workspace replaced successfully.');
+
+}catch(error){
+toast(error.message||'Could not import this file.');
+}finally{
+e.target.value='';
+}
+});
+
+/* CLEAR ALL */
+$('clearAll').addEventListener('click',()=>{
+const count=data.posts.length+data.reports.length+data.projects.length+data.research.length;
+
+if(!count){
+toast('Workspace is already empty.');
+return;
+}
+
+if(!confirm('Clear every post, report, project and research record in this workspace? Download a backup first if needed.')){
+return;
+}
+
+data=emptyData();
+saveSession();
+renderAll();
+toast('Workspace cleared.');
+});
+
+/* IMAGE GALLERY */
+function openImage(src,alt,title,description){
+$('modalImage').src=src;
+$('modalImage').alt=alt;
+$('modalTitle').textContent=title;
+$('modalDescription').textContent=description;
+$('imageModal').classList.add('open');
+$('closeModal').focus();
+}
+
+$('oceanGallery').addEventListener('click',e=>{
+/* Do not open the modal when a visitor clicks an image-source link. */
+if(e.target.closest('a'))return;
+
+const card=e.target.closest('.gallery-card');
+if(!card)return;
+
+const img=card.querySelector('img');
+if(!img || !img.src)return;
+
+openImage(img.src,img.alt,card.dataset.title,card.dataset.description);
+});
+
+$('oceanGallery').addEventListener('keydown',e=>{
+if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('gallery-card')){
+e.preventDefault();
+e.target.click();
+}
+});
+
+/* IMAGE ERROR FALLBACK */
+document.querySelectorAll('.gallery-card img').forEach(img=>{
+img.addEventListener('error',()=>{
+if(img.dataset.failed==='true')return;
+img.dataset.failed='true';
+img.style.display='none';
+
+const fallback=document.createElement('div');
+fallback.className='image-unavailable';
+fallback.textContent='This photograph could not be loaded. Open the image-source link below to view the original.';
+img.parentElement.insertBefore(fallback,img.nextSibling);
+});
+});
+
+function closeImageModal(){
+$('imageModal').classList.remove('open');
+$('modalImage').src='';
+}
+
+$('closeModal').addEventListener('click',closeImageModal);
+
+$('imageModal').addEventListener('click',e=>{
+if(e.target===$('imageModal'))closeImageModal();
+});
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape')closeImageModal();
+});
+
+/* PERSONAL IMAGE PREVIEW */
+$('imageUpload').addEventListener('change',e=>{
+const files=Array.from(e.target.files||[]);
+const preview=$('uploadPreview');
+preview.innerHTML='';
+
+let accepted=0;
+
+files.forEach(file=>{
+if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){
+return;
+}
+
+if(file.size>5*1024*1024){
+toast('An image exceeded the 5 MB limit and was skipped.');
+return;
+}
+
+const url=URL.createObjectURL(file);
+temporaryImageURLs.push(url);
+accepted++;
+
+const img=document.createElement('img');
+img.src=url;
+img.alt='Your marine observation image preview';
+
+img.addEventListener('click',()=>{
+openImage(
+url,
+img.alt,
+'My Marine Discovery',
+'Temporary preview only. This image has not been uploaded or saved.'
+);
+});
+
+preview.appendChild(img);
+});
+
+if(accepted){
+toast('Temporary image previews created. Nothing was uploaded.');
+}else if(files.length){
+toast('No supported images were selected.');
+}
+
+e.target.value='';
+});
+
+window.addEventListener('pagehide',()=>{
+temporaryImageURLs.forEach(url=>URL.revokeObjectURL(url));
+});
+
+/* INITIALIZE */
+function renderAll(){
+renderPosts();
+renderReports();
+renderProjects();
+renderResearch();
+}
+
+loadSession();
+renderAll();
+
+})();
+</script>
+</body>
+</html>

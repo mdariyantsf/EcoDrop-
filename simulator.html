@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>Climate Scenario Simulator | EcoDrop</title>
+
+<style>
+:root{
+  --green:#15945b;
+  --dark:#087443;
+  --light:#e9f8ef;
+  --text:#18352a;
+  --muted:#718078;
+  --border:#e2ece5;
+  --bg:#ffffff;
+  --shadow:0 8px 28px rgba(16,70,43,.07);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--dark);
+  font-size:22px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+.logo-icon{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  background:var(--light);
+  border-radius:11px;
+  font-size:20px;
+}
+
+.top-nav{
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+.top-nav a{
+  text-decoration:none;
+  color:#526359;
+  font-size:13px;
+  font-weight:700;
+}
+
+.top-nav a:hover{
+  color:var(--green);
+}
+
+.tabs{
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px;
+  display:flex;
+  gap:22px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+
+.tabs a{
+  padding:12px 0;
+  white-space:nowrap;
+  color:#68776e;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  border-bottom:2px solid transparent;
+}
+
+.tabs a.active{
+  color:var(--dark);
+  border-bottom-color:var(--green);
+}
+
+/* HERO */
+
+.hero{
+  padding:48px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#e0f7e9,#f5fcf7);
+}
+
+.eyebrow{
+  display:inline-block;
+  background:#fff;
+  color:var(--dark);
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.hero h1{
+  font-size:clamp(29px,5vw,43px);
+  line-height:1.2;
+  margin:14px 0 10px;
+  letter-spacing:-1px;
+}
+
+.hero h1 span{
+  color:var(--green);
+}
+
+.hero p{
+  max-width:720px;
+  margin:auto;
+  color:#617269;
+  font-size:15px;
+}
+
+/* MAIN */
+
+.container{
+  max-width:1050px;
+  margin:auto;
+  padding:25px 20px 60px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  margin:20px 0;
+  box-shadow:var(--shadow);
+}
+
+.card h2{
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+/* STEPS */
+
+.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+
+.step{
+  background:#f0faf4;
+  border:1px solid #e0f0e5;
+  border-radius:13px;
+  padding:17px 10px;
+  text-align:center;
+  font-size:13px;
+  font-weight:700;
+}
+
+.step-icon{
+  font-size:23px;
+  display:block;
+  margin-bottom:7px;
+}
+
+/* SLIDERS */
+
+.action-item{
+  padding:19px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.action-item:last-child{
+  border-bottom:0;
+}
+
+.action-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.action-title{
+  font-size:15px;
+  font-weight:800;
+}
+
+.action-icon{
+  font-size:22px;
+  margin-right:7px;
+}
+
+.action-value{
+  background:var(--light);
+  color:var(--dark);
+  border-radius:20px;
+  padding:5px 12px;
+  font-size:13px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.action-description{
+  color:var(--muted);
+  font-size:12px;
+  margin:7px 0 13px;
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+
+.range-labels{
+  display:flex;
+  justify-content:space-between;
+  color:#89968e;
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* BUTTONS */
+
+.button-row{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  background:var(--green);
+  color:#fff;
+  padding:14px 20px;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  background:var(--dark);
+}
+
+button.secondary{
+  background:#e8f6ed;
+  color:var(--dark);
+  border:1px solid #d7ebde;
+}
+
+button.secondary:hover{
+  background:#d8f0e1;
+}
+
+.button-row button{
+  flex:1;
+}
+
+/* RESULTS */
+
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.result-card{
+  background:#f3fbf6;
+  border:1px solid #e0efe5;
+  border-radius:14px;
+  padding:19px;
+}
+
+.result-label{
+  color:#68776e;
+  font-size:12px;
+  font-weight:700;
+}
+
+.result-value{
+  color:var(--dark);
+  font-size:29px;
+  font-weight:800;
+  margin-top:5px;
+}
+
+.result-description{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.score-panel{
+  background:#f0faf4;
+  border:1px solid #dcefe3;
+  padding:22px;
+  border-radius:15px;
+  margin-bottom:18px;
+  text-align:center;
+}
+
+.score-number{
+  font-size:45px;
+  color:var(--dark);
+  font-weight:900;
+  line-height:1.3;
+}
+
+.score-caption{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.score-track{
+  width:100%;
+  height:12px;
+  background:#dcece1;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:15px;
+}
+
+.score-fill{
+  width:0%;
+  height:100%;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .5s ease;
+}
+
+.score-status{
+  display:inline-block;
+  margin-top:12px;
+  padding:6px 13px;
+  background:#fff;
+  border-radius:20px;
+  color:var(--dark);
+  font-size:12px;
+  font-weight:800;
+}
+
+/* GRAPH */
+
+.graph-row{
+  display:grid;
+  grid-template-columns:145px 1fr 42px;
+  align-items:center;
+  gap:12px;
+  margin:17px 0;
+}
+
+.graph-name{
+  font-size:12px;
+  font-weight:700;
+}
+
+.graph-track{
+  background:#edf4ef;
+  height:13px;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.graph-fill{
+  height:100%;
+  width:0%;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .5s ease;
+}
+
+.graph-number{
+  font-size:12px;
+  font-weight:800;
+  color:var(--dark);
+  text-align:right;
+}
+
+/* RECOMMENDATIONS */
+
+.recommendation{
+  background:#f4fbf6;
+  border:1px solid #e0efe5;
+  border-radius:13px;
+  padding:16px;
+  margin:12px 0;
+}
+
+.recommendation h3{
+  color:var(--dark);
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+.recommendation p{
+  font-size:12px;
+  color:#64746a;
+}
+
+.recommendation-list{
+  list-style:none;
+}
+
+.recommendation-list li{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  color:#52665a;
+}
+
+.recommendation-list li:last-child{
+  border-bottom:0;
+}
+
+/* INFORMATION */
+
+.note{
+  background:#f3f9ff;
+  border-left:4px solid #3982c9;
+  border-radius:9px;
+  padding:15px;
+  color:#536a7e;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+.warning{
+  background:#fff9ed;
+  border-left:4px solid #e5a33a;
+  border-radius:9px;
+  padding:15px;
+  color:#775a2a;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+footer{
+  border-top:1px solid var(--border);
+  padding:25px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer strong{
+  color:var(--dark);
+}
+
+@media(max-width:700px){
+
+  .header-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .top-nav{
+    gap:16px;
+  }
+
+  .steps-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .container{
+    padding:18px 14px 45px;
+  }
+
+  .card{
+    padding:18px;
+  }
+
+  .hero{
+    padding:38px 17px;
+  }
+
+  .tabs{
+    gap:18px;
+    padding:0 15px;
+  }
+
+  .header-inner{
+    padding:13px 15px;
+  }
+
+  .graph-row{
+    grid-template-columns:105px 1fr 35px;
+    gap:8px;
+  }
+
+}
+
+@media(max-width:380px){
+
+  .action-top{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .result-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <a class="logo" href="index.html">
+      <span class="logo-icon">🌱</span>
+      EcoDrop
+    </a>
+
+    <nav class="top-nav">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="founder.html">Meet the Founder</a>
+    </nav>
+
+  </div>
+
+  <nav class="tabs">
+    <a href="climate.html">Knowledge</a>
+    <a href="ai.html">AI Climate Lab</a>
+    <a href="map.html">Climate Map</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="simulator.html" class="active">Simulator</a>
+    <a href="game.html">Climate Game</a>
+    <a href="business.html">Business Model</a>
+  </nav>
+</header>
+
+<section class="hero">
+
+  <span class="eyebrow">
+    UNITED NATIONS SDG 13 · CLIMATE ACTION
+  </span>
+
+  <h1>Climate <span>Scenario Simulator</span></h1>
+
+  <p>
+    Explore how different climate action priorities can shape
+    an environmental action strategy. Adjust the scenario,
+    compare priorities, and discover opportunities for action.
+  </p>
+
+</section>
+
+<main class="container">
+
+  <section class="card">
+
+    <h2>How to Use the Simulator</h2>
+
+    <p class="subtitle">
+      Create your own hypothetical climate action scenario.
+    </p>
+
+    <div class="steps-grid">
+
+      <div class="step">
+        <span class="step-icon">⚡</span>
+        Select Climate Actions
+      </div>
+
+      <div class="step">
+        <span class="step-icon">🌳</span>
+        Adjust Action Levels
+      </div>
+
+      <div class="step">
+        <span class="step-icon">📊</span>
+        Run Your Scenario
+      </div>
+
+      <div class="step">
+        <span class="step-icon">🌍</span>
+        Explore Recommendations
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Build Your Climate Action Scenario</h2>
+
+    <p class="subtitle">
+      Set a hypothetical action intensity for each category.
+      The percentages represent scenario settings, not measured
+      national progress or verified future outcomes.
+    </p>
+
+    <div class="action-item">
+
+      <div class="action-top">
+        <div class="action-title">
+          <span class="action-icon">⚡</span>
+          Renewable Energy
+        </div>
+
+        <span class="action-value" id="renewValue">40%</span>
+      </div>
+
+      <p class="action-description">
+        Increase the hypothetical priority given to solar,
+        wind and other renewable energy sources.
+      </p>
+
+      <input id="renew" type="range" min="0" max="100" value="40">
+
+      <div class="range-labels">
+        <span>0% · No additional priority</span>
+        <span>100% · Maximum priority</span>
+      </div>
+
+    </div>
+
+    <div class="action-item">
+
+      <div class="action-top">
+        <div class="action-title">
+          <span class="action-icon">🌳</span>
+          Forest Restoration
+        </div>
+
+        <span class="action-value" id="forestValue">25%</span>
+      </div>
+
+      <p class="action-description">
+        Increase the priority of forest conservation,
+        restoration and protection of natural ecosystems.
+      </p>
+
+      <input id="forest" type="range" min="0" max="100" value="25">
+
+      <div class="range-labels">
+        <span>0% · No additional priority</span>
+        <span>100% · Maximum priority</span>
+      </div>
+
+    </div>
+
+    <div class="action-item">
+
+      <div class="action-top">
+        <div class="action-title">
+          <span class="action-icon">🚆</span>
+          Electric Transport
+        </div>
+
+        <span class="action-value" id="transportValue">30%</span>
+      </div>
+
+      <p class="action-description">
+        Increase the hypothetical priority of cleaner
+        transportation and electric mobility.
+      </p>
+
+      <input id="transport" type="range" min="0" max="100" value="30">
+
+      <div class="range-labels">
+        <span>0% · No additional priority</span>
+        <span>100% · Maximum priority</span>
+      </div>
+
+    </div>
+
+    <div class="action-item">
+
+      <div class="action-top">
+        <div class="action-title">
+          <span class="action-icon">♻️</span>
+          Waste Recycling
+        </div>
+
+        <span class="action-value" id="recycleValue">35%</span>
+      </div>
+
+      <p class="action-description">
+        Increase the hypothetical priority of waste reduction,
+        recycling and responsible resource management.
+      </p>
+
+      <input id="recycle" type="range" min="0" max="100" value="35">
+
+      <div class="range-labels">
+        <span>0% · No additional priority</span>
+        <span>100% · Maximum priority</span>
+      </div>
+
+    </div>
+
+    <div class="button-row">
+
+      <button id="runBtn" type="button">
+        Run Climate Scenario
+      </button>
+
+      <button id="resetBtn" class="secondary" type="button">
+        Reset Scenario
+      </button>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Climate Action Scenario Results</h2>
+
+    <p class="subtitle">
+      Your results summarize the action priorities selected
+      in this scenario.
+    </p>
+
+    <div class="score-panel">
+
+      <div class="score-caption">
+        Overall Climate Action Index
+      </div>
+
+      <div class="score-number" id="scoreNumber">--</div>
+
+      <div class="score-caption">
+        Out of 100 · Educational scenario index
+      </div>
+
+      <div class="score-track">
+        <div class="score-fill" id="scoreFill"></div>
+      </div>
+
+      <div class="score-status" id="scoreStatus">
+        Waiting for simulation
+      </div>
+
+    </div>
+
+    <div class="result-grid">
+
+      <div class="result-card">
+        <div class="result-label">Renewable Energy Priority</div>
+        <div class="result-value" id="renewResult">--</div>
+        <div class="result-description">Selected scenario setting</div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-label">Forest Restoration Priority</div>
+        <div class="result-value" id="forestResult">--</div>
+        <div class="result-description">Selected scenario setting</div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-label">Electric Transport Priority</div>
+        <div class="result-value" id="transportResult">--</div>
+        <div class="result-description">Selected scenario setting</div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-label">Waste Recycling Priority</div>
+        <div class="result-value" id="recycleResult">--</div>
+        <div class="result-description">Selected scenario setting</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Scenario Comparison Graph</h2>
+
+    <p class="subtitle">
+      Compare the selected action priorities visually.
+      Each bar represents a slider setting from 0 to 100.
+    </p>
+
+    <div class="graph-row">
+      <div class="graph-name">Renewable Energy</div>
+      <div class="graph-track">
+        <div class="graph-fill" id="renewBar"></div>
+      </div>
+      <div class="graph-number" id="renewGraph">--</div>
+    </div>
+
+    <div class="graph-row">
+      <div class="graph-name">Forest Restoration</div>
+      <div class="graph-track">
+        <div class="graph-fill" id="forestBar"></div>
+      </div>
+      <div class="graph-number" id="forestGraph">--</div>
+    </div>
+
+    <div class="graph-row">
+      <div class="graph-name">Electric Transport</div>
+      <div class="graph-track">
+        <div class="graph-fill" id="transportBar"></div>
+      </div>
+      <div class="graph-number" id="transportGraph">--</div>
+    </div>
+
+    <div class="graph-row">
+      <div class="graph-name">Waste Recycling</div>
+      <div class="graph-track">
+        <div class="graph-fill" id="recycleBar"></div>
+      </div>
+      <div class="graph-number" id="recycleGraph">--</div>
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Recommended Climate Actions</h2>
+
+    <p class="subtitle">
+      Suggestions are generated from your selected action
+      priorities, not from a prediction of future climate.
+    </p>
+
+    <div id="recommendations">
+
+      <div class="recommendation">
+        <h3>Ready to Explore?</h3>
+        <p>
+          Adjust the sliders and run the scenario to receive
+          recommendations for your selected priorities.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Scientific Methodology</h2>
+
+    <p class="subtitle">
+      How the scenario index is calculated.
+    </p>
+
+    <div class="note">
+
+      <strong>Step 1 — Action settings:</strong><br>
+
+      Each slider represents a hypothetical priority level
+      between 0 and 100.
+
+      <br><br>
+
+      <strong>Step 2 — Overall index:</strong><br>
+
+      The simulator calculates the arithmetic mean of
+      the four selected action settings.
+
+      <br><br>
+
+      <strong>Formula:</strong><br>
+
+      Climate Action Index =
+      (Renewable Energy + Forest Restoration +
+      Electric Transport + Waste Recycling) ÷ 4.
+
+      <br><br>
+
+      <strong>Step 3 — Recommendations:</strong><br>
+
+      The simulator identifies lower-priority categories
+      and suggests practical areas for further attention.
+
+    </div>
+
+    <div class="warning">
+
+      <strong>Important scientific limitation:</strong><br>
+
+      This is an educational scenario tool, not a validated
+      climate model.
+
+      The index does not calculate greenhouse gas reductions,
+      future global temperature, flood probability, ecosystem
+      health or national climate performance.
+
+      Real climate projections require scientific models,
+      emissions pathways, geographical data and validated
+      assumptions.
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <strong>EcoDrop</strong> · SDG 13 — Climate Action
+
+  <br>
+
+  Created by Ariyan Tausif
+
+</footer>
+
+<script>
+"use strict";
+
+/* ELEMENT REFERENCES */
+
+const controls = {
+  renew:document.getElementById("renew"),
+  forest:document.getElementById("forest"),
+  transport:document.getElementById("transport"),
+  recycle:document.getElementById("recycle")
+};
+
+const values = {
+  renew:document.getElementById("renewValue"),
+  forest:document.getElementById("forestValue"),
+  transport:document.getElementById("transportValue"),
+  recycle:document.getElementById("recycleValue")
+};
+
+/* READ CURRENT SCENARIO */
+
+function getScenario(){
+
+  return {
+    renew:Number(controls.renew.value),
+    forest:Number(controls.forest.value),
+    transport:Number(controls.transport.value),
+    recycle:Number(controls.recycle.value)
+  };
+
+}
+
+/* UPDATE SLIDER LABELS */
+
+function updateSliderLabels(){
+
+  const scenario=getScenario();
+
+  Object.keys(scenario).forEach(function(key){
+    values[key].textContent=scenario[key]+"%";
+  });
+
+}
+
+/* CALCULATE ACTION INDEX */
+
+function calculateIndex(scenario){
+
+  const total=
+    scenario.renew+
+    scenario.forest+
+    scenario.transport+
+    scenario.recycle;
+
+  return Math.round(total/4);
+
+}
+
+/* INDEX DESCRIPTION */
+
+function getIndexDescription(score){
+
+  if(score>=75){
+    return {
+      label:"High Action Priority",
+      message:"Your scenario assigns relatively high priority to all four climate action categories."
+    };
+  }
+
+  if(score>=50){
+    return {
+      label:"Moderate Action Priority",
+      message:"Your scenario includes several meaningful climate action priorities, with room for further improvement."
+    };
+  }
+
+  if(score>=25){
+    return {
+      label:"Developing Action Priority",
+      message:"Your scenario has some climate action priorities, but several categories could receive greater attention."
+    };
+  }
+
+  return {
+    label:"Low Action Priority",
+    message:"Your scenario currently assigns relatively low priority to the selected climate action categories."
+  };
+
+}
+
+/* UPDATE GRAPH */
+
+function updateGraph(scenario){
+
+  const items=["renew","forest","transport","recycle"];
+
+  items.forEach(function(key){
+
+    document.getElementById(key+"Bar")
+      .style.width=scenario[key]+"%";
+
+    document.getElementById(key+"Graph")
+      .textContent=scenario[key]+"%";
+
+  });
+
+}
+
+/* GENERATE RECOMMENDATIONS */
+
+function generateRecommendations(scenario){
+
+  const categories=[
+    {
+      key:"renew",
+      title:"Renewable Energy",
+      icon:"⚡",
+      advice:"Explore suitable solar and wind energy opportunities, improve energy efficiency and support cleaner electricity systems."
+    },
+    {
+      key:"forest",
+      title:"Forest Restoration",
+      icon:"🌳",
+      advice:"Support native tree restoration, protect existing forests and improve long-term ecosystem conservation."
+    },
+    {
+      key:"transport",
+      title:"Electric Transport",
+      icon:"🚆",
+      advice:"Encourage cleaner public transportation, safe walking and cycling infrastructure, and appropriate electric mobility."
+    },
+    {
+      key:"recycle",
+      title:"Waste Recycling",
+      icon:"♻️",
+      advice:"Improve waste separation, recycling access, material reuse and responsible waste management."
+    }
+  ];
+
+  const sorted=categories.slice().sort(function(a,b){
+    return scenario[a.key]-scenario[b.key];
+  });
+
+  const lowest=sorted.filter(function(item){
+    return scenario[item.key]<50;
+  });
+
+  const container=document.getElementById("recommendations");
+
+  container.innerHTML="";
+
+  if(lowest.length===0){
+
+    const message=document.createElement("div");
+
+    message.className="recommendation";
+
+    /* FIXED: MISSING QUOTATION MARK */
+
+    message.innerHTML=
+      "<h3>🌍 Balanced Action Priorities</h3>"+
+      "<p>Your scenario gives at least 50% priority to all four categories. "+
+      "Continue exploring practical implementation, local needs and "+
+      "measurable outcomes.</p>";
+
+    container.appendChild(message);
+
+  }
+
+  lowest.forEach(function(item){
+
+    const article=document.createElement("article");
+    article.className="recommendation";
+
+    const title=document.createElement("h3");
+
+    title.textContent=item.icon+" "+item.title+
+      " — "+scenario[item.key]+"%";
+
+    const paragraph=document.createElement("p");
+    paragraph.textContent=item.advice;
+
+    article.appendChild(title);
+    article.appendChild(paragraph);
+
+    container.appendChild(article);
+
+  });
+
+  if(lowest.length===0){
+
+    const extra=document.createElement("article");
+    extra.className="recommendation";
+
+    extra.innerHTML=
+      "<h3>📊 Next Step</h3>"+
+      "<p>Define measurable local targets and identify "+
+      "reliable data sources before estimating actual climate outcomes.</p>";
+
+    container.appendChild(extra);
+
+  }
+
+}
+
+/* RUN SIMULATION */
+
+function simulate(){
+
+  const scenario=getScenario();
+
+  const score=calculateIndex(scenario);
+
+  const description=getIndexDescription(score);
+
+  document.getElementById("scoreNumber")
+    .textContent=score;
+
+  document.getElementById("scoreFill")
+    .style.width=score+"%";
+
+  document.getElementById("scoreStatus")
+    .textContent=description.label;
+
+  document.getElementById("scoreStatus")
+    .title=description.message;
+
+  document.getElementById("renewResult")
+    .textContent=scenario.renew+"%";
+
+  document.getElementById("forestResult")
+    .textContent=scenario.forest+"%";
+
+  document.getElementById("transportResult")
+    .textContent=scenario.transport+"%";
+
+  document.getElementById("recycleResult")
+    .textContent=scenario.recycle+"%";
+
+  updateGraph(scenario);
+
+  generateRecommendations(scenario);
+
+}
+
+/* RESET */
+
+function resetScenario(){
+
+  controls.renew.value=40;
+  controls.forest.value=25;
+  controls.transport.value=30;
+  controls.recycle.value=35;
+
+  updateSliderLabels();
+
+  document.getElementById("scoreNumber")
+    .textContent="--";
+
+  document.getElementById("scoreFill")
+    .style.width="0%";
+
+  document.getElementById("scoreStatus")
+    .textContent="Waiting for simulation";
+
+  document.getElementById("scoreStatus")
+    .removeAttribute("title");
+
+  document.getElementById("renewResult")
+    .textContent="--";
+
+  document.getElementById("forestResult")
+    .textContent="--";
+
+  document.getElementById("transportResult")
+    .textContent="--";
+
+  document.getElementById("recycleResult")
+    .textContent="--";
+
+  ["renew","forest","transport","recycle"].forEach(function(key){
+
+    document.getElementById(key+"Bar").style.width="0%";
+
+    document.getElementById(key+"Graph").textContent="--";
+
+  });
+
+  document.getElementById("recommendations").innerHTML=
+    '<div class="recommendation">'+
+    '<h3>Ready to Explore?</h3>'+
+    '<p>Adjust the sliders and run the scenario to receive recommendations.</p>'+
+    '</div>';
+
+}
+
+/* EVENT LISTENERS */
+
+Object.keys(controls).forEach(function(key){
+
+  controls[key].addEventListener("input",function(){
+    updateSliderLabels();
+  });
+
+});
+
+document.getElementById("runBtn")
+  .addEventListener("click",simulate);
+
+document.getElementById("resetBtn")
+  .addEventListener("click",resetScenario);
+
+/* INITIAL STATE */
+
+updateSliderLabels();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09271c">
+<meta name="description" content="EarthPulse Waste Intelligence Lab — optical image analysis, material sorting guidance, waste safety assessment, and urban action planning.">
+<title>Waste Intelligence Lab | EarthPulse</title>
+
+<style>
+:root {
+  --bg:#f5f8ef;
+  --paper:#fff;
+  --ink:#123c2c;
+  --green:#126447;
+  --green2:#25835b;
+  --lime:#b7ef83;
+  --soft:#e8f5e6;
+  --muted:#5e7669;
+  --line:#dce9dc;
+  --warning:#fff2d6;
+  --danger:#9b3d2d;
+  --shadow:0 12px 35px rgba(18,60,44,.07);
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+button,input,select,textarea { font:inherit; }
+button,a { touch-action:manipulation; }
+button { cursor:pointer; }
+a { color:inherit; }
+
+:focus-visible {
+  outline:3px solid var(--green2);
+  outline-offset:3px;
+}
+
+/* HEADER */
+
+.topbar {
+  background:rgba(8,39,27,.97);
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.top-inner {
+  max-width:1240px;
+  margin:auto;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:#fff;
+}
+
+.brand-mark {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--lime);
+  color:#103e2a;
+  font-size:20px;
+}
+
+.brand-text-wrap { display:flex; flex-direction:column; }
+.brand-name { font-size:1.1rem; line-height:1.1; font-weight:900; }
+.brand-name span { color:var(--lime); }
+.brand-sub { font-size:.68rem; color:#c2d9ca; }
+
+.main-nav { display:flex; gap:6px; flex-wrap:wrap; }
+
+.nav-btn {
+  text-decoration:none;
+  color:#fff;
+  font-size:.8rem;
+  font-weight:700;
+  padding:7px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);
+}
+
+.nav-btn:hover { background:rgba(183,239,131,.15); }
+
+/* SDG NAVIGATION */
+
+.sdg-nav-bar {
+  background:#0c3324;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  padding:10px 16px;
+  overflow-x:auto;
+}
+
+.sdg-nav-inner {
+  max-width:1240px;
+  margin:auto;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:nowrap;
+  white-space:nowrap;
+}
+
+.sdg-nav-btn {
+  text-decoration:none;
+  color:#d7ebd9;
+  font-size:.78rem;
+  font-weight:800;
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid rgba(183,239,131,.3);
+  background:rgba(255,255,255,.05);
+}
+
+.sdg-nav-btn:hover,
+.sdg-nav-btn.active {
+  background:var(--lime);
+  color:#09271c;
+  border-color:var(--lime);
+}
+
+/* PAGE */
+
+.page {
+  max-width:1240px;
+  margin:auto;
+  padding:20px 16px 50px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  border-radius:24px;
+  padding:clamp(22px,4vw,50px);
+  background:linear-gradient(105deg,#f9fbf2 0%,#edf6df 51%,#b9dcaa 100%);
+  border:1px solid #d9e9d3;
+  box-shadow:var(--shadow);
+}
+
+.hero-content { max-width:760px; }
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:#dff0bb;
+  color:#174a30;
+  font-size:.75rem;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+h1 {
+  margin:14px 0 10px;
+  font-size:clamp(2.1rem,5vw,3.8rem);
+  line-height:1.05;
+  letter-spacing:-1.5px;
+}
+
+h2 {
+  font-size:clamp(1.4rem,3vw,1.9rem);
+  line-height:1.2;
+  margin:0 0 8px;
+}
+
+h3 {
+  margin:0 0 6px;
+  font-size:1.1rem;
+  color:var(--green);
+}
+
+p { margin:6px 0 12px; }
+
+.lead {
+  font-size:clamp(.95rem,1.8vw,1.12rem);
+  color:#375b49;
+}
+
+.small { font-size:.78rem; color:var(--muted); }
+
+.kicker {
+  color:var(--green);
+  font-size:.72rem;
+  font-weight:900;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+/* BUTTONS */
+
+.btn-row {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.btn {
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:10px 14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background:var(--green);
+  color:#fff;
+  text-decoration:none;
+  font-weight:800;
+  font-size:.88rem;
+  transition:background .15s;
+}
+
+.btn:hover { background:#0a5038; }
+
+.btn.secondary {
+  background:#fff;
+  color:var(--green);
+  border-color:#cbded0;
+}
+
+.btn.secondary:hover { background:var(--soft); }
+
+.btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+/* SECTIONS AND CARDS */
+
+.section { margin-top:36px; }
+
+.section-head {
+  max-width:800px;
+  margin-bottom:16px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:14px;
+}
+
+.card {
+  grid-column:span 12;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+
+@media(min-width:768px) {
+  .card.wide { grid-column:span 6; }
+  .card.full { grid-column:span 12; }
+}
+
+.card-head {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.icon-box {
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:#dcf5df;
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
+
+/* FORMS */
+
+label {
+  display:block;
+  font-size:.85rem;
+  font-weight:800;
+  margin:12px 0 4px;
+}
+
+input,select,textarea {
+  display:block;
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #d4e2d5;
+  border-radius:10px;
+  background:#fbfdf9;
+  color:var(--ink);
+}
+
+textarea { min-height:90px; resize:vertical; }
+
+input[type="file"] {
+  padding:8px;
+  background:#f7fbf4;
+}
+
+input[type="checkbox"] {
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
+  margin:2px 0;
+  accent-color:var(--green);
+}
+
+.help-text {
+  display:block;
+  color:var(--muted);
+  font-size:.77rem;
+  margin-top:4px;
+}
+
+.status {
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#f0f6ed;
+  color:var(--muted);
+  font-size:.82rem;
+  font-weight:600;
+}
+
+.status.success { background:#e6f6e6; color:#165b39; }
+.status.warn { background:#fff2d6; color:#744d0b; }
+.status.error { background:#fff0ec; color:var(--danger); }
+
+/* IMAGE ANALYZER */
+
+.drop-zone {
+  margin-top:12px;
+  padding:18px 12px;
+  text-align:center;
+  border:1.5px dashed #9dc8a6;
+  border-radius:14px;
+  background:#f3faf0;
+  transition:background .2s;
+}
+
+.drop-zone.dragover {
+  background:#e2f3dd;
+  border-color:var(--green);
+}
+
+.preview {
+  display:none;
+  margin-top:12px;
+  padding:10px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#f9fcf7;
+}
+
+.preview img {
+  display:block;
+  max-width:100%;
+  max-height:240px;
+  object-fit:contain;
+  margin:auto;
+  border-radius:8px;
+}
+
+.preview-name {
+  text-align:center;
+  overflow-wrap:anywhere;
+  font-size:.8rem;
+  margin-top:6px;
+}
+
+/* RESULTS */
+
+.result {
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#f8fbf5;
+  margin-top:12px;
+  overflow-wrap:anywhere;
+  font-size:.9rem;
+}
+
+.result h4 {
+  margin:0 0 8px;
+  color:var(--green);
+  font-size:1.05rem;
+}
+
+.result ul,.result ol {
+  padding-left:20px;
+  margin:8px 0;
+}
+
+.result li { margin:6px 0; }
+
+.metric-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin-top:12px;
+}
+
+.metric {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:11px;
+  min-width:0;
+}
+
+.metric strong {
+  display:block;
+  color:var(--green);
+  font-size:1.15rem;
+  overflow-wrap:anywhere;
+}
+
+.metric span {
+  display:block;
+  color:var(--muted);
+  font-size:.73rem;
+  font-weight:700;
+}
+
+.color-swatch {
+  width:100%;
+  height:34px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,.12);
+  margin-top:8px;
+}
+
+.notice {
+  background:var(--warning);
+  border:1px solid #f0dfb9;
+  border-radius:12px;
+  padding:12px 14px;
+  color:#654d20;
+  font-size:.82rem;
+  margin-top:14px;
+}
+
+.info-box {
+  background:#eaf5e6;
+  border:1px solid #d3e6cf;
+  border-radius:12px;
+  padding:13px;
+  color:#456553;
+  font-size:.85rem;
+  margin-top:12px;
+}
+
+/* MATERIAL CHOICES */
+
+.choice-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+  margin-top:12px;
+}
+
+@media(min-width:600px) {
+  .choice-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(min-width:900px) {
+  .choice-grid { grid-template-columns:repeat(4,1fr); }
+}
+
+.choice {
+  border:1px solid var(--line);
+  background:#fbfdf9;
+  border-radius:10px;
+  padding:12px;
+  text-align:left;
+  color:var(--ink);
+  transition:all .15s;
+}
+
+.choice:hover,.choice.active {
+  border-color:var(--green);
+  background:var(--soft);
+}
+
+.choice strong {
+  display:block;
+  margin-bottom:2px;
+  font-size:.88rem;
+}
+
+.choice span {
+  display:block;
+  color:var(--muted);
+  font-size:.75rem;
+}
+
+/* CHECKBOXES */
+
+.check-row {
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  margin:12px 0;
+}
+
+.check-row label {
+  font-weight:500;
+  margin:0;
+  font-size:.85rem;
+}
+
+/* ACTION FRAMEWORK */
+
+.plan-step {
+  border-left:3px solid var(--green2);
+  padding:9px 12px;
+  margin:12px 0;
+  background:#f3f9f0;
+  border-radius:0 9px 9px 0;
+}
+
+.plan-step strong {
+  display:block;
+  color:var(--green);
+  margin-bottom:4px;
+}
+
+.transparency {
+  background:#eaf5e6;
+  border:1px solid #d3e6cf;
+  border-radius:16px;
+  padding:18px;
+  margin-top:20px;
+}
+
+.transparency h3 { margin-bottom:8px; }
+
+.transparency p,.transparency li {
+  color:#456553;
+  font-size:.87rem;
+}
+
+.transparency ul { padding-left:20px; }
+
+/* FOOTER */
+
+footer {
+  background:#09271c;
+  color:#eaf6eb;
+  padding:24px 16px;
+  text-align:center;
+  border-top:4px solid #83c65e;
+  margin-top:40px;
+}
+
+.footer-brand { font-weight:900; font-size:1.1rem; }
+.footer-brand span { color:var(--lime); }
+.footer-sub { color:#b6cdbd; font-size:.78rem; }
+
+.footer-nav {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0;
+  font-size:.8rem;
+}
+
+.footer-nav a { color:#eaf6eb; text-decoration:none; }
+
+@media(max-width:600px) {
+  .top-inner { justify-content:center; }
+  .main-nav { justify-content:center; }
+  .sdg-nav-inner { justify-content:flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="topbar">
+  <div class="top-inner">
+
+    <a href="index.html" class="brand" aria-label="EarthPulse Home">
+      <span class="brand-mark" aria-hidden="true">🌱</span>
+
+      <span class="brand-text-wrap">
+        <span class="brand-name">Earth<span>Pulse</span></span>
+        <span class="brand-sub">Sustainable Cities & Action</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-btn" href="index.html">⌂ Home</a>
+      <a class="nav-btn" href="explore.html">◎ Explore</a>
+      <a class="nav-btn" href="founder.html">♙ Meet Founder</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- SDG 11 NAVIGATION -->
+
+<nav class="sdg-nav-bar" aria-label="SDG 11 Navigation">
+  <div class="sdg-nav-inner">
+    <a class="sdg-nav-btn active" href="waste-lab.html">1. Waste Lab</a>
+    <a class="sdg-nav-btn" href="circular-innovation.html">2. Circular Studio</a>
+    <a class="sdg-nav-btn" href="sustainable-cities.html">3. Sustainable Cities</a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        ♻ SDG 11 · SUSTAINABLE CITIES & COMMUNITIES
+      </span>
+
+      <h1>Waste Intelligence Lab</h1>
+
+      <p class="lead">
+        An interactive urban waste learning workspace combining
+        optical image analysis, material sorting guidance,
+        responsible hazard assessment, and customized action planning.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn" href="#workspace">Optical Image Analyzer ↓</a>
+        <a class="btn secondary" href="#prevention">Action Plan Engine</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 1: IMAGE ANALYZER -->
+
+  <section class="section" id="workspace">
+
+    <div class="section-head">
+      <span class="kicker">01 · Optical Image Analysis</span>
+
+      <h2>Upload Photo & Analyze Its Visual Properties</h2>
+
+      <p>
+        Upload a waste-related image to examine its average RGB
+        values, brightness, color distribution, and pixel statistics.
+        This tool analyzes visual properties only; it does not
+        identify the physical material.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card wide">
+
+        <div class="card-head">
+          <div class="icon-box">📷</div>
+
+          <div>
+            <h3>Image Upload Workspace</h3>
+            <p class="small">
+              JPG, PNG or WEBP image · Maximum 5 MB
+            </p>
+          </div>
+        </div>
+
+        <label for="wasteImage">Select an Image</label>
+
+        <input
+          id="wasteImage"
+          type="file"
+          accept="image/jpeg,image/png,image/webp">
+
+        <div class="drop-zone" id="dropZone">
+          <div style="font-size:28px;color:var(--green)">⇧</div>
+
+          <strong>Drag & Drop or Browse an Image</strong>
+
+          <p class="small">
+            Your image is analyzed locally in this browser.
+          </p>
+        </div>
+
+        <div class="preview" id="imagePreview">
+          <img id="previewImg" alt="Selected image preview">
+          <div class="preview-name" id="previewName"></div>
+        </div>
+
+        <div class="status" id="imageStatus" role="status" aria-live="polite">
+          Ready for image upload.
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="runAiScan" disabled>
+            Analyze Image
+          </button>
+
+          <button class="btn secondary" type="button" id="clearImage">
+            Remove Image
+          </button>
+        </div>
+
+      </article>
+
+      <article class="card wide">
+
+        <div class="card-head">
+          <div class="icon-box">🔬</div>
+
+          <div>
+            <h3>Optical Analysis Report</h3>
+            <p class="small">
+              Measured image statistics
+            </p>
+          </div>
+        </div>
+
+        <div class="result" id="scannerResult" aria-live="polite">
+
+          <h4>Awaiting Image</h4>
+
+          <p>
+            Upload an image and click Analyze Image to generate
+            its optical analysis report.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="transparency">
+      <h3>How This Analyzer Works</h3>
+
+      <p>
+        The browser draws a reduced copy of your image onto an
+        HTML Canvas and reads its pixel color values. It calculates
+        average red, green, and blue values, brightness, saturation,
+        and basic color distribution.
+      </p>
+
+      <p>
+        These measurements describe the image, not the chemical
+        composition or physical identity of the photographed object.
+        A real material recognition system would require a properly
+        trained and tested image-classification model.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- SECTION 2: MATERIAL GUIDES -->
+
+  <section class="section" id="sorting">
+
+    <div class="section-head">
+      <span class="kicker">02 · Material Handling Intelligence</span>
+
+      <h2>Material Sorting & Recovery Directory</h2>
+
+      <p>
+        Select a material category to view practical sorting,
+        reuse, recycling, and disposal guidance. Local collection
+        rules and facility availability may differ.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card full">
+
+        <div class="choice-grid" id="materialChoices">
+
+          <button class="choice" type="button" data-material="plastic">
+            <strong>♧ Plastic</strong>
+            <span>Containers, packaging, bottles</span>
+          </button>
+
+          <button class="choice" type="button" data-material="paper">
+            <strong>▤ Paper & Cardboard</strong>
+            <span>Boxes, sheets, cartons</span>
+          </button>
+
+          <button class="choice" type="button" data-material="glass">
+            <strong>◇ Glass</strong>
+            <span>Jars, bottles, glassware</span>
+          </button>
+
+          <button class="choice" type="button" data-material="metal">
+            <strong>▱ Metal</strong>
+            <span>Cans, foils, hardware</span>
+          </button>
+
+          <button class="choice" type="button" data-material="food">
+            <strong>♧ Organic Waste</strong>
+            <span>Food scraps, compostables</span>
+          </button>
+
+          <button class="choice" type="button" data-material="textile">
+            <strong>▧ Textiles</strong>
+            <span>Garments, fabrics, footwear</span>
+          </button>
+
+          <button class="choice" type="button" data-material="electronics">
+            <strong>⌁ Electronics</strong>
+            <span>Phones, devices, circuit boards</span>
+          </button>
+
+          <button class="choice" type="button" data-material="battery">
+            <strong>▣ Batteries</strong>
+            <span>Rechargeables & dry cells</span>
+          </button>
+
+        </div>
+
+        <div class="result" id="guideOutput" aria-live="polite">
+
+          <h4>Material Handling Guide</h4>
+
+          <p>
+            Select a material category above to view its
+            recommended handling practices.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="info-box">
+      <strong>Important:</strong>
+      A material's technical recyclability does not guarantee
+      that it is accepted by every local recycling service.
+      Always check the rules of the receiving facility.
+    </div>
+
+  </section>
+
+  <!-- SECTION 3: HAZARD ASSESSMENT -->
+
+  <section class="section" id="ewaste">
+
+    <div class="section-head">
+      <span class="kicker">03 · Responsible Waste Safety</span>
+
+      <h2>Urban Hazard Risk Assessment</h2>
+
+      <p>
+        Identify warning conditions before an item enters a
+        collection or recycling system. This checklist provides
+        general precautionary guidance, not a professional
+        hazard inspection.
+      </p>
+
+    </div>
+
+    <div class="grid">
+
+      <article class="card wide">
+
+        <div class="card-head">
+          <div class="icon-box">⚠</div>
+
+          <div>
+            <h3>Hazard Assessment Checklist</h3>
+            <p class="small">
+              Select all conditions that apply.
+            </p>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="riskBattery">
+
+          <label for="riskBattery">
+            The item contains a lithium-ion, lithium-polymer,
+            rechargeable, or other battery.
+          </label>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="riskDamaged">
+
+          <label for="riskDamaged">
+            The item or battery appears swollen, damaged,
+            unusually hot, corroded, or leaking.
+          </label>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="riskUnknown">
+
+          <label for="riskUnknown">
+            The material composition or chemical contents are unknown.
+          </label>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="riskData">
+
+          <label for="riskData">
+            The device contains personal information,
+            accounts, or digital storage.
+          </label>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="riskSharp">
+
+          <label for="riskSharp">
+            The item contains broken glass, sharp edges,
+            or exposed components that could cause injury.
+          </label>
+        </div>
+
+        <div class="btn-row">
+
+          <button class="btn" type="button" id="checkRisk">
+            Evaluate Safety Precautions
+          </button>
+
+          <button class="btn secondary" type="button" id="clearRisk">
+            Clear Selection
+          </button>
+
+        </div>
+
+      </article>
+
+      <article class="card wide">
+
+        <h3>Safety Assessment Report</h3>
+
+        <div class="result" id="riskResult" aria-live="polite">
+
+          <h4>Awaiting Assessment</h4>
+
+          <p>
+            Select the relevant conditions and click
+            Evaluate Safety Precautions.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="notice">
+      If an item is damaged, leaking, swollen, or unusually hot,
+      do not attempt to open, repair, or handle it. Keep people
+      away and seek advice from appropriate local emergency
+      services or authorized waste professionals.
+    </div>
+
+  </section>
+
+  <!-- SECTION 4: ACTION PLAN GENERATOR -->
+
+  <section class="section" id="prevention">
+
+    <div class="section-head">
+
+      <span class="kicker">04 · Urban Action Strategy Generator</span>
+
+      <h2>Customized Waste Management Action Plan</h2>
+
+      <p>
+        Configure your environment, waste stream, collection
+        frequency, and priority. The engine will generate a
+        context-specific four-stage action framework with
+        practical review indicators.
+      </p>
+
+    </div>
+
+    <div class="grid">
+
+      <article class="card wide">
+
+        <form id="preventionForm">
+
+          <label for="planArea">
+            Target Environment
+          </label>
+
+          <select id="planArea" required>
+            <option value="">Select target environment</option>
+            <option value="Residential Household">Residential Household</option>
+            <option value="Educational Institution">Educational Institution</option>
+            <option value="Commercial Business Site">Commercial Business Site</option>
+            <option value="Urban Neighborhood Community">Urban Neighborhood Community</option>
+          </select>
+
+          <label for="wasteType">
+            Primary Waste Stream
+          </label>
+
+          <select id="wasteType" required>
+            <option value="">Select primary waste stream</option>
+            <option value="Single-use Plastics">Single-use Plastics & Packaging</option>
+            <option value="Organic Food Waste">Organic & Food Waste</option>
+            <option value="Electronic Waste">Electronic Waste & Batteries</option>
+            <option value="Paper & Packaging">Paper, Packaging & Cardboard</option>
+            <option value="Textiles & Garments">Textiles & Garments</option>
+          </select>
+
+          <label for="frequency">
+            Waste Generation Frequency
+          </label>
+
+          <select id="frequency" required>
+            <option value="">Select frequency</option>
+            <option value="Daily">Daily</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Monthly">Monthly</option>
+          </select>
+
+          <label for="firstAction">
+            Primary Strategic Priority
+          </label>
+
+          <select id="firstAction" required>
+            <option value="">Select priority</option>
+            <option value="Source Reduction">
+              Source Reduction & Sustainable Procurement
+            </option>
+            <option value="Reuse Systems">
+              Reuse Systems & Refill Infrastructure
+            </option>
+            <option value="Material Separation">
+              High-Quality Material Separation
+            </option>
+            <option value="Community Engagement">
+              Community Engagement & Education
+            </option>
+          </select>
+
+          <label for="planDeadline">
+            Target Review Date
+          </label>
+
+          <input id="planDeadline" type="date" required>
+
+          <span class="help-text">
+            Choose today or a future date.
+          </span>
+
+          <label for="planNotes">
+            Additional Project Context (Optional)
+          </label>
+
+          <textarea
+            id="planNotes"
+            maxlength="500"
+            placeholder="Example: Limited collection points, no dedicated recycling bins, or community participation challenges."></textarea>
+
+          <span class="help-text">
+            Maximum 500 characters.
+          </span>
+
+          <div class="btn-row">
+
+            <button class="btn" type="submit">
+              Generate Action Plan
+            </button>
+
+            <button
+              class="btn secondary"
+              type="button"
+              id="downloadPlan"
+              disabled>
+              Download Plan (.txt)
+            </button>
+
+            <button
+              class="btn secondary"
+              type="button"
+              id="resetPlan">
+              Reset
+            </button>
+
+          </div>
+
+        </form>
+
+        <div class="status" id="planStatus" role="status" aria-live="polite">
+          Action planning engine ready.
+        </div>
+
+      </article>
+
+      <article class="card wide">
+
+        <h3>Generated Action Framework</h3>
+
+        <div class="result" id="planOutput" aria-live="polite">
+
+          <h4>Awaiting Configuration</h4>
+
+          <p>
+            Complete the form to generate a customized
+            waste management action plan.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- TRANSPARENCY -->
+
+  <section class="section">
+
+    <div class="transparency">
+
+      <h3>Data & Methodology Transparency</h3>
+
+      <ul>
+        <li>
+          Image analysis uses browser-based pixel calculations.
+          No AI material recognition is claimed.
+        </li>
+
+        <li>
+          Material guides are educational guidance.
+          Local recycling rules may differ.
+        </li>
+
+        <li>
+          The hazard checklist is not a substitute for
+          professional safety assessment.
+        </li>
+
+        <li>
+          The action plan is generated from predefined,
+          context-specific planning rules. It is not a
+          verified engineering or municipal waste-management plan.
+        </li>
+
+        <li>
+          No live sensor, municipal database, collection service,
+          or external waste-management API is connected.
+        </li>
+      </ul>
+
+    </div>
+
+  </section>
+
+  <!-- NAVIGATION -->
+
+  <section class="section">
+
+    <div class="btn-row" style="justify-content:space-between;">
+
+      <a class="btn secondary" href="index.html">
+        ← Back to Home
+      </a>
+
+      <a class="btn" href="circular-innovation.html">
+        Next: Circular Studio →
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-brand">
+    Earth<span>Pulse</span>
+  </div>
+
+  <p class="footer-sub">
+    Small Actions. Big Changes.
+  </p>
+
+  <div class="footer-nav">
+    <a href="index.html">Home</a>
+    ·
+    <a href="explore.html">Explore</a>
+    ·
+    <a href="founder.html">Meet Founder</a>
+  </div>
+
+  <p class="footer-sub">
+    Created by Ariyan Tausif · SDG 11 Sustainable Cities
+  </p>
+
+</footer>
+
+<script>
+"use strict";
+
+/* =========================================================
+   SHARED HELPERS
+========================================================= */
+
+function setStatus(element, message, type = "") {
+  element.textContent = message;
+  element.className = "status" + (type ? " " + type : "");
+}
+
+function makeElement(tag, text, className) {
+  const element = document.createElement(tag);
+
+  if (text !== undefined && text !== null) {
+    element.textContent = text;
+  }
+
+  if (className) {
+    element.className = className;
+  }
+
+  return element;
+}
+
+function addParagraph(container, text) {
+  const p = makeElement("p", text);
+  container.appendChild(p);
+  return p;
+}
+
+function addList(container, items) {
+  const list = document.createElement("ul");
+
+  items.forEach(function(item) {
+    const li = makeElement("li", item);
+    list.appendChild(li);
+  });
+
+  container.appendChild(list);
+  return list;
+}
+
+function formatNumber(number, decimals = 2) {
+  return new Intl.NumberFormat("en-US", {
+    maximumFractionDigits:decimals
+  }).format(number);
+}
+
+function clearContainer(container) {
+  container.replaceChildren();
+}
+
+function createMetric(container, value, label) {
+  const box = makeElement("div", null, "metric");
+
+  const strong = makeElement("strong", value);
+  const span = makeElement("span", label);
+
+  box.appendChild(strong);
+  box.appendChild(span);
+  container.appendChild(box);
+}
+
+/* =========================================================
+   1. OPTICAL IMAGE ANALYZER
+========================================================= */
+
+const imageInput = document.getElementById("wasteImage");
+const dropZone = document.getElementById("dropZone");
+const imagePreview = document.getElementById("imagePreview");
+const previewImg = document.getElementById("previewImg");
+const previewName = document.getElementById("previewName");
+const imageStatus = document.getElementById("imageStatus");
+const runScanButton = document.getElementById("runAiScan");
+const scannerResult = document.getElementById("scannerResult");
+
+let loadedFile = null;
+let currentImageURL = null;
+
+function resetImageState() {
+
+  if (currentImageURL) {
+    URL.revokeObjectURL(currentImageURL);
+    currentImageURL = null;
+  }
+
+  imageInput.value = "";
+  previewImg.removeAttribute("src");
+  previewName.textContent = "";
+  imagePreview.style.display = "none";
+
+  loadedFile = null;
+  runScanButton.disabled = true;
+
+  clearContainer(scannerResult);
+
+  scannerResult.appendChild(
+    makeElement("h4", "Awaiting Image")
+  );
+
+  addParagraph(
+    scannerResult,
+    "Upload an image and click Analyze Image to generate its optical analysis report."
+  );
+
+  setStatus(imageStatus, "Ready for image upload.");
+
+}
+
+function processLoadedImage(file) {
+
+  if (!file) return;
+
+  const validTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!validTypes.includes(file.type)) {
+    resetImageState();
+    setStatus(
+      imageStatus,
+      "Unsupported file format. Please use JPG, PNG, or WEBP.",
+      "error"
+    );
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    resetImageState();
+    setStatus(
+      imageStatus,
+      "File exceeds the 5MB upload limit.",
+      "error"
+    );
+    return;
+  }
+
+  if (currentImageURL) {
+    URL.revokeObjectURL(currentImageURL);
+  }
+
+  loadedFile = file;
+  currentImageURL = URL.createObjectURL(file);
+
+  previewImg.onload = function() {
+
+    imagePreview.style.display = "block";
+
+    previewName.textContent =
+      file.name + " (" +
+      formatNumber(file.size / 1024, 1) +
+      " KB)";
+
+    runScanButton.disabled = false;
+
+    setStatus(
+      imageStatus,
+      "Image loaded successfully. Ready for optical analysis.",
+      "success"
+    );
+
+  };
+
+  previewImg.onerror = function() {
+
+    resetImageState();
+
+    setStatus(
+      imageStatus,
+      "The selected image could not be decoded.",
+      "error"
+    );
+
+  };
+
+  previewImg.src = currentImageURL;
+
+}
+
+imageInput.addEventListener("change", function() {
+  processLoadedImage(imageInput.files[0]);
+});
+
+dropZone.addEventListener("dragover", function(event) {
+  event.preventDefault();
+  dropZone.classList.add("dragover");
+});
+
+dropZone.addEventListener("dragleave", function() {
+  dropZone.classList.remove("dragover");
+});
+
+dropZone.addEventListener("drop", function(event) {
+
+  event.preventDefault();
+  dropZone.classList.remove("dragover");
+
+  const files = event.dataTransfer.files;
+
+  if (files && files.length > 0) {
+    processLoadedImage(files[0]);
+  }
+
+});
+
+document.getElementById("clearImage").addEventListener(
+  "click",
+  resetImageState
+);
+
+/* RUN PIXEL ANALYSIS */
+
+runScanButton.addEventListener("click", function() {
+
+  if (!loadedFile || !previewImg.complete || !previewImg.naturalWidth) {
+    setStatus(
+      imageStatus,
+      "Please load a valid image before analyzing.",
+      "error"
+    );
+    return;
+  }
+
+  runScanButton.disabled = true;
+
+  setStatus(
+    imageStatus,
+    "Analyzing image pixels in your browser...",
+    "warn"
+  );
+
+  try {
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d", {
+      willReadFrequently:true
+    });
+
+    if (!context) {
+      throw new Error("Canvas is not available in this browser.");
+    }
+
+    const width = 96;
+    const height = 96;
+
+    canvas.width = width;
+    canvas.height = height;
+
+    context.drawImage(previewImg, 0, 0, width, height);
+
+    const imageData = context.getImageData(
+      0, 0, width, height
+    ).data;
+
+    let redTotal = 0;
+    let greenTotal = 0;
+    let blueTotal = 0;
+    let brightnessTotal = 0;
+    let saturationTotal = 0;
+
+    let brightPixels = 0;
+    let darkPixels = 0;
+    let neutralPixels = 0;
+    let colorfulPixels = 0;
+
+    let redDominant = 0;
+    let greenDominant = 0;
+    let blueDominant = 0;
+
+    const pixelCount = width * height;
+
+    for (let i = 0; i < imageData.length; i += 4) {
+
+      const r = imageData[i];
+      const g = imageData[i + 1];
+      const b = imageData[i + 2];
+
+      redTotal += r;
+      greenTotal += g;
+      blueTotal += b;
+
+      const maxChannel = Math.max(r, g, b);
+      const minChannel = Math.min(r, g, b);
+
+      const brightness = (r + g + b) / 3;
+
+      const saturation =
+        maxChannel === 0
+          ? 0
+          : (maxChannel - minChannel) / maxChannel * 100;
+
+      brightnessTotal += brightness;
+      saturationTotal += saturation;
+
+      if (brightness >= 200) brightPixels++;
+      if (brightness <= 55) darkPixels++;
+
+      if (saturation < 15) neutralPixels++;
+      if (saturation >= 35) colorfulPixels++;
+
+      if (r >= g && r >= b) redDominant++;
+      else if (g >= r && g >= b) greenDominant++;
+      else blueDominant++;
+
+    }
+
+    const avgR = redTotal / pixelCount;
+    const avgG = greenTotal / pixelCount;
+    const avgB = blueTotal / pixelCount;
+
+    const avgBrightness = brightnessTotal / pixelCount;
+    const avgSaturation = saturationTotal / pixelCount;
+
+    const percent = value =>
+      formatNumber(value / pixelCount * 100, 1) + "%";
+
+    const hex = "#" +
+      [avgR, avgG, avgB]
+        .map(value =>
+          Math.round(value)
+            .toString(16)
+            .padStart(2, "0")
+        )
+        .join("")
+        .toUpperCase();
+
+    clearContainer(scannerResult);
+
+    scannerResult.appendChild(
+      makeElement("h4", "Optical Image Analysis Report")
+    );
+
+    addParagraph(
+      scannerResult,
+      "Image dimensions: " +
+      previewImg.naturalWidth + " × " +
+      previewImg.naturalHeight + " pixels."
+    );
+
+    const metrics = document.createElement("div");
+    metrics.className = "metric-grid";
+
+    createMetric(metrics, Math.round(avgR), "Average Red (R)");
+    createMetric(metrics, Math.round(avgG), "Average Green (G)");
+    createMetric(metrics, Math.round(avgB), "Average Blue (B)");
+
+    createMetric(
+      metrics,
+      formatNumber(avgBrightness, 1),
+      "Average Brightness (0–255)"
+    );
+
+    createMetric(
+      metrics,
+      formatNumber(avgSaturation, 1) + "%",
+      "Average Saturation"
+    );
+
+    createMetric(
+      metrics,
+      hex,
+      "Average RGB Hex Color"
+    );
+
+    createMetric(metrics, percent(brightPixels), "Bright Pixels");
+    createMetric(metrics, percent(darkPixels), "Dark Pixels");
+    createMetric(metrics, percent(neutralPixels), "Low-Saturation Pixels");
+    createMetric(metrics, percent(colorfulPixels), "Colorful Pixels");
+
+    scannerResult.appendChild(metrics);
+
+    const swatch = makeElement("div", null, "color-swatch");
+    swatch.style.backgroundColor = hex;
+
+    scannerResult.appendChild(
+      makeElement("p", "Average Color Preview:")
+    );
+
+    scannerResult.appendChild(swatch);
+
+    const distribution = document.createElement("div");
+    distribution.className = "result";
+
+    distribution.appendChild(
+      makeElement("strong", "Dominant Channel Distribution")
+    );
+
+    addList(distribution, [
+      "Red-dominant pixels: " + percent(redDominant),
+      "Green-dominant pixels: " + percent(greenDominant),
+      "Blue-dominant pixels: " + percent(blueDominant)
+    ]);
+
+    scannerResult.appendChild(distribution);
+
+    const note = makeElement(
+      "div",
+      "This report describes the selected image's pixel properties. It does not identify whether the photographed object is plastic, glass, paper, metal, or another material.",
+      "notice"
+    );
+
+    scannerResult.appendChild(note);
+
+    setStatus(
+      imageStatus,
+      "Optical analysis completed successfully.",
+      "success"
+    );
+
+  } catch(error) {
+
+    setStatus(
+      imageStatus,
+      "Analysis failed: " + error.message,
+      "error"
+    );
+
+  } finally {
+
+    runScanButton.disabled = false;
+
+  }
+
+});
+
+/* =========================================================
+   2. MATERIAL HANDLING DIRECTORY
+========================================================= */
+
+const materialGuides = {
+
+  plastic: {
+    title:"Plastic & Polymer Packaging",
+    description:
+      "Plastic products are made from different polymers. Collection and recycling options depend on resin type, product design, contamination, and local facilities.",
+    steps:[
+      "Separate plastic containers from food waste and other materials.",
+      "Check resin identification labels when available, such as PET, HDPE, or PP.",
+      "Empty containers and follow local instructions for rinsing and preparation.",
+      "Keep plastic films and flexible packaging separate where local services require it.",
+      "Use only collection services that accept the relevant plastic type."
+    ],
+    caution:
+      "A resin identification code does not guarantee that a local recycling service accepts the item."
+  },
+
+  paper: {
+    title:"Paper & Corrugated Cardboard",
+    description:
+      "Paper and cardboard fibers can be recovered when the material is suitable and accepted by a recycling facility.",
+    steps:[
+      "Keep recyclable paper and cardboard as clean and dry as possible.",
+      "Flatten cardboard boxes to make storage and transport easier.",
+      "Separate heavily contaminated or food-soiled materials according to local rules.",
+      "Keep plastic wrapping, tape, and other non-paper items out of paper recycling where required.",
+      "Send accepted paper products to an appropriate collection point."
+    ],
+    caution:
+      "Wet, laminated, wax-coated, or heavily contaminated paper may not be accepted by all facilities."
+  },
+
+  glass: {
+    title:"Glass Containers & Glass Products",
+    description:
+      "Suitable container glass can be recycled repeatedly, but different glass products may require separate collection systems.",
+    steps:[
+      "Separate accepted glass containers from other waste.",
+      "Empty containers and follow local preparation instructions.",
+      "Keep ceramic, porcelain, mirrors, and window glass separate unless a facility specifically accepts them.",
+      "Avoid placing broken glass loosely into ordinary collection containers.",
+      "Use designated glass collection services where available."
+    ],
+    caution:
+      "Not every type of glass has the same composition or melting requirements. Local collection rules matter."
+  },
+
+  metal: {
+    title:"Metal & Aluminum Materials",
+    description:
+      "Metals such as aluminum and steel can be recovered through suitable metal collection and recycling systems.",
+    steps:[
+      "Separate metal packaging from mixed waste.",
+      "Empty food and beverage containers.",
+      "Keep different metal types separate when requested by the receiving facility.",
+      "Avoid placing sharp or hazardous metal objects into ordinary collection bins.",
+      "Use authorized metal collection or recycling services."
+    ],
+    caution:
+      "Metal prices and recycling acceptance depend on grade, condition, contamination, and local markets."
+  },
+
+  food: {
+    title:"Organic & Food Waste",
+    description:
+      "Suitable organic waste may be processed through managed composting or anaerobic digestion systems.",
+    steps:[
+      "Separate food scraps from plastic and other non-organic materials.",
+      "Follow the accepted-material list of your composting or collection service.",
+      "Keep non-compostable packaging and stickers out of organic waste streams.",
+      "Use a managed composting system appropriate for the local environment.",
+      "Keep collection containers maintained to reduce pests and unwanted odors."
+    ],
+    caution:
+      "Not all organic-looking materials are suitable for every composting system. Meat, dairy, oils, and treated materials may require special facilities."
+  },
+
+  textile: {
+    title:"Textiles, Clothing & Fabrics",
+    description:
+      "Textile waste can often be reduced through repair, reuse, donation, resale, and suitable fiber-recovery systems.",
+    steps:[
+      "Check whether clothing can be repaired or reused.",
+      "Keep wearable garments separate from damaged or contaminated textiles.",
+      "Donate or exchange clean and usable clothing through suitable organizations.",
+      "Find textile collection services that accept the relevant fabric types.",
+      "Avoid assuming that every textile donation will be reused or recycled."
+    ],
+    caution:
+      "Textile recovery options vary widely depending on fabric composition, condition, and local infrastructure."
+  },
+
+  electronics: {
+    title:"Electronic Waste & Electrical Equipment",
+    description:
+      "Electronic products may contain recoverable materials as well as components that require specialist handling.",
+    steps:[
+      "Keep electronic equipment separate from ordinary household waste.",
+      "Use authorized e-waste collection or recycling services.",
+      "Follow manufacturer guidance for preparing devices for collection.",
+      "Protect personal information using appropriate device and data-management procedures.",
+      "Do not attempt to dismantle or chemically process electronic components."
+    ],
+    caution:
+      "Electronic devices may contain batteries and other components that require specialist handling."
+  },
+
+  battery: {
+    title:"Batteries & Rechargeable Cells",
+    description:
+      "Batteries require appropriate collection systems because some types can create fire, leakage, or chemical exposure hazards.",
+    steps:[
+      "Keep batteries out of ordinary household waste unless local authorities explicitly provide a suitable system.",
+      "Use designated battery collection points or authorized recycling services.",
+      "Follow the collection provider's instructions for battery preparation.",
+      "Keep batteries away from children and avoid crushing, puncturing, or opening them.",
+      "Seek professional guidance for damaged, swollen, hot, or leaking batteries."
+    ],
+    caution:
+      "Damaged batteries should not be handled or prepared for collection by untrained people. Seek appropriate professional or emergency guidance."
+  }
+
+};
+
+function showMaterialGuide(key) {
+
+  const guide = materialGuides[key];
+  const output = document.getElementById("guideOutput");
+
+  if (!guide) return;
+
+  document.querySelectorAll("[data-material]").forEach(button => {
+
+    button.classList.toggle(
+      "active",
+      button.dataset.material === key
+    );
+
+  });
+
+  clearContainer(output);
+
+  output.appendChild(makeElement("h4", guide.title));
+
+  addParagraph(output, guide.description);
+
+  output.appendChild(
+    makeElement("strong", "Recommended Handling Steps:")
+  );
+
+  const list = document.createElement("ol");
+
+  guide.steps.forEach(step => {
+    list.appendChild(makeElement("li", step));
+  });
+
+  output.appendChild(list);
+
+  const caution = makeElement(
+    "div",
+    "Important: " + guide.caution,
+    "notice"
+  );
+
+  output.appendChild(caution);
+
+}
+
+document.querySelectorAll("[data-material]").forEach(button => {
+
+  button.addEventListener("click", function() {
+    showMaterialGuide(this.dataset.material);
+  });
+
+});
+
+/* =========================================================
+   3. HAZARD RISK ASSESSMENT
+========================================================= */
+
+const riskOutput = document.getElementById("riskResult");
+
+document.getElementById("checkRisk").addEventListener(
+  "click",
+  function() {
+
+    const battery = document.getElementById("riskBattery").checked;
+    const damaged = document.getElementById("riskDamaged").checked;
+    const unknown = document.getElementById("riskUnknown").checked;
+    const data = document.getElementById("riskData").checked;
+    const sharp = document.getElementById("riskSharp").checked;
+
+    const selected = battery || damaged || unknown || data || sharp;
+
+    clearContainer(riskOutput);
+
+    if (!selected) {
+
+      riskOutput.appendChild(
+        makeElement("h4", "No Listed Warning Condition Selected")
+      );
+
+      addParagraph(
+        riskOutput,
+        "No warning conditions were selected. This does not prove that the item is safe. Continue to follow ordinary collection and handling guidance."
+      );
+
+      return;
+
+    }
+
+    const heading = makeElement(
+      "h4",
+      damaged
+        ? "High-Priority Safety Concern"
+        : "Additional Safety Precautions Required"
+    );
+
+    if (damaged) {
+      heading.style.color = "var(--danger)";
+    }
+
+    riskOutput.appendChild(heading);
+
+    const precautions = [];
+
+    if (damaged) {
+
+      precautions.push(
+        "Damaged, swollen, hot, or leaking items may present serious fire or exposure risks. Do not touch, open, move, charge, or attempt to repair the item. Keep people away and contact appropriate local emergency services or qualified hazardous-waste professionals."
+      );
+
+    }
+
+    if (battery) {
+
+      precautions.push(
+        "Battery-containing products should be kept out of ordinary waste streams unless an approved local collection system specifically accepts them. Follow the receiving facility's instructions."
+      );
+
+    }
+
+    if (unknown) {
+
+      precautions.push(
+        "Do not open, puncture, burn, mix, or experiment with unknown materials. Ask a qualified professional or authorized waste service to identify the appropriate disposal route."
+      );
+
+    }
+
+    if (data) {
+
+      precautions.push(
+        "Before transferring a working electronic device, review the manufacturer's instructions for backup, account removal, factory reset, and approved data sanitization. A factory reset may not be sufficient for every storage device or situation."
+      );
+
+    }
+
+    if (sharp) {
+
+      precautions.push(
+        "Broken glass and sharp objects can cause injury. Do not place exposed sharp items into ordinary collection containers. Follow local safe-packaging and collection guidance or contact the relevant waste service."
+      );
+
+    }
+
+    const list = document.createElement("ol");
+
+    precautions.forEach(item => {
+      list.appendChild(makeElement("li", item));
+    });
+
+    riskOutput.appendChild(list);
+
+    const notice = makeElement(
+      "div",
+      "This is a general educational checklist, not a professional inspection or a numerical risk score.",
+      "notice"
+    );
+
+    riskOutput.appendChild(notice);
+
+  }
+);
+
+document.getElementById("clearRisk").addEventListener(
+  "click",
+  function() {
+
+    [
+      "riskBattery",
+      "riskDamaged",
+      "riskUnknown",
+      "riskData",
+      "riskSharp"
+    ].forEach(id => {
+      document.getElementById(id).checked = false;
+    });
+
+    clearContainer(riskOutput);
+
+    riskOutput.appendChild(
+      makeElement("h4", "Awaiting Assessment")
+    );
+
+    addParagraph(
+      riskOutput,
+      "Select the relevant conditions and click Evaluate Safety Precautions."
+    );
+
+  }
+);
+
+/* =========================================================
+   4. CUSTOM ACTION PLAN ENGINE
+========================================================= */
+
+const planForm = document.getElementById("preventionForm");
+const planOutput = document.getElementById("planOutput");
+const planStatus = document.getElementById("planStatus");
+const downloadButton = document.getElementById("downloadPlan");
+
+let activeReport = "";
+
+/* Set today's date as the earliest allowed deadline */
+
+function getLocalDateString() {
+
+  const now = new Date();
+
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  return year + "-" + month + "-" + day;
+
+}
+
+const deadlineInput = document.getElementById("planDeadline");
+deadlineInput.min = getLocalDateString();
+
+/* CONTEXT-SPECIFIC PLAN DATA */
+
+const wasteStrategies = {
+
+  "Single-use Plastics": {
+    audit:"Record the types and quantities of disposable packaging entering the selected environment.",
+    reduction:"Identify avoidable single-use products and evaluate practical reusable or refill alternatives.",
+    collection:"Create separate collection arrangements for accepted plastic categories and keep incompatible materials apart.",
+    review:"Review disposable-item purchasing, reusable-system participation, and the quantities collected by material category.",
+    indicators:[
+      "Quantity of disposable packaging purchased",
+      "Number of reusable alternatives introduced",
+      "Quantity of accepted plastic collected separately"
+    ]
+  },
+
+  "Organic Food Waste": {
+    audit:"Record food preparation waste, leftover food, and other organic materials across the selected environment.",
+    reduction:"Review purchasing, storage, portion planning, and food distribution to prevent avoidable food waste.",
+    collection:"Separate suitable organic material from plastic and other contaminants. Identify an appropriate composting or digestion service.",
+    review:"Review food waste prevention, contamination levels, and the quantity transferred to an appropriate treatment facility.",
+    indicators:[
+      "Quantity of food waste generated",
+      "Quantity of suitable organic material collected",
+      "Contamination observed in organic collection"
+    ]
+  },
+
+  "Electronic Waste": {
+    audit:"Create a basic inventory of unused electronic equipment, batteries, and items requiring specialist collection.",
+    reduction:"Prioritize device maintenance, repair, longer use, and responsible purchasing before replacement.",
+    collection:"Arrange separate collection through an authorized e-waste or battery service. Do not dismantle hazardous components.",
+    review:"Verify collection records, responsible handover, and completion of applicable data-protection procedures.",
+    indicators:[
+      "Number of devices repaired or reused",
+      "Quantity or number of items transferred to an authorized collector",
+      "Collection and handover records maintained"
+    ]
+  },
+
+  "Paper & Packaging": {
+    audit:"Record paper consumption, packaging use, and the main sources of cardboard and paper waste.",
+    reduction:"Reduce unnecessary printing and packaging while prioritizing reusable or lower-waste purchasing options.",
+    collection:"Keep accepted paper and cardboard clean and dry, and separate them from incompatible materials.",
+    review:"Review purchasing trends, paper reuse, and the quantity of material accepted by the receiving recycling service.",
+    indicators:[
+      "Paper and packaging purchased",
+      "Quantity reused or collected separately",
+      "Rejected or contaminated paper quantity"
+    ]
+  },
+
+  "Textiles & Garments": {
+    audit:"Identify the main sources of unwanted clothing, fabrics, uniforms, and textile products.",
+    reduction:"Promote repair, responsible purchasing, longer garment use, and suitable exchange or donation systems.",
+    collection:"Separate wearable items from damaged textiles and identify organizations that accept each category.",
+    review:"Record quantities repaired, reused, donated, or transferred to a suitable textile recovery service.",
+    indicators:[
+      "Number of items repaired",
+      "Quantity of usable clothing reused or donated",
+      "Quantity transferred to textile recovery"
+    ]
+  }
+
+};
+
+/* ENVIRONMENT-SPECIFIC GUIDANCE */
+
+const environmentGuidance = {
+
+  "Residential Household":
+    "Assign simple household sorting responsibilities, choose convenient collection locations, and communicate collection schedules to household members.",
+
+  "Educational Institution":
+    "Coordinate with teachers, student groups, cleaning staff, and facility managers. Place clear sorting information near waste collection points.",
+
+  "Commercial Business Site":
+    "Coordinate procurement, operations, cleaning teams, suppliers, and authorized waste contractors. Maintain records of collection and handover.",
+
+  "Urban Neighborhood Community":
+    "Engage residents, local organizations, collection workers, and municipal representatives. Identify accessible shared collection points and responsibilities."
+
+};
+
+/* PRIORITY-SPECIFIC GUIDANCE */
+
+const priorityGuidance = {
+
+  "Source Reduction":
+    "Start with purchasing decisions and avoid unnecessary materials before designing a recycling response.",
+
+  "Reuse Systems":
+    "Assess whether durable products, repair, refill, or exchange systems can replace repeated disposable consumption.",
+
+  "Material Separation":
+    "Focus on clear labels, suitable collection containers, contamination prevention, and accepted material categories.",
+
+  "Community Engagement":
+    "Use accessible communication, practical demonstrations, clear responsibilities, and regular feedback from participants."
+
+};
+
+/* FREQUENCY-SPECIFIC REVIEW SCHEDULE */
+
+const frequencyGuidance = {
+
+  "Daily": {
+    schedule:"Daily collection checks with a weekly summary.",
+    audit:"Use a representative daily record and summarize the results every week."
+  },
+
+  "Weekly": {
+    schedule:"Weekly collection checks with a monthly summary.",
+    audit:"Use a weekly collection log and compare results across each month."
+  },
+
+  "Monthly": {
+    schedule:"Monthly collection checks and monthly review.",
+    audit:"Use monthly records and compare each review period with the previous one."
+  }
+
+};
+
+/* DATE FORMATTING */
+
+function formatDate(dateString) {
+
+  const date = new Date(dateString + "T12:00:00");
+
+  return new Intl.DateTimeFormat("en", {
+    year:"numeric",
+    month:"long",
+    day:"numeric"
+  }).format(date);
+
+}
+
+/* GENERATE PLAN */
+
+planForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const area = document.getElementById("planArea").value;
+  const waste = document.getElementById("wasteType").value;
+  const frequency = document.getElementById("frequency").value;
+  const priority = document.getElementById("firstAction").value;
+  const deadline = deadlineInput.value;
+  const notes = document.getElementById("planNotes").value.trim();
+
+  if (!environmentGuidance[area]) {
+    setStatus(planStatus, "Please select a valid environment.", "error");
+    return;
+  }
+
+  if (!wasteStrategies[waste]) {
+    setStatus(planStatus, "Please select a valid waste stream.", "error");
+    return;
+  }
+
+  if (!frequencyGuidance[frequency]) {
+    setStatus(planStatus, "Please select a generation frequency.", "error");
+    return;
+  }
+
+  if (!priorityGuidance[priority]) {
+    setStatus(planStatus, "Please select a strategic priority.", "error");
+    return;
+  }
+
+  if (!deadline || deadline < getLocalDateString()) {
+    setStatus(planStatus, "Please select today or a future review date.", "error");
+    return;
+  }
+
+  const strategy = wasteStrategies[waste];
+  const environment = environmentGuidance[area];
+  const priorityText = priorityGuidance[priority];
+  const schedule = frequencyGuidance[frequency];
+
+  const steps = [
+
+    {
+      title:"Step 1 — Baseline Audit & Environment Assessment",
+      description:
+        strategy.audit + " " +
+        environment + " " +
+        schedule.audit
+    },
+
+    {
+      title:"Step 2 — Priority-Based Waste Prevention",
+      description:
+        priorityText + " " +
+        strategy.reduction
+    },
+
+    {
+      title:"Step 3 — Collection & Responsible Recovery",
+      description:
+        strategy.collection +
+        " Assign clear responsibilities and confirm that the selected collection service accepts the relevant material."
+    },
+
+    {
+      title:"Step 4 — Monitoring & Review",
+      description:
+        strategy.review + " " +
+        "Conduct " + schedule.schedule +
+        " Complete the review by " + formatDate(deadline) + "."
+    }
+
+  ];
+
+  const reportLines = [
+
+    "======================================================",
+    "EARTHPULSE — WASTE INTELLIGENCE LAB",
+    "URBAN WASTE MANAGEMENT ACTION PLAN",
+    "======================================================",
+    "",
+    "TARGET ENVIRONMENT: " + area,
+    "PRIMARY WASTE STREAM: " + waste,
+    "GENERATION FREQUENCY: " + frequency,
+    "STRATEGIC PRIORITY: " + priority,
+    "TARGET REVIEW DATE: " + formatDate(deadline),
+    "",
+    "ENVIRONMENT GUIDANCE:",
+    environment,
+    "",
+    "FOUR-STAGE ACTION FRAMEWORK:",
+    ""
+
+  ];
+
+  steps.forEach(function(step, index) {
+
+    reportLines.push(
+      (index + 1) + ". " + step.title
+    );
+
+    reportLines.push(step.description);
+    reportLines.push("");
+
+  });
+
+  reportLines.push("REVIEW INDICATORS:");
+
+  strategy.indicators.forEach(function(indicator, index) {
+    reportLines.push((index + 1) + ". " + indicator);
+  });
+
+  reportLines.push("");
+  reportLines.push("REVIEW FREQUENCY:");
+  reportLines.push(schedule.schedule);
+
+  if (notes) {
+    reportLines.push("");
+    reportLines.push("ADDITIONAL PROJECT CONTEXT:");
+    reportLines.push(notes);
+  }
+
+  reportLines.push("");
+  reportLines.push(
+    "Prepared using EarthPulse context-specific planning rules."
+  );
+
+  reportLines.push(
+    "This is an educational planning framework, not a verified engineering plan."
+  );
+
+  reportLines.push("======================================================");
+
+  activeReport = reportLines.join("\n");
+
+  /* DISPLAY PLAN */
+
+  clearContainer(planOutput);
+
+  planOutput.appendChild(
+    makeElement("h4", "Customized Action Framework")
+  );
+
+  const summary = document.createElement("div");
+  summary.className = "metric-grid";
+
+  createMetric(summary, area, "Target Environment");
+  createMetric(summary, waste, "Waste Stream");
+  createMetric(summary, frequency, "Generation Frequency");
+  createMetric(summary, formatDate(deadline), "Review Deadline");
+
+  planOutput.appendChild(summary);
+
+  steps.forEach(function(step) {
+
+    const box = makeElement("div", null, "plan-step");
+
+    box.appendChild(
+      makeElement("strong", step.title)
+    );
+
+    addParagraph(box, step.description);
+
+    planOutput.appendChild(box);
+
+  });
+
+  planOutput.appendChild(
+    makeElement("h4", "Review Indicators")
+  );
+
+  addList(planOutput, strategy.indicators);
+
+  const review = makeElement(
+    "div",
+    "Suggested review schedule: " + schedule.schedule,
+    "info-box"
+  );
+
+  planOutput.appendChild(review);
+
+  if (notes) {
+
+    const noteBox = makeElement(
+      "div",
+      "Additional context: " + notes,
+      "info-box"
+    );
+
+    planOutput.appendChild(noteBox);
+
+  }
+
+  planOutput.appendChild(
+    makeElement(
+      "div",
+      "This plan is a structured starting point. Review it against local waste regulations, available facilities, and actual project conditions before implementation.",
+      "notice"
+    )
+  );
+
+  downloadButton.disabled = false;
+
+  setStatus(
+    planStatus,
+    "Your customized action plan has been generated.",
+    "success"
+  );
+
+});
+
+/* DOWNLOAD REPORT */
+
+downloadButton.addEventListener("click", function() {
+
+  if (!activeReport) return;
+
+  const blob = new Blob(
+    [activeReport],
+    { type:"text/plain;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "EarthPulse-Waste-Action-Plan.txt";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(function() {
+    URL.revokeObjectURL(url);
+  }, 1000);
+
+});
+
+/* RESET FORM */
+
+document.getElementById("resetPlan").addEventListener(
+  "click",
+  function() {
+
+    planForm.reset();
+
+    activeReport = "";
+    downloadButton.disabled = true;
+
+    clearContainer(planOutput);
+
+    planOutput.appendChild(
+      makeElement("h4", "Awaiting Configuration")
+    );
+
+    addParagraph(
+      planOutput,
+      "Complete the form to generate a customized waste management action plan."
+    );
+
+    setStatus(
+      planStatus,
+      "Action planning engine ready."
+    );
+
+  }
+);
+
+</script>
+
+</body>
+</html>

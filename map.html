@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>SDG 13 | Climate Action Map — EcoDrop</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+crossorigin="">
+
+<style>
+:root {
+  --green:#15945b;
+  --green-dark:#087443;
+  --green-light:#e9f8ef;
+  --text:#18352a;
+  --muted:#718078;
+  --border:#e2ece5;
+  --background:#ffffff;
+  --panel:#ffffff;
+  --shadow:0 8px 28px rgba(16,70,43,.07);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--background);
+  color:var(--text);
+  line-height:1.6;
+}
+
+button,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+/* HEADER */
+
+header {
+  width:100%;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.header-inner {
+  max-width:1250px;
+  margin:auto;
+  padding:15px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:800;
+  color:var(--green-dark);
+  letter-spacing:-.7px;
+}
+
+.logo-mark {
+  width:36px;
+  height:36px;
+  border-radius:11px;
+  background:var(--green-light);
+  display:grid;
+  place-items:center;
+  font-size:21px;
+}
+
+.main-nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.main-nav a {
+  color:#42564b;
+  font-size:14px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color:var(--green);
+}
+
+.page-nav {
+  border-top:1px solid #f0f4f1;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+
+.page-nav-inner {
+  max-width:1250px;
+  margin:auto;
+  padding:0 22px;
+  display:flex;
+  gap:25px;
+  white-space:nowrap;
+}
+
+.page-nav a {
+  display:block;
+  padding:12px 0;
+  color:#68776e;
+  font-size:13px;
+  font-weight:600;
+  border-bottom:2px solid transparent;
+}
+
+.page-nav a.active {
+  color:var(--green-dark);
+  border-bottom-color:var(--green);
+}
+
+/* MAIN */
+
+.container {
+  max-width:1250px;
+  margin:auto;
+  padding:32px 22px 65px;
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--green-light);
+  color:var(--green-dark);
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.4px;
+}
+
+.hero {
+  margin-bottom:27px;
+}
+
+.hero h1 {
+  font-size:clamp(29px,5vw,43px);
+  line-height:1.15;
+  margin:15px 0 12px;
+  letter-spacing:-1.2px;
+}
+
+.hero h1 span {
+  color:var(--green);
+}
+
+.hero p {
+  max-width:760px;
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* CONTROL PANEL */
+
+.control-panel {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  background:#f8fcf9;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:17px;
+  margin:24px 0;
+}
+
+.control-group {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:180px;
+  flex:1;
+}
+
+.control-group label {
+  font-size:12px;
+  font-weight:700;
+  color:#506257;
+}
+
+select {
+  width:100%;
+  border:1px solid #dce8df;
+  background:#fff;
+  color:var(--text);
+  border-radius:9px;
+  padding:11px 12px;
+  outline:none;
+}
+
+select:focus {
+  border-color:var(--green);
+}
+
+.action-btn {
+  border:0;
+  border-radius:9px;
+  background:var(--green);
+  color:#fff;
+  padding:11px 17px;
+  font-size:13px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.action-btn:hover {
+  background:var(--green-dark);
+}
+
+.action-btn.secondary {
+  background:#e8f6ed;
+  color:var(--green-dark);
+  border:1px solid #d5ebdc;
+}
+
+.action-btn.secondary:hover {
+  background:#d8f0e1;
+}
+
+.button-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+/* STATUS */
+
+.status-line {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:12px;
+  margin:0 0 15px;
+}
+
+.status-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#9aa9a0;
+}
+
+.status-dot.live {
+  background:#18a765;
+  box-shadow:0 0 0 4px #e1f5e9;
+}
+
+.status-dot.error {
+  background:#d65b5b;
+}
+
+/* MAP */
+
+.section-heading {
+  margin:32px 0 15px;
+}
+
+.section-heading h2 {
+  font-size:22px;
+  letter-spacing:-.4px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:4px;
+}
+
+.map-card {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:12px;
+  box-shadow:var(--shadow);
+}
+
+#map {
+  height:440px;
+  width:100%;
+  border-radius:12px;
+  z-index:1;
+  background:#edf4ef;
+}
+
+.map-caption {
+  color:var(--muted);
+  font-size:11px;
+  padding:11px 5px 2px;
+}
+
+/* WEATHER DATA */
+
+.data-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-top:18px;
+}
+
+.data-card {
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:17px;
+  background:#fff;
+  box-shadow:var(--shadow);
+}
+
+.data-icon {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  background:var(--green-light);
+  border-radius:11px;
+  font-size:19px;
+  margin-bottom:12px;
+}
+
+.data-label {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+}
+
+.data-value {
+  font-size:27px;
+  font-weight:800;
+  margin-top:3px;
+  color:var(--green-dark);
+  overflow-wrap:anywhere;
+}
+
+.data-unit {
+  font-size:12px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+/* CLIMATE CONTEXT */
+
+.context-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:18px;
+}
+
+.context-card {
+  border:1px solid var(--border);
+  background:#fbfefc;
+  border-radius:14px;
+  padding:19px;
+}
+
+.context-card h3 {
+  font-size:15px;
+  margin-bottom:8px;
+}
+
+.context-card p {
+  color:#66766c;
+  font-size:13px;
+}
+
+.context-value {
+  display:inline-block;
+  margin:8px 0;
+  padding:5px 10px;
+  border-radius:20px;
+  background:var(--green-light);
+  color:var(--green-dark);
+  font-size:12px;
+  font-weight:800;
+}
+
+/* FORECAST */
+
+.forecast-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:11px;
+}
+
+.forecast-card {
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:14px 9px;
+  text-align:center;
+  background:#fff;
+}
+
+.forecast-day {
+  font-size:12px;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.forecast-icon {
+  font-size:24px;
+  margin:8px 0;
+}
+
+.forecast-temp {
+  font-size:16px;
+  font-weight:800;
+  color:var(--green-dark);
+}
+
+.forecast-rain {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+/* ACTION SECTION */
+
+.action-section {
+  margin-top:34px;
+  background:#f3fbf5;
+  border:1px solid #dcefe2;
+  border-radius:17px;
+  padding:23px;
+}
+
+.action-section h2 {
+  font-size:21px;
+  margin-bottom:7px;
+}
+
+.action-section > p {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:17px;
+}
+
+.action-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.action-item {
+  background:#fff;
+  border:1px solid #e1eee5;
+  border-radius:12px;
+  padding:15px;
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+}
+
+.action-item span {
+  font-size:20px;
+}
+
+.action-item strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:3px;
+}
+
+.action-item p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* INFORMATION */
+
+.info-note {
+  margin-top:20px;
+  padding:15px 17px;
+  border-left:4px solid var(--green);
+  background:#f7fbf8;
+  border-radius:8px;
+  color:#607167;
+  font-size:12px;
+}
+
+.info-note strong {
+  color:var(--text);
+}
+
+.error-box {
+  display:none;
+  margin:15px 0;
+  padding:13px 15px;
+  border:1px solid #f1d4d4;
+  border-radius:10px;
+  background:#fff8f8;
+  color:#a33d3d;
+  font-size:13px;
+}
+
+.loading {
+  opacity:.65;
+  pointer-events:none;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--border);
+  padding:25px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer strong {
+  color:var(--green-dark);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+  .data-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .forecast-grid {
+    grid-template-columns:repeat(5,minmax(100px,1fr));
+    overflow-x:auto;
+    padding-bottom:7px;
+  }
+
+  .header-inner {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .main-nav {
+    gap:17px;
+  }
+}
+
+@media(max-width:520px) {
+  .container {
+    padding:25px 15px 45px;
+  }
+
+  .header-inner {
+    padding:13px 15px;
+  }
+
+  .page-nav-inner {
+    padding:0 15px;
+    gap:20px;
+  }
+
+  .context-grid,
+  .action-list {
+    grid-template-columns:1fr;
+  }
+
+  #map {
+    height:350px;
+  }
+
+  .data-card {
+    padding:13px;
+  }
+
+  .data-value {
+    font-size:23px;
+  }
+
+  .control-group {
+    min-width:100%;
+  }
+
+  .button-row {
+    width:100%;
+  }
+
+  .button-row button {
+    flex:1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">🌱</span>
+      EcoDrop
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="founder.html">Meet the Founder</a>
+    </nav>
+  </div>
+
+  <nav class="page-nav">
+    <div class="page-nav-inner">
+      <a href="knowledge.html">Knowledge</a>
+      <a href="ai.html">AI Climate Lab</a>
+      <a href="map.html" class="active">Climate Map</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="simulator.html">Simulator</a>
+      <a href="game.html">Climate Game</a>
+      <a href="business.html">Business Model</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="eyebrow">🌍 UNITED NATIONS SDG 13 · CLIMATE ACTION</span>
+
+    <h1>Smart <span>Climate Action</span> Map</h1>
+
+    <p>
+      Explore current weather conditions across locations, understand
+      local climate-related context, and discover practical actions
+      that support climate resilience and climate action.
+    </p>
+  </section>
+
+  <section class="control-panel">
+
+    <div class="control-group">
+      <label for="countrySelect">Select a country</label>
+      <select id="countrySelect">
+        <option value="Bangladesh">Bangladesh</option>
+        <option value="United Kingdom">United Kingdom</option>
+        <option value="United States">United States</option>
+        <option value="Japan">Japan</option>
+        <option value="Canada">Canada</option>
+        <option value="Australia">Australia</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="citySelect">Select a location</label>
+      <select id="citySelect"></select>
+    </div>
+
+    <div class="button-row">
+      <button class="action-btn" id="loadBtn">Load Location</button>
+      <button class="action-btn secondary" id="gpsBtn">📍 Use My Location</button>
+    </div>
+
+  </section>
+
+  <div class="status-line">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusText">Waiting for location data...</span>
+  </div>
+
+  <div class="error-box" id="errorBox" role="alert"></div>
+
+  <section class="section-heading">
+    <h2>Climate Observation Map</h2>
+    <p>
+      Select a city or click anywhere on the map to view available
+      current weather information for that location.
+    </p>
+  </section>
+
+  <section class="map-card">
+    <div id="map"></div>
+    <div class="map-caption">
+      Map data © OpenStreetMap contributors · Map powered by Leaflet
+    </div>
+  </section>
+
+  <section class="section-heading">
+    <h2>Current Weather Observations</h2>
+    <p id="locationName">Select a location to load observations.</p>
+  </section>
+
+  <section class="data-grid">
+
+    <article class="data-card">
+      <div class="data-icon">🌡️</div>
+      <div class="data-label">Air Temperature</div>
+      <div class="data-value" id="temperature">--</div>
+      <div class="data-unit">Degrees Celsius (°C)</div>
+    </article>
+
+    <article class="data-card">
+      <div class="data-icon">💧</div>
+      <div class="data-label">Relative Humidity</div>
+      <div class="data-value" id="humidity">--</div>
+      <div class="data-unit">Percentage (%)</div>
+    </article>
+
+    <article class="data-card">
+      <div class="data-icon">🌧️</div>
+      <div class="data-label">Precipitation</div>
+      <div class="data-value" id="rainfall">--</div>
+      <div class="data-unit">Millimetres (mm)</div>
+    </article>
+
+    <article class="data-card">
+      <div class="data-icon">💨</div>
+      <div class="data-label">Wind Speed</div>
+      <div class="data-value" id="wind">--</div>
+      <div class="data-unit">Kilometres per hour (km/h)</div>
+    </article>
+
+  </section>
+
+  <section class="section-heading">
+    <h2>Climate-Related Weather Context</h2>
+    <p>
+      These descriptions explain the current observations.
+      They are not official climate warnings or disaster predictions.
+    </p>
+  </section>
+
+  <section class="context-grid">
+
+    <article class="context-card">
+      <h3>☀️ Heat Context</h3>
+      <span class="context-value" id="heatContext">Awaiting data</span>
+      <p id="heatDescription">
+        Temperature context will appear after weather data is loaded.
+      </p>
+    </article>
+
+    <article class="context-card">
+      <h3>🌧️ Rainfall Context</h3>
+      <span class="context-value" id="rainContext">Awaiting data</span>
+      <p id="rainDescription">
+        Rainfall context will appear after weather data is loaded.
+      </p>
+    </article>
+
+  </section>
+
+  <section class="section-heading">
+    <h2>Five-Day Weather Outlook</h2>
+    <p>
+      A short-term weather forecast for planning and awareness.
+      It is not a long-term climate projection.
+    </p>
+  </section>
+
+  <section class="forecast-grid" id="forecastGrid">
+    <div class="forecast-card">Forecast not loaded</div>
+  </section>
+
+  <section class="action-section">
+    <h2>Turn Climate Awareness into Climate Action</h2>
+    <p>
+      Practical steps connected to SDG 13 that individuals and
+      communities can take.
+    </p>
+
+    <div class="action-list">
+
+      <article class="action-item">
+        <span>🌳</span>
+        <div>
+          <strong>Protect and Restore Green Spaces</strong>
+          <p>
+            Support local tree planting, protect existing trees,
+            and care for community green spaces.
+          </p>
+        </div>
+      </article>
+
+      <article class="action-item">
+        <span>⚡</span>
+        <div>
+          <strong>Use Energy Responsibly</strong>
+          <p>
+            Switch off unused electrical devices and support
+            energy-efficient choices.
+          </p>
+        </div>
+      </article>
+
+      <article class="action-item">
+        <span>🚲</span>
+        <div>
+          <strong>Choose Lower-Emission Travel</strong>
+          <p>
+            Walk, cycle, or use public transportation when
+            practical and safe.
+          </p>
+        </div>
+      </article>
+
+      <article class="action-item">
+        <span>🤝</span>
+        <div>
+          <strong>Build Community Resilience</strong>
+          <p>
+            Share reliable weather information and support
+            community preparedness initiatives.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="info-note">
+    <strong>Data and scientific limitations:</strong>
+    Weather observations describe atmospheric conditions at a
+    particular time. They do not independently establish climate
+    change, calculate flood probability, or predict future disasters.
+    Climate change analysis requires long-term observations and
+    appropriate scientific methods. Forecast information is
+    short-term and may change.
+  </div>
+
+  <div class="info-note">
+    <strong>Data sources:</strong>
+    Current weather and forecast data are provided by Open-Meteo.
+    Map tiles are provided by OpenStreetMap contributors.
+    Data availability depends on the external services.
+  </div>
+
+</main>
+
+<footer>
+  <strong>EcoDrop</strong> · SDG 13 — Climate Action
+  <br>
+  Created by Ariyan Tausif
+</footer>
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+crossorigin="">
+</script>
+
+<script>
+"use strict";
+
+/* ---------------------------------
+   LOCATION DATABASE
+---------------------------------- */
+
+const locations = {
+  "Bangladesh": [
+    {name:"Dhaka",lat:23.8103,lon:90.4125},
+    {name:"Chattogram",lat:22.3569,lon:91.7832},
+    {name:"Rajshahi",lat:24.3745,lon:88.6042},
+    {name:"Khulna",lat:22.8456,lon:89.5403},
+    {name:"Sylhet",lat:24.8949,lon:91.8687},
+    {name:"Barishal",lat:22.7010,lon:90.3535},
+    {name:"Rangpur",lat:25.7439,lon:89.2752},
+    {name:"Mymensingh",lat:24.7471,lon:90.4203}
+  ],
+
+  "United Kingdom": [
+    {name:"London",lat:51.5072,lon:-0.1276},
+    {name:"Manchester",lat:53.4808,lon:-2.2426}
+  ],
+
+  "United States": [
+    {name:"New York",lat:40.7128,lon:-74.0060},
+    {name:"Chicago",lat:41.8781,lon:-87.6298}
+  ],
+
+  "Japan": [
+    {name:"Tokyo",lat:35.6762,lon:139.6503},
+    {name:"Osaka",lat:34.6937,lon:135.5023}
+  ],
+
+  "Canada": [
+    {name:"Toronto",lat:43.6532,lon:-79.3832},
+    {name:"Vancouver",lat:49.2827,lon:-123.1207}
+  ],
+
+  "Australia": [
+    {name:"Sydney",lat:-33.8688,lon:151.2093},
+    {name:"Melbourne",lat:-37.8136,lon:144.9631}
+  ]
+};
+
+/* ---------------------------------
+   DOM REFERENCES
+---------------------------------- */
+
+const countrySelect = document.getElementById("countrySelect");
+const citySelect = document.getElementById("citySelect");
+const loadBtn = document.getElementById("loadBtn");
+const gpsBtn = document.getElementById("gpsBtn");
+
+const statusText = document.getElementById("statusText");
+const statusDot = document.getElementById("statusDot");
+const errorBox = document.getElementById("errorBox");
+
+const temperatureEl = document.getElementById("temperature");
+const humidityEl = document.getElementById("humidity");
+const rainfallEl = document.getElementById("rainfall");
+const windEl = document.getElementById("wind");
+
+const locationNameEl = document.getElementById("locationName");
+const heatContextEl = document.getElementById("heatContext");
+const heatDescriptionEl = document.getElementById("heatDescription");
+const rainContextEl = document.getElementById("rainContext");
+const rainDescriptionEl = document.getElementById("rainDescription");
+const forecastGrid = document.getElementById("forecastGrid");
+
+/* ---------------------------------
+   MAP INITIALIZATION
+---------------------------------- */
+
+const map = L.map("map", {
+  zoomControl:true,
+  scrollWheelZoom:true
+}).setView([23.8103,90.4125],5);
+
+L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom:19,
+    attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }
+).addTo(map);
+
+let marker = null;
+let selectedLocation = null;
+let requestNumber = 0;
+
+function setMarker(lat,lon,title) {
+  if(marker) {
+    map.removeLayer(marker);
+  }
+
+  marker = L.marker([lat,lon]).addTo(map);
+  marker.bindPopup(
+    "<strong>" + escapeHTML(title) + "</strong>"
+  ).openPopup();
+
+  map.setView([lat,lon],8);
+}
+
+/* ---------------------------------
+   SAFE TEXT OUTPUT
+---------------------------------- */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,function(char) {
+    const replacements = {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    };
+
+    return replacements[char];
+  });
+}
+
+/* ---------------------------------
+   STATUS AND ERRORS
+---------------------------------- */
+
+function setStatus(message,type="normal") {
+  statusText.textContent = message;
+
+  statusDot.className = "status-dot";
+
+  if(type==="live") {
+    statusDot.classList.add("live");
+  }
+
+  if(type==="error") {
+    statusDot.classList.add("error");
+  }
+}
+
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.style.display = "block";
+  setStatus("Data unavailable", "error");
+}
+
+function clearError() {
+  errorBox.textContent = "";
+  errorBox.style.display = "none";
+}
+
+function setLoading(isLoading) {
+  document.querySelector("main").classList.toggle("loading",isLoading);
+}
+
+/* ---------------------------------
+   CITY SELECTOR
+---------------------------------- */
+
+function populateCities() {
+  const country = countrySelect.value;
+  const cities = locations[country] || [];
+
+  citySelect.innerHTML = "";
+
+  cities.forEach(function(city,index) {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = city.name;
+    citySelect.appendChild(option);
+  });
+}
+
+countrySelect.addEventListener("change",populateCities);
+
+/* ---------------------------------
+   WEATHER CODE DESCRIPTION
+---------------------------------- */
+
+function weatherDescription(code) {
+  const descriptions = {
+    0:"Clear sky",
+    1:"Mainly clear",
+    2:"Partly cloudy",
+    3:"Overcast",
+    45:"Fog",
+    48:"Depositing rime fog",
+    51:"Light drizzle",
+    53:"Moderate drizzle",
+    55:"Dense drizzle",
+    56:"Freezing drizzle",
+    57:"Dense freezing drizzle",
+    61:"Slight rain",
+    63:"Moderate rain",
+    65:"Heavy rain",
+    66:"Freezing rain",
+    67:"Heavy freezing rain",
+    71:"Slight snowfall",
+    73:"Moderate snowfall",
+    75:"Heavy snowfall",
+    77:"Snow grains",
+    80:"Rain showers",
+    81:"Moderate rain showers",
+    82:"Violent rain showers",
+    85:"Snow showers",
+    86:"Heavy snow showers",
+    95:"Thunderstorm",
+    96:"Thunderstorm with hail",
+    99:"Thunderstorm with heavy hail"
+  };
+
+  return descriptions[code] || "Weather condition unavailable";
+}
+
+function weatherIcon(code) {
+  if(code===0) return "☀️";
+  if([1,2].includes(code)) return "🌤️";
+  if(code===3) return "☁️";
+  if([45,48].includes(code)) return "🌫️";
+  if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)) return "🌧️";
+  if([71,73,75,77,85,86].includes(code)) return "❄️";
+  if([95,96,99].includes(code)) return "⛈️";
+
+  return "🌡️";
+}
+
+/* ---------------------------------
+   CLIMATE-RELATED CONTEXT
+---------------------------------- */
+
+function updateHeatContext(temp) {
+  if(temp===null || !Number.isFinite(temp)) {
+    heatContextEl.textContent = "Unavailable";
+    heatDescriptionEl.textContent = "Temperature information is unavailable.";
+    return;
+  }
+
+  if(temp>=35) {
+    heatContextEl.textContent = "Very warm conditions";
+    heatDescriptionEl.textContent =
+      "The observed air temperature is high. Consider heat awareness, shade, and appropriate hydration.";
+  } else if(temp>=30) {
+    heatContextEl.textContent = "Warm conditions";
+    heatDescriptionEl.textContent =
+      "Warm conditions are being observed. Outdoor activities may require sensible heat precautions.";
+  } else if(temp>=20) {
+    heatContextEl.textContent = "Moderate temperature";
+    heatDescriptionEl.textContent =
+      "The observed temperature is within this broad moderate range.";
+  } else {
+    heatContextEl.textContent = "Cool conditions";
+    heatDescriptionEl.textContent =
+      "The observed air temperature is relatively cool at this location.";
+  }
+}
+
+function updateRainContext(rain) {
+  if(rain===null || !Number.isFinite(rain)) {
+    rainContextEl.textContent = "Unavailable";
+    rainDescriptionEl.textContent = "Precipitation information is unavailable.";
+    return;
+  }
+
+  if(rain>=10) {
+    rainContextEl.textContent = "Heavy observed precipitation";
+    rainDescriptionEl.textContent =
+      "A relatively high precipitation amount is reported for the current observation period. This alone does not determine flood risk.";
+  } else if(rain>0) {
+    rainContextEl.textContent = "Precipitation observed";
+    rainDescriptionEl.textContent =
+      "Precipitation is being reported. Local conditions can vary significantly.";
+  } else {
+    rainContextEl.textContent = "No precipitation reported";
+    rainDescriptionEl.textContent =
+      "No precipitation is reported in this current observation. This does not mean the location is drought-affected.";
+  }
+}
+
+/* ---------------------------------
+   WEATHER API
+---------------------------------- */
+
+async function loadWeather(lat,lon,name) {
+  const thisRequest = ++requestNumber;
+
+  clearError();
+  setLoading(true);
+  setStatus("Loading weather observations...");
+
+  locationNameEl.textContent = name;
+
+  temperatureEl.textContent = "--";
+  humidityEl.textContent = "--";
+  rainfallEl.textContent = "--";
+  windEl.textContent = "--";
+
+  forecastGrid.innerHTML =
+    '<div class="forecast-card">Loading forecast...</div>';
+
+  try {
+    const url =
+      "https://api.open-meteo.com/v1/forecast" +
+      "?latitude=" + encodeURIComponent(lat) +
+      "&longitude=" + encodeURIComponent(lon) +
+      "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&forecast_days=5" +
+      "&timezone=auto";
+
+    const response = await fetch(url);
+
+    if(!response.ok) {
+      throw new Error("Weather service returned HTTP " + response.status + ".");
+    }
+
+    const data = await response.json();
+
+    if(thisRequest !== requestNumber) return;
+
+    if(!data.current || !data.daily) {
+      throw new Error("The weather service returned incomplete data.");
+    }
+
+    const current = data.current;
+
+    const temp = Number(current.temperature_2m);
+    const humidity = Number(current.relative_humidity_2m);
+    const rain = Number(current.precipitation);
+    const wind = Number(current.wind_speed_10m);
+
+    if(!Number.isFinite(temp) ||
+       !Number.isFinite(humidity) ||
+       !Number.isFinite(rain) ||
+       !Number.isFinite(wind)) {
+      throw new Error("Some weather measurements are missing or invalid.");
+    }
+
+    temperatureEl.textContent = temp.toFixed(1) + "°";
+    humidityEl.textContent = humidity.toFixed(0) + "%";
+    rainfallEl.textContent = rain.toFixed(1);
+    windEl.textContent = wind.toFixed(1);
+
+    updateHeatContext(temp);
+    updateRainContext(rain);
+    renderForecast(data.daily);
+
+    const weatherText = weatherDescription(
+      Number(current.weather_code)
+    );
+
+    const observedTime = current.time
+      ? new Date(current.time).toLocaleString()
+      : "Time unavailable";
+
+    setStatus(
+      "Weather data loaded · " + weatherText + " · " + observedTime,
+      "live"
+    );
+
+  } catch(error) {
+    if(thisRequest !== requestNumber) return;
+
+    showError(
+      "Could not load weather information. " +
+      (error.message || "Please check your internet connection and try again.")
+    );
+
+    forecastGrid.innerHTML =
+      '<div class="forecast-card">Forecast unavailable</div>';
+
+  } finally {
+    if(thisRequest === requestNumber) {
+      setLoading(false);
+    }
+  }
+}
+
+/* ---------------------------------
+   FIVE-DAY FORECAST
+---------------------------------- */
+
+function renderForecast(daily) {
+  if(!daily || !Array.isArray(daily.time)) {
+    forecastGrid.textContent = "Forecast data unavailable.";
+    return;
+  }
+
+  forecastGrid.innerHTML = "";
+
+  daily.time.forEach(function(date,index) {
+    const code = Number(daily.weather_code[index]);
+    const max = Number(daily.temperature_2m_max[index]);
+    const min = Number(daily.temperature_2m_min[index]);
+    const rainChance = daily.precipitation_probability_max[index];
+
+    const card = document.createElement("article");
+    card.className = "forecast-card";
+
+    const day = new Date(date + "T12:00:00").toLocaleDateString(
+      "en",
+      {weekday:"short",month:"short",day:"numeric"}
+    );
+
+    const rainText = Number.isFinite(Number(rainChance))
+      ? "Rain chance: " + rainChance + "%"
+      : "Rain chance: unavailable";
+
+    card.innerHTML =
+      '<div class="forecast-day">' + escapeHTML(day) + '</div>' +
+      '<div class="forecast-icon">' + weatherIcon(code) + '</div>' +
+      '<div class="forecast-temp">' +
+      (Number.isFinite(max) ? max.toFixed(0) : "--") + "° / " +
+      (Number.isFinite(min) ? min.toFixed(0) : "--") + "°" +
+      '</div>' +
+      '<div class="forecast-rain">' + escapeHTML(rainText) + '</div>' +
+      '<div class="forecast-rain">' +
+      escapeHTML(weatherDescription(code)) +
+      '</div>';
+
+    forecastGrid.appendChild(card);
+  });
+}
+
+/* ---------------------------------
+   LOAD SELECTED CITY
+---------------------------------- */
+
+function loadSelectedCity() {
+  const country = countrySelect.value;
+  const index = Number(citySelect.value);
+  const city = locations[country][index];
+
+  if(!city) {
+    showError("Please select a valid location.");
+    return;
+  }
+
+  selectedLocation = {
+    lat:city.lat,
+    lon:city.lon,
+    name:city.name + ", " + country
+  };
+
+  setMarker(city.lat,city.lon,selectedLocation.name);
+
+  loadWeather(
+    city.lat,
+    city.lon,
+    selectedLocation.name
+  );
+}
+
+loadBtn.addEventListener("click",loadSelectedCity);
+
+/* ---------------------------------
+   GPS LOCATION
+---------------------------------- */
+
+gpsBtn.addEventListener("click",function() {
+  clearError();
+
+  if(!navigator.geolocation) {
+    showError("Your browser does not support location access.");
+    return;
+  }
+
+  setStatus("Requesting location permission...");
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      if(!Number.isFinite(lat) || !Number.isFinite(lon)) {
+        showError("The browser returned invalid coordinates.");
+        return;
+      }
+
+      selectedLocation = {
+        lat:lat,
+        lon:lon,
+        name:"Your current location"
+      };
+
+      setMarker(lat,lon,"Your current location");
+
+      loadWeather(
+        lat,
+        lon,
+        "Your current location"
+      );
+    },
+
+    function(error) {
+      let message = "Could not access your location.";
+
+      if(error.code===1) {
+        message = "Location permission was denied. You can select a city instead.";
+      } else if(error.code===2) {
+        message = "Your location could not be determined. Please try again.";
+      } else if(error.code===3) {
+        message = "Location request timed out. Please try again.";
+      }
+
+      showError(message);
+    },
+
+    {
+      enableHighAccuracy:true,
+      timeout:15000,
+      maximumAge:60000
+    }
+  );
+});
+
+/* ---------------------------------
+   CLICK MAP TO CHECK LOCATION
+---------------------------------- */
+
+map.on("click",function(event) {
+  const lat = event.latlng.lat;
+  const lon = event.latlng.lng;
+
+  selectedLocation = {
+    lat:lat,
+    lon:lon,
+    name:"Selected map location"
+  };
+
+  setMarker(lat,lon,"Selected map location");
+
+  loadWeather(
+    lat,
+    lon,
+    "Selected map location (" +
+    lat.toFixed(3) + ", " +
+    lon.toFixed(3) + ")"
+  );
+});
+
+/* ---------------------------------
+   INITIAL PAGE LOAD
+---------------------------------- */
+
+populateCities();
+loadSelectedCity();
+
+</script>
+
+</body>
+</html>

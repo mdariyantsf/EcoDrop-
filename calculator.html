@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>Climate Impact Calculator | EcoDrop</title>
+
+<style>
+:root{
+  --green:#15945b;
+  --dark:#087443;
+  --light:#e9f8ef;
+  --text:#18352a;
+  --muted:#718078;
+  --border:#e2ece5;
+  --bg:#ffffff;
+  --shadow:0 8px 28px rgba(16,70,43,.07);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--dark);
+  font-size:22px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+.logo-icon{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  background:var(--light);
+  border-radius:11px;
+  font-size:20px;
+}
+
+.top-nav{
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+.top-nav a{
+  text-decoration:none;
+  color:#526359;
+  font-size:13px;
+  font-weight:700;
+}
+
+.top-nav a:hover{
+  color:var(--green);
+}
+
+.tabs{
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px;
+  display:flex;
+  gap:22px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+
+.tabs a{
+  padding:12px 0;
+  white-space:nowrap;
+  color:#68776e;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  border-bottom:2px solid transparent;
+}
+
+.tabs a.active{
+  color:var(--dark);
+  border-bottom-color:var(--green);
+}
+
+.hero{
+  padding:48px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#e0f7e9,#f5fcf7);
+}
+
+.eyebrow{
+  display:inline-block;
+  background:#fff;
+  color:var(--dark);
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.hero h1{
+  font-size:clamp(29px,5vw,43px);
+  line-height:1.2;
+  margin:14px 0 10px;
+  letter-spacing:-1px;
+}
+
+.hero h1 span{
+  color:var(--green);
+}
+
+.hero p{
+  max-width:700px;
+  margin:auto;
+  color:#617269;
+  font-size:15px;
+}
+
+.container{
+  max-width:1050px;
+  margin:auto;
+  padding:25px 20px 60px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  margin:20px 0;
+  box-shadow:var(--shadow);
+}
+
+.card h2{
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:17px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.step{
+  background:#f0faf4;
+  border:1px solid #e0f0e5;
+  border-radius:13px;
+  padding:17px;
+  text-align:center;
+  font-size:13px;
+  font-weight:700;
+}
+
+.field{
+  margin:15px 0;
+}
+
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.field small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+input,select{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #dce8df;
+  border-radius:10px;
+  background:#fff;
+  color:var(--text);
+  font-size:15px;
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(21,148,91,.08);
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  background:var(--green);
+  color:#fff;
+  padding:14px 20px;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  background:var(--dark);
+}
+
+button.secondary{
+  background:#e8f6ed;
+  color:var(--dark);
+  border:1px solid #d7ebde;
+}
+
+button.secondary:hover{
+  background:#d8f0e1;
+}
+
+.button-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.button-row button{
+  flex:1;
+}
+
+.results{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:18px;
+}
+
+.result{
+  padding:19px;
+  border-radius:14px;
+  background:#f3fbf6;
+  border:1px solid #e0efe5;
+}
+
+.result.orange{
+  background:#fff7ed;
+  border-color:#f5e4ce;
+}
+
+.result.blue{
+  background:#eff6ff;
+  border-color:#dce9fa;
+}
+
+.result.purple{
+  background:#f5f3ff;
+  border-color:#e7e2fa;
+}
+
+.result-label{
+  font-size:12px;
+  color:#68776e;
+  font-weight:700;
+}
+
+.result-value{
+  font-size:27px;
+  font-weight:800;
+  color:var(--dark);
+  margin-top:5px;
+  overflow-wrap:anywhere;
+}
+
+.result.orange .result-value{
+  color:#b66a1c;
+}
+
+.result.blue .result-value{
+  color:#2563a8;
+}
+
+.result.purple .result-value{
+  color:#7254b5;
+}
+
+.result-description{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.breakdown{
+  margin-top:17px;
+}
+
+.breakdown-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+.breakdown-row:last-child{
+  border-bottom:0;
+}
+
+.breakdown-row strong{
+  color:var(--dark);
+  text-align:right;
+}
+
+.note{
+  background:#f3f9ff;
+  border-left:4px solid #3982c9;
+  border-radius:9px;
+  padding:15px;
+  color:#536a7e;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+.warning{
+  background:#fff9ed;
+  border-left:4px solid #e5a33a;
+  border-radius:9px;
+  padding:15px;
+  color:#775a2a;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+.error{
+  display:none;
+  background:#fff2f2;
+  border:1px solid #f0d0d0;
+  border-radius:10px;
+  color:#a33d3d;
+  padding:12px;
+  font-size:13px;
+  margin-top:15px;
+}
+
+.advice-list{
+  padding-left:20px;
+  color:#53665a;
+  font-size:13px;
+}
+
+.advice-list li{
+  margin:9px 0;
+}
+
+footer{
+  border-top:1px solid var(--border);
+  padding:25px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer strong{
+  color:var(--dark);
+}
+
+@media(max-width:650px){
+  .header-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .top-nav{
+    gap:16px;
+  }
+
+  .grid,.results{
+    grid-template-columns:1fr;
+  }
+
+  .container{
+    padding:18px 14px 45px;
+  }
+
+  .card{
+    padding:18px;
+  }
+
+  .hero{
+    padding:38px 17px;
+  }
+
+  .tabs{
+    gap:18px;
+    padding:0 15px;
+  }
+
+  .header-inner{
+    padding:13px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="header-inner">
+
+    <a class="logo" href="index.html">
+      <span class="logo-icon">🌱</span>
+      EcoDrop
+    </a>
+
+    <nav class="top-nav">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="founder.html">Meet the Founder</a>
+    </nav>
+
+  </div>
+
+  <nav class="tabs">
+    <a href="climate.html">Knowledge</a>
+    <a href="ai.html">AI Climate Lab</a>
+    <a href="map.html">Climate Map</a>
+    <a href="calculator.html" class="active">Calculator</a>
+    <a href="simulator.html">Simulator</a>
+    <a href="game.html">Climate Game</a>
+    <a href="business.html">Business Model</a>
+  </nav>
+
+</header>
+
+<section class="hero">
+
+  <span class="eyebrow">
+    UNITED NATIONS SDG 13 · CLIMATE ACTION
+  </span>
+
+  <h1>Climate <span>Impact Calculator</span></h1>
+
+  <p>
+    Estimate selected monthly carbon emissions, understand
+    your environmental footprint, and explore practical
+    ways to support climate action.
+  </p>
+
+</section>
+
+<main class="container">
+
+  <section class="card">
+
+    <h2>How to Use</h2>
+
+    <p class="subtitle">
+      Follow these steps to calculate an educational estimate
+      of your monthly carbon emissions.
+    </p>
+
+    <div class="grid">
+
+      <div class="step">① Select Your Country</div>
+      <div class="step">② Enter Electricity Usage</div>
+      <div class="step">③ Enter Transport Distance</div>
+      <div class="step">④ Calculate Your Impact</div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Personal Carbon Footprint Inputs</h2>
+
+    <p class="subtitle">
+      Enter your estimated monthly household electricity usage
+      and personal transport distance.
+    </p>
+
+    <div class="field">
+
+      <label for="country">Country</label>
+
+      <select id="country">
+        <option value="Bangladesh">Bangladesh</option>
+        <option value="United Kingdom">United Kingdom</option>
+        <option value="United States">United States</option>
+        <option value="Canada">Canada</option>
+        <option value="Australia">Australia</option>
+        <option value="Japan">Japan</option>
+        <option value="India">India</option>
+        <option value="Germany">Germany</option>
+        <option value="France">France</option>
+        <option value="Brazil">Brazil</option>
+      </select>
+
+      <small>
+        Country selection is for reporting context. It does not
+        automatically change the emission factors below.
+      </small>
+
+    </div>
+
+    <div class="field">
+
+      <label for="elec">Monthly Electricity Usage (kWh)</label>
+
+      <input
+        id="elec"
+        type="number"
+        min="0"
+        step="any"
+        placeholder="Example: 150"
+      >
+
+    </div>
+
+    <div class="field">
+
+      <label for="electricityFactor">
+        Electricity Emission Factor (kg CO₂e/kWh)
+      </label>
+
+      <input
+        id="electricityFactor"
+        type="number"
+        min="0"
+        step="any"
+        value="0.42"
+      >
+
+      <small>
+        Example assumption: 0.42. This is not a verified
+        country-specific grid factor. Replace it with an
+        appropriate official factor when available.
+      </small>
+
+    </div>
+
+    <div class="field">
+
+      <label for="trans">Monthly Transport Distance (km)</label>
+
+      <input
+        id="trans"
+        type="number"
+        min="0"
+        step="any"
+        placeholder="Example: 200"
+      >
+
+    </div>
+
+    <div class="field">
+
+      <label for="transportFactor">
+        Transport Emission Factor (kg CO₂e/km)
+      </label>
+
+      <input
+        id="transportFactor"
+        type="number"
+        min="0"
+        step="any"
+        value="0.18"
+      >
+
+      <small>
+        Example assumption: 0.18. Actual emissions depend on
+        vehicle type, fuel, occupancy and operating conditions.
+      </small>
+
+    </div>
+
+    <div class="field">
+
+      <label for="plastic">Monthly Plastic Waste (kg)</label>
+
+      <input
+        id="plastic"
+        type="number"
+        min="0"
+        step="any"
+        placeholder="Example: 3"
+      >
+
+      <small>
+        Plastic waste is reported separately. It is not added
+        to the CO₂ total because its life-cycle emissions depend
+        on material type and waste treatment.
+      </small>
+
+    </div>
+
+    <div class="button-row">
+
+      <button id="calculateBtn" type="button">
+        Calculate Climate Impact
+      </button>
+
+      <button id="resetBtn" class="secondary" type="button">
+        Reset Calculator
+      </button>
+
+    </div>
+
+    <div class="error" id="errorBox" role="alert"></div>
+
+  </section>
+
+  <section class="card" id="resultsSection">
+
+    <h2>Climate Impact Dashboard</h2>
+
+    <p class="subtitle" id="resultSubtitle">
+      Your results will appear here after calculation.
+    </p>
+
+    <div class="results">
+
+      <div class="result">
+        <div class="result-label">Estimated Monthly CO₂e</div>
+        <div class="result-value" id="totalResult">--</div>
+        <div class="result-description">
+          Electricity + transport estimates
+        </div>
+      </div>
+
+      <div class="result orange">
+        <div class="result-label">Electricity Emissions</div>
+        <div class="result-value" id="electricityResult">--</div>
+        <div class="result-description">
+          Based on your electricity input and selected factor
+        </div>
+      </div>
+
+      <div class="result blue">
+        <div class="result-label">Transport Emissions</div>
+        <div class="result-value" id="transportResult">--</div>
+        <div class="result-description">
+          Based on your transport distance and selected factor
+        </div>
+      </div>
+
+      <div class="result purple">
+        <div class="result-label">Plastic Waste</div>
+        <div class="result-value" id="plasticResult">--</div>
+        <div class="result-description">
+          Separate material waste measurement
+        </div>
+      </div>
+
+    </div>
+
+    <div class="breakdown">
+
+      <div class="breakdown-row">
+        <span>Selected country</span>
+        <strong id="countryResult">--</strong>
+      </div>
+
+      <div class="breakdown-row">
+        <span>Electricity factor used</span>
+        <strong id="electricityFactorResult">--</strong>
+      </div>
+
+      <div class="breakdown-row">
+        <span>Transport factor used</span>
+        <strong id="transportFactorResult">--</strong>
+      </div>
+
+      <div class="breakdown-row">
+        <span>Calculation period</span>
+        <strong>One month</strong>
+      </div>
+
+    </div>
+
+    <div class="note">
+      <strong>How to interpret this result:</strong>
+      This is an estimate of emissions from the two selected
+      activities only. It is not your complete personal or
+      household carbon footprint. Other sources such as food,
+      heating, purchases and services are not included.
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Personal Climate Action Advice</h2>
+
+    <p class="subtitle">
+      Practical actions connected to SDG 13.
+    </p>
+
+    <ul class="advice-list">
+
+      <li>
+        Reduce unnecessary electricity use and choose
+        energy-efficient appliances when possible.
+      </li>
+
+      <li>
+        Walk, cycle or use public transport for suitable
+        short journeys when safe and practical.
+      </li>
+
+      <li>
+        Avoid unnecessary vehicle journeys and consider
+        sharing transport where appropriate.
+      </li>
+
+      <li>
+        Reduce single-use plastic and reuse suitable
+        materials where possible.
+      </li>
+
+      <li>
+        Support local climate awareness, tree protection
+        and community resilience initiatives.
+      </li>
+
+      <li>
+        Learn about local climate risks using reliable
+        government and scientific information.
+      </li>
+
+    </ul>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Scientific Methodology</h2>
+
+    <p class="subtitle">
+      Understand how this calculator estimates emissions.
+    </p>
+
+    <div class="note">
+
+      <strong>Electricity emissions:</strong><br>
+
+      Monthly electricity usage (kWh) × electricity emission
+      factor (kg CO₂e/kWh).
+
+      <br><br>
+
+      <strong>Transport emissions:</strong><br>
+
+      Monthly transport distance (km) × transport emission
+      factor (kg CO₂e/km).
+
+      <br><br>
+
+      <strong>Estimated total:</strong><br>
+
+      Electricity emissions + transport emissions.
+
+    </div>
+
+    <div class="warning">
+
+      <strong>Important scientific limitation:</strong><br>
+
+      The default factors are illustrative assumptions carried
+      over from the original calculator, not verified official
+      values for every country or transport type.
+
+      For accurate reporting, use appropriate country-specific
+      electricity factors and transport factors with documented
+      sources, boundaries and units.
+
+      Plastic waste is excluded from the CO₂e total because
+      its emissions depend on the material and its full
+      life-cycle and disposal pathway.
+
+      No tree-offset estimate is provided because carbon
+      sequestration varies by species, age, location and time.
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <strong>EcoDrop</strong> · SDG 13 — Climate Action
+  <br>
+  Created by Ariyan Tausif
+</footer>
+
+<script>
+"use strict";
+
+/* --------------------------------
+   ELEMENT REFERENCES
+--------------------------------- */
+
+const elecInput = document.getElementById("elec");
+const transInput = document.getElementById("trans");
+const plasticInput = document.getElementById("plastic");
+
+const electricityFactorInput =
+  document.getElementById("electricityFactor");
+
+const transportFactorInput =
+  document.getElementById("transportFactor");
+
+const countryInput = document.getElementById("country");
+
+const errorBox = document.getElementById("errorBox");
+
+/* --------------------------------
+   NUMBER VALIDATION
+--------------------------------- */
+
+function readNumber(input,label){
+
+  const raw = input.value.trim();
+
+  if(raw===""){
+    return 0;
+  }
+
+  const value = Number(raw);
+
+  if(!Number.isFinite(value) || value<0){
+    throw new Error(
+      label + " must be a valid number equal to or greater than zero."
+    );
+  }
+
+  return value;
+}
+
+/* --------------------------------
+   FORMATTING
+--------------------------------- */
+
+function formatNumber(value){
+
+  return value.toLocaleString("en-US",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+
+}
+
+/* --------------------------------
+   CALCULATION
+--------------------------------- */
+
+function calculateImpact(){
+
+  errorBox.style.display="none";
+  errorBox.textContent="";
+
+  try{
+
+    const electricity =
+      readNumber(elecInput,"Electricity usage");
+
+    const transport =
+      readNumber(transInput,"Transport distance");
+
+    const plastic =
+      readNumber(plasticInput,"Plastic waste");
+
+    const electricityFactor =
+      readNumber(
+        electricityFactorInput,
+        "Electricity emission factor"
+      );
+
+    const transportFactor =
+      readNumber(
+        transportFactorInput,
+        "Transport emission factor"
+      );
+
+    const electricityEmissions =
+      electricity * electricityFactor;
+
+    const transportEmissions =
+      transport * transportFactor;
+
+    const total =
+      electricityEmissions + transportEmissions;
+
+    const country = countryInput.value;
+
+    /* DISPLAY RESULTS */
+
+    document.getElementById("totalResult").textContent =
+      formatNumber(total) + " kg CO₂e";
+
+    document.getElementById("electricityResult").textContent =
+      formatNumber(electricityEmissions) + " kg";
+
+    document.getElementById("transportResult").textContent =
+      formatNumber(transportEmissions) + " kg";
+
+    document.getElementById("plasticResult").textContent =
+      formatNumber(plastic) + " kg";
+
+    document.getElementById("countryResult").textContent =
+      country;
+
+    document.getElementById("electricityFactorResult").textContent =
+      formatNumber(electricityFactor) + " kg CO₂e/kWh";
+
+    document.getElementById("transportFactorResult").textContent =
+      formatNumber(transportFactor) + " kg CO₂e/km";
+
+    document.getElementById("resultSubtitle").textContent =
+      "Estimated monthly results for " + country + ".";
+
+    document.getElementById("resultsSection")
+      .scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+
+  }catch(error){
+
+    errorBox.textContent = error.message;
+    errorBox.style.display = "block";
+
+  }
+
+}
+
+/* --------------------------------
+   RESET
+--------------------------------- */
+
+function resetCalculator(){
+
+  elecInput.value="";
+  transInput.value="";
+  plasticInput.value="";
+
+  electricityFactorInput.value="0.42";
+  transportFactorInput.value="0.18";
+
+  countryInput.value="Bangladesh";
+
+  document.getElementById("totalResult").textContent="--";
+  document.getElementById("electricityResult").textContent="--";
+  document.getElementById("transportResult").textContent="--";
+  document.getElementById("plasticResult").textContent="--";
+
+  document.getElementById("countryResult").textContent="--";
+  document.getElementById("electricityFactorResult").textContent="--";
+  document.getElementById("transportFactorResult").textContent="--";
+
+  document.getElementById("resultSubtitle").textContent =
+    "Your results will appear here after calculation.";
+
+  errorBox.textContent="";
+  errorBox.style.display="none";
+
+}
+
+/* --------------------------------
+   BUTTON EVENTS
+--------------------------------- */
+
+document.getElementById("calculateBtn")
+  .addEventListener("click",calculateImpact);
+
+document.getElementById("resetBtn")
+  .addEventListener("click",resetCalculator);
+
+</script>
+
+</body>
+</html>

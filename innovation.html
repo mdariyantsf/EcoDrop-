@@ -1,0 +1,1759 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07130d">
+
+<title>EcoDrop Innovation | Environmental Intelligence</title>
+
+<meta name="description" content="EcoDrop environmental innovation, technology demonstration, validation plan and research sources.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#10251a;
+--panel:rgba(14,42,25,.88);
+--line:#ffffff35;
+--text:#f7fff5;
+--muted:#d3e5d5;
+--lime:#e0ff9b;
+--green:#b4f4bd;
+--gold:#ffe09a;
+--cyan:#a7fff0;
+}
+
+*{box-sizing:border-box}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:82px;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:18px/1.7 'DM Sans',sans-serif;
+}
+
+.forest{
+position:fixed;
+inset:0;
+z-index:-2;
+background:
+linear-gradient(100deg,rgba(4,22,14,.78),rgba(8,28,15,.52) 48%,rgba(4,22,14,.70)),
+url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2200&q=85')
+center/cover;
+}
+
+.forest:after{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(ellipse at 48% 4%,#ffe4a466,transparent 58%),
+linear-gradient(180deg,#ffe7b00d,transparent 70%);
+}
+
+a{color:var(--green)}
+button,input{font:inherit}
+button{cursor:pointer}
+
+.nav{
+position:sticky;
+top:0;
+z-index:9;
+background:#06150bdd;
+backdrop-filter:blur(16px);
+border-bottom:1px solid var(--line);
+padding:12px max(calc((100% - 1120px)/2),18px);
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.brand{
+font:700 1.2rem 'Space Grotesk';
+color:white;
+margin-right:auto;
+text-decoration:none;
+}
+
+.brand i{
+display:inline-grid;
+place-items:center;
+width:38px;
+height:38px;
+font-style:normal;
+margin-right:8px;
+font-size:1.8rem;
+vertical-align:middle;
+}
+
+.links{
+display:flex;
+gap:20px;
+}
+
+.links a{
+color:white;
+text-decoration:none;
+}
+
+.btn{
+border:1px solid var(--line);
+background:#ffffff0b;
+color:var(--text);
+padding:10px 14px;
+border-radius:11px;
+text-decoration:none;
+display:inline-block;
+}
+
+.primary{
+background:var(--lime);
+color:#102313;
+border:0;
+font-weight:700;
+}
+
+.wrap{
+max-width:1120px;
+margin:auto;
+padding:0 20px;
+}
+
+.hero{
+min-height:72vh;
+display:flex;
+align-items:center;
+padding-top:65px;
+padding-bottom:55px;
+}
+
+.hero>div{max-width:900px}
+
+.eyebrow,.tag,.status{
+display:inline-block;
+border:1px solid #d3f58d50;
+border-radius:99px;
+padding:5px 10px;
+color:var(--lime);
+font-size:.92rem;
+}
+
+.hero h1{
+font:700 clamp(2.8rem,7vw,5.7rem)/1.03 'Space Grotesk';
+letter-spacing:-.05em;
+margin:23px 0;
+}
+
+.hero h1 span{color:var(--lime)}
+
+p{color:var(--muted)}
+
+.hero p{
+max-width:760px;
+font-size:1.1rem;
+}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:22px;
+}
+
+.stats,.grid{
+display:grid;
+gap:15px;
+}
+
+.stats{
+grid-template-columns:repeat(3,1fr);
+max-width:800px;
+margin-top:35px;
+}
+
+.stat,.card{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:19px;
+padding:20px;
+backdrop-filter:blur(12px);
+}
+
+.stat strong{
+display:block;
+color:var(--lime);
+font:700 1.2rem 'Space Grotesk';
+}
+
+.stat span{
+color:var(--muted);
+font-size:.95rem;
+}
+
+section{padding:60px 0}
+
+.kicker{
+color:var(--gold);
+font-size:.92rem;
+letter-spacing:.13em;
+text-transform:uppercase;
+font-weight:700;
+}
+
+.head{
+max-width:780px;
+margin-bottom:25px;
+}
+
+.head h2{
+font:700 clamp(2rem,4vw,3.2rem)/1.12 'Space Grotesk';
+letter-spacing:-.04em;
+margin:9px 0;
+}
+
+.grid.two{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.grid.three{
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.grid.four{
+grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.card h3{
+font:600 1.2rem 'Space Grotesk';
+margin:8px 0;
+}
+
+.card p,.card li{font-size:1.02rem}
+
+.sdg{border-top:3px solid var(--c)}
+
+.num{
+font:700 2rem 'Space Grotesk';
+color:var(--c);
+}
+
+.note{
+border-left:3px solid var(--gold);
+background:#f2c77712;
+padding:13px 16px;
+border-radius:0 10px 10px 0;
+color:#e6dfcb;
+margin-top:15px;
+}
+
+.status{
+color:var(--cyan);
+border-color:#8ce8df45;
+}
+
+.plan{
+color:var(--gold);
+border-color:#f2c77750;
+}
+
+.row{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.row input{
+min-width:0;
+flex:1;
+width:100px;
+background:#102318;
+color:white;
+border:1px solid var(--line);
+border-radius:9px;
+padding:10px;
+}
+
+.row input:focus{
+outline:2px solid var(--lime);
+outline-offset:2px;
+}
+
+.sensors{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin:15px 0;
+}
+
+.sensor{
+background:#ffffff08;
+border:1px solid var(--line);
+padding:12px;
+border-radius:12px;
+}
+
+.sensor small{color:var(--muted)}
+
+.value{
+display:block;
+font:700 1.5rem 'Space Grotesk';
+}
+
+.result{
+min-height:28px;
+color:var(--muted);
+font-size:1rem;
+overflow-wrap:anywhere;
+}
+
+.mapnote{font-size:.92rem}
+
+.phase{
+display:grid;
+grid-template-columns:130px 1fr;
+gap:14px;
+border:1px solid var(--line);
+padding:16px;
+border-radius:14px;
+margin:12px 0;
+background:#ffffff06;
+}
+
+.phase b{color:var(--lime)}
+.phase p{margin:4px 0}
+
+.person{
+padding:0;
+overflow:hidden;
+}
+
+.person img{
+width:100%;
+height:220px;
+object-fit:cover;
+display:block;
+background:#183523;
+}
+
+.person div{padding:17px}
+
+.credit{
+font-size:.92rem;
+display:block;
+}
+
+.budget{
+width:100%;
+accent-color:var(--lime);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+text-align:left;
+padding:10px;
+border-bottom:1px solid var(--line);
+}
+
+td{color:var(--muted)}
+th{color:var(--lime)}
+
+.sources li{
+margin:12px 0;
+color:var(--muted);
+overflow-wrap:anywhere;
+}
+
+.quote{
+font:500 1.3rem/1.5 'Space Grotesk';
+}
+
+.footer{
+border-top:1px solid var(--line);
+padding:28px 0;
+color:var(--muted);
+font-size:.95rem;
+}
+
+.disclaimer{
+margin-top:20px;
+padding:20px;
+background:#ffffff08;
+border:1px solid var(--line);
+border-radius:14px;
+}
+
+.disclaimer h3{
+color:var(--lime);
+font:600 1.1rem 'Space Grotesk';
+margin-top:0;
+}
+
+.disclaimer p{
+font-size:.96rem;
+line-height:1.85;
+}
+
+.mobile{display:none}
+
+@media(max-width:820px){
+
+.links{
+display:none;
+position:absolute;
+top:60px;
+left:12px;
+right:12px;
+background:#071a0e;
+padding:16px;
+border:1px solid var(--line);
+border-radius:12px;
+flex-direction:column;
+}
+
+.links.open{display:flex}
+.mobile{display:inline-block}
+
+.grid.four{grid-template-columns:repeat(2,1fr)}
+.grid.three{grid-template-columns:repeat(2,1fr)}
+
+}
+
+@media(max-width:600px){
+
+.wrap{padding:0 14px}
+
+.grid.two,.grid.three,.grid.four,.stats,.sensors{
+grid-template-columns:1fr;
+}
+
+.hero{
+min-height:0;
+padding-top:65px;
+}
+
+.hero h1{font-size:2.35rem}
+
+section{padding:45px 0}
+
+.phase{grid-template-columns:1fr}
+
+.nav{
+padding:10px 13px;
+gap:8px;
+}
+
+.card{padding:19px}
+
+.hero p{font-size:1.08rem}
+
+.kicker{font-size:.9rem}
+
+.stat span{font-size:.95rem}
+
+td,th{
+padding:9px 7px;
+font-size:.95rem;
+}
+
+}
+
+@media(min-width:821px){
+
+.wrap{max-width:1180px}
+.hero{min-height:76vh}
+
+.card p,.card li{font-size:1.04rem}
+
+.kicker{font-size:.9rem}
+.stat span{font-size:.95rem}
+
+}
+
+button:focus-visible,a:focus-visible{
+outline:2px solid var(--lime);
+outline-offset:3px;
+}
+</style>
+</head>
+
+<body>
+<div class="forest" aria-hidden="true"></div>
+
+<header class="nav">
+
+<a class="brand" href="index.html">
+<i aria-hidden="true">🌍</i>EcoDrop
+</a>
+
+<nav class="links" id="links">
+<a href="index.html">Home</a>
+<a href="explore.html">Explore</a>
+<a href="founder.html">Meet the Founder</a>
+</nav>
+
+<button class="btn mobile" id="menu" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero wrap" id="top">
+
+<div>
+
+<span class="eyebrow">ECOLOGICAL INNOVATION · PROJECT DEVELOPMENT</span>
+
+<h1>
+From a digital <span>prototype</span> to evidence that matters.
+</h1>
+
+<p>
+This page is EcoDrop’s innovation workbench: what has been built, how the technology behaves, what still needs testing, and how a small pilot could be delivered responsibly. It is a project-development record—not a second homepage and not a claim of proven environmental impact.
+</p>
+
+<div class="actions">
+<a class="btn primary" href="#technology">Inspect the prototype ↓</a>
+<a class="btn" href="#validation">See the test plan</a>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<strong>01 · Build</strong>
+<span>Show the working prototype</span>
+</div>
+
+<div class="stat">
+<strong>02 · Validate</strong>
+<span>Test with intended users</span>
+</div>
+
+<div class="stat">
+<strong>03 · Improve</strong>
+<span>Use evidence to guide next steps</span>
+</div>
+
+</div>
+
+<p>Innovation record · Created by <b>MD. Ariyan Tausif</b></p>
+
+</div>
+</section>
+
+
+<!-- PROBLEM DISCOVERY -->
+
+<section id="problem">
+
+<div class="wrap">
+
+<div class="head">
+
+<div class="kicker">01 / Problem discovery</div>
+
+<h2>One connected challenge. Four environmental lenses.</h2>
+
+<p>
+Environmental issues overlap. EcoDrop's hypothesis is that one learning-and-action hub can make these connections easier to explore. This hypothesis still needs user validation.
+</p>
+
+</div>
+
+<div class="grid four">
+
+<article class="card sdg" style="--c:#f6c45b">
+<div class="num">13</div>
+<h3>Climate Action</h3>
+<p>Climate-related information and locally relevant learning and action.</p>
+<a href="https://sdgs.un.org/goals/goal13" target="_blank" rel="noopener noreferrer">UN SDG 13 ↗</a>
+</article>
+
+<article class="card sdg" style="--c:#51bce8">
+<div class="num">14</div>
+<h3>Life Below Water</h3>
+<p>Marine pollution, ocean ecosystems and practical protection.</p>
+<a href="https://sdgs.un.org/goals/goal14" target="_blank" rel="noopener noreferrer">UN SDG 14 ↗</a>
+</article>
+
+<article class="card sdg" style="--c:#75c66b">
+<div class="num">15</div>
+<h3>Life on Land</h3>
+<p>Land, forests and biodiversity linked with restoration action.</p>
+<a href="https://sdgs.un.org/goals/goal15" target="_blank" rel="noopener noreferrer">UN SDG 15 ↗</a>
+</article>
+
+<article class="card sdg" style="--c:#47c4db">
+<div class="num">11</div>
+<h3>Sustainable Cities &amp; Communities</h3>
+<p>Safer, more inclusive and resilient communities with sustainable urban systems.</p>
+<a href="https://sdgs.un.org/goals/goal11" target="_blank" rel="noopener noreferrer">UN SDG 11 ↗</a>
+</article>
+
+</div>
+
+<div class="note">
+<b>Evidence rule:</b>
+These are intended problem areas, not proof EcoDrop has already reduced pollution or changed behaviour. Interview intended users and document their needs.
+</div>
+
+</div>
+</section>
+
+
+<!-- TECHNOLOGY -->
+
+<section id="technology">
+
+<div class="wrap">
+
+<div class="head">
+
+<div class="kicker">02 / Technology demonstrator</div>
+
+<h2>Explore the environmental data pathway.</h2>
+
+<p>
+This demonstration requests weather and air-quality information from Open-Meteo. The displayed values are model-based data, not direct measurements from an EcoDrop-owned sensor or certified local monitoring station.
+</p>
+
+</div>
+
+<div class="grid two">
+
+<div class="card">
+
+<div class="row" style="justify-content:space-between">
+<h3>Environmental Data Console</h3>
+<span class="status">API demonstration</span>
+</div>
+
+<p>
+Enter coordinates for a location or optionally share your location. Results appear only after the relevant API responds successfully.
+</p>
+
+<div class="row">
+
+<input
+id="lat"
+type="number"
+step="any"
+min="-90"
+max="90"
+value="23.8103"
+aria-label="Latitude"
+placeholder="Latitude"
+>
+
+<input
+id="lon"
+type="number"
+step="any"
+min="-180"
+max="180"
+value="90.4125"
+aria-label="Longitude"
+placeholder="Longitude"
+>
+
+</div>
+
+<div class="actions">
+
+<button class="btn primary" id="fetch" type="button">
+Fetch API data
+</button>
+
+<button class="btn" id="loc" type="button">
+Use my location
+</button>
+
+</div>
+
+<div class="sensors">
+
+<div class="sensor">
+<small>Temperature</small>
+<span class="value" id="temp">—</span>
+<small id="time">No request yet</small>
+</div>
+
+<div class="sensor">
+<small>PM2.5</small>
+<span class="value" id="pm">—</span>
+<small>μg/m³ · Model data</small>
+</div>
+
+<div class="sensor">
+<small>European AQI</small>
+<span class="value" id="aqi">—</span>
+<small>Model-based index</small>
+</div>
+
+</div>
+
+<div class="result" id="status" role="status" aria-live="polite">
+No request yet. Tap Fetch API data.
+</div>
+
+<p class="mapnote">
+Sources:
+<a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Weather API</a>
+·
+<a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener noreferrer">Air Quality API</a>.
+Please review the providers' terms and attribution requirements.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>How the technology works</h3>
+
+<ol>
+
+<li>The visitor enters coordinates or grants optional browser location permission.</li>
+
+<li>The browser requests weather and air-quality information from Open-Meteo.</li>
+
+<li>The page displays available values, timestamps and source limitations.</li>
+
+<li>Users can explore the information alongside EcoDrop's learning resources.</li>
+
+</ol>
+
+<div class="note">
+<b>Important:</b>
+The demonstration uses third-party model data. It does not operate physical sensors, independently measure pollution or prove environmental impact.
+</div>
+
+</div>
+
+</div>
+
+
+<div class="grid three" style="margin-top:15px">
+
+<article class="card">
+<h3>Location-aware interface</h3>
+<p>Browser geolocation provides coordinates only after visitor permission. Manual coordinates remain available.</p>
+<span class="status">Implemented in this page</span>
+</article>
+
+<article class="card">
+<h3>Public data API</h3>
+<p>Requests run in the visitor's browser. Missing values and request errors are displayed instead of invented numbers.</p>
+<span class="status">Implemented in this page</span>
+</article>
+
+<article class="card">
+<h3>Decision support—not a sensor</h3>
+<p>Model data can support learning. Local measurements and expert interpretation are needed for stronger environmental conclusions.</p>
+<span class="status plan">Further validation needed</span>
+</article>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- INNOVATION -->
+
+<section id="innovation">
+
+<div class="wrap">
+
+<div class="head">
+
+<div class="kicker">03 / Innovation</div>
+
+<h2>Not just awareness. A path from learning to action.</h2>
+
+<p>
+EcoDrop aims to connect environmental learning, local context and practical action in one student-friendly experience. These are design intentions; usefulness and distinctiveness need comparison with existing projects and user feedback.
+</p>
+
+</div>
+
+<div class="grid three">
+
+<article class="card">
+<span class="tag">01</span>
+<h3>Four-goal learning hub</h3>
+<p>Connect climate, marine, terrestrial and sustainable-community issues rather than treating them as isolated topics.</p>
+</article>
+
+<article class="card">
+<span class="tag">02</span>
+<h3>Data with context</h3>
+<p>Show sources, units, timestamps and limitations so users can interpret information responsibly.</p>
+</article>
+
+<article class="card">
+<span class="tag">03</span>
+<h3>Action workflow</h3>
+<p>Guide people from identifying an issue to choosing a feasible action, recording what happened and reviewing it.</p>
+</article>
+
+</div>
+
+<div class="note">
+Originality check still required: compare existing platforms and review relevant trademark, copyright and patent databases before making claims of uniqueness or patentability.
+</div>
+
+</div>
+</section>
+
+
+<!-- PROTOTYPE -->
+
+<section id="prototype">
+
+<div class="wrap">
+
+<div class="head">
+
+<div class="kicker">04 / Proof of concept</div>
+
+<h2>Show what exists. Label what comes next.</h2>
+
+<p>
+A website is a digital prototype. It demonstrates an interface and selected workflows, but does not by itself prove environmental impact. Tick each item only after verifying it on the deployed website.
+</p>
+
+</div>
+
+<div class="grid two">
+
+<div class="card">
+
+<h3>Prototype evidence checklist</h3>
+
+<label><input type="checkbox"> Home, Explore and Founder navigation works</label>
+<br><br>
+
+<label><input type="checkbox"> Four SDG pages open and show content</label>
+<br><br>
+
+<label><input type="checkbox"> Environmental API demonstration works</label>
+<br><br>
+
+<label><input type="checkbox"> API errors and offline states tested</label>
+<br><br>
+
+<label><input type="checkbox"> Intended users have tried the prototype</label>
+<br><br>
+
+<label><input type="checkbox"> Feedback and changes recorded with dates</label>
+
+<div class="note">
+This checklist is not saved to a server. Testing that has not happened must remain labelled as planned.
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Evidence to collect</h3>
+
+<ul>
+<li>Real screenshots of the running site on mobile and desktop.</li>
+<li>A short screen recording showing a real workflow.</li>
+<li>API results with timestamp and source, not fabricated values.</li>
+<li>Anonymous user feedback about clarity and accessibility.</li>
+<li>A change log: feedback → change made → retest.</li>
+</ul>
+
+<div class="note">
+<b>Do not invent results.</b>
+If testing has not happened, label it planned and provide a dated plan.
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- VALIDATION -->
+
+<section id="validation">
+
+<div class="wrap">
+
+<div class="head">
+
+<div class="kicker">05 / Validation lab</div>
+
+<h2>Turn assumptions into evidence.</h2>
+
+<p>
+Proposed pilot plan—not completed activity. Record positive and negative findings honestly.
+</p>
+
+</div>
+
+<div class="grid three">
+
+<article class="card">
+<span class="status plan">Planned</span>
+<h3>1. Discover</h3>
+<p>Speak with 5–10 students or community members. Ask how they learn about local environmental issues and what prevents action. Obtain permission and avoid unnecessary personal data.</p>
+</article>
+
+<article class="card">
+<span class="status plan">Planned</span>
+<h3>2. Test</h3>
+<p>Ask 3–5 people to find an SDG resource and interpret one data display. Record completion, confusion and accessibility issues.</p>
+</article>
+
+<article class="card">
+<span class="status plan">Planned</span>
+<h3>3. Improve</h3>
+<p>Fix issues that block understanding or access, repeat the same tasks and report before-and-after evidence.</p>
+</article>
+
+</div>
+
+
+<div class="card" style="margin-top:15px">
+
+<h3>Suggested measures—not results</h3>
+
+<div class="grid three">
+
+<div>
+<b>Usability</b>
+<p>Task completion rate and time needed.</p>
+</div>
+
+<div>
+<b>Understanding</b>
+<p>Ask users to explain the data source and its limitations.</p>
+</div>
+
+<div>
+<b>Action intent</b>
+<p>Ask what safe action they might take. Do not count intention as completed impact.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- IMPLEMENTATION -->
+
+<section id="implementation">
+
+<div class="wrap">
+
+<div class="head">
+
+<div class="kicker">06 / Implementation & feasibility</div>
+
+<h2>A staged path to a real-world pilot.</h2>
+
+<p>Proposed roadmap—not a claim that these activities or partnerships are complete.</p>
+
+</div>
+
+
+<div class="phase">
+<b>Phase 1 · Now</b>
+<div>
+<h3>Stabilise the prototype</h3>
+<p>Test mobile navigation, SDG pages, data-source labels, API controls, accessibility and error states. Save screenshots and a dated change log.</p>
+</div>
+</div>
+
+<div class="phase">
+<b>Phase 2 · Pilot</b>
+<div>
+<h3>Run a small user test</h3>
+<p>With permission, test with a small group, collect anonymous feedback and improve the design.</p>
+</div>
+</div>
+
+<div class="phase">
+<b>Phase 3 · Partners</b>
+<div>
+<h3>Explore local partners</h3>
+<p>Approach teachers, environmental clubs, recyclers or relevant NGOs after defining the pilot need. Do not claim partnerships without permission.</p>
+</div>
+</div>
+
+<div class="phase">
+<b>Phase 4 · Measure</b>
+<div>
+<h3>Report evidence and limitations</h3>
+<p>Publish verified counts only, explain measurement methods, include unsuccessful tests and decide whether expansion is justified.</p>
+</div>
+</div>
+
+
+<div class="grid two" style="margin-top:15px">
+
+<div class="card">
+
+<h3>Budget planner</h3>
+
+<p>
+Illustrative planning amount in USD (US dollars), not secured funding or a supplier quote.
+</p>
+
+<input
+class="budget"
+id="budget"
+type="range"
+min="0"
+max="10000"
+step="100"
+value="1000"
+aria-label="Illustrative project budget"
+>
+
+<div class="value" id="budgetval">$1,000</div>
+
+<table>
+
+<tr>
+<th>Cost area</th>
+<th>Share</th>
+<th>Illustrative</th>
+</tr>
+
+<tr>
+<td>Prototype/hosting</td>
+<td>20%</td>
+<td id="b1">$200</td>
+</tr>
+
+<tr>
+<td>User testing/travel</td>
+<td>30%</td>
+<td id="b2">$300</td>
+</tr>
+
+<tr>
+<td>Learning materials</td>
+<td>25%</td>
+<td id="b3">$250</td>
+</tr>
+
+<tr>
+<td>Accessibility/contingency</td>
+<td>25%</td>
+<td id="b4">$250</td>
+</tr>
+
+</table>
+
+<p class="mapnote">
+Replace these assumptions with actual needs and local quotes before using the budget in a formal plan.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Risks & mitigations</h3>
+
+<p><b>Data quality:</b> model estimates can differ from local measurements. Show source, time, units and limitations.</p>
+
+<p><b>Connectivity:</b> APIs or external services may fail. Provide error states and fallback learning content.</p>
+
+<p><b>Low adoption:</b> people may not return. Test with intended users before scaling.</p>
+
+<p><b>Privacy:</b> location is sensitive. Ask permission, allow manual coordinates and avoid storing precise locations.</p>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- DESIGN PRINCIPLES -->
+
+<section id="voices">
+
+<div class="wrap">
+
+<div class="head">
+
+<div class="kicker">07 / Innovation design principles</div>
+
+<h2>What makes this prototype worth testing?</h2>
+
+<p>
+These are design choices to evaluate—not claims that the project has already achieved measurable impact.
+</p>
+
+</div>
+
+<div class="grid three">
+
+<article class="card">
+<div class="num">01</div>
+<h3>One connected learning journey</h3>
+<p>Instead of treating climate, oceans, land and sustainable communities as isolated topics, EcoDrop links them through a shared learning-and-action experience.</p>
+<span class="status plan">Test: can users navigate it clearly?</span>
+</article>
+
+<article class="card">
+<div class="num">02</div>
+<h3>Transparent data, not false certainty</h3>
+<p>Where public APIs are used, the interface should show the source, timestamp, units and limitations—and never present model estimates as direct sensor measurements.</p>
+<span class="status">Design principle</span>
+</article>
+
+<article class="card">
+<div class="num">03</div>
+<h3>Proof before scale</h3>
+<p>The next milestone is a small, permission-based usability test, followed by improvements based on recorded feedback before wider rollout is considered.</p>
+<span class="status plan">Next step—not completed</span>
+</article>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- ENVIRONMENTAL LEADERS -->
+
+<section id="leaders">
+
+<div class="wrap">
+
+<div class="head">
+
+<div class="kicker">08 / Environmental leaders & their insights</div>
+
+<h2>Voices that remind us why nature matters.</h2>
+
+<p>
+Environmental thinkers have helped explain why protecting nature requires knowledge, responsibility and action. Their words are presented here as inspiration—not as endorsements of EcoDrop.
+</p>
+
+</div>
+
+<div class="grid three">
+
+<article class="card person">
+
+<img
+src="https://commons.wikimedia.org/wiki/Special:FilePath/Rachel_Carson.jpg"
+alt="Portrait of environmental scientist and author Rachel Carson"
+loading="lazy"
+onerror="this.style.display='none'"
+>
+
+<div>
+
+<h3>Rachel Carson</h3>
+
+<p class="quote">“In nature nothing exists alone.”</p>
+
+<p>Her work helped people understand that living systems are interconnected, and that environmental decisions can have consequences across nature.</p>
+
+<a class="credit" href="https://www.rachelcarson.org/silent-spring" target="_blank" rel="noopener noreferrer">Source: Rachel Carson Council — Silent Spring ↗</a>
+
+</div>
+</article>
+
+
+<article class="card person">
+
+<img
+src="https://commons.wikimedia.org/wiki/Special:FilePath/Jane_Goodall_2015.jpg"
+alt="Portrait of primatologist and conservationist Jane Goodall"
+loading="lazy"
+onerror="this.style.display='none'"
+>
+
+<div>
+
+<h3>Dr. Jane Goodall</h3>
+
+<p class="quote">“What you do makes a difference, and you have to decide what kind of difference you want to make.”</p>
+
+<p>Her message connects personal choices with the wider effort to protect animals, communities and the environment.</p>
+
+<a class="credit" href="https://janegoodall.ca/our-stories/dr-jane-goodall-quotes-to-guide-you/" target="_blank" rel="noopener noreferrer">Source: Jane Goodall Institute of Canada ↗</a>
+
+</div>
+</article>
+
+
+<article class="card person">
+
+<img
+src="https://commons.wikimedia.org/wiki/Special:FilePath/Wangari_Maathai.jpg"
+alt="Portrait of environmental activist and Nobel Peace Prize laureate Wangari Maathai"
+loading="lazy"
+onerror="this.style.display='none'"
+>
+
+<div>
+
+<h3>Wangari Maathai</h3>
+
+<p class="quote">“It's the little things citizens do. That's what will make the difference.”</p>
+
+<p>Her community-led tree-planting work showed how local participation can contribute to environmental care.</p>
+
+<a class="credit" href="https://www.goethe.de/ins/ke/en/m/kul/dos/sus.html" target="_blank" rel="noopener noreferrer">Source: Goethe-Institut Kenya ↗</a>
+
+</div>
+</article>
+
+</div>
+
+<div class="note">
+<b>How this connects to EcoDrop:</b>
+These perspectives inspire the project’s focus on interconnected environmental learning, informed decisions and practical community action. They do not imply that these leaders have reviewed or endorsed EcoDrop.
+</div>
+
+</div>
+</section>
+
+
+<!-- RESEARCH -->
+
+<section id="research">
+
+<div class="wrap">
+
+<div class="head">
+
+<div class="kicker">09 / Research & references</div>
+
+<h2>Research and reference materials.</h2>
+
+<p>
+Primary sources for SDG framing and technical information. Add a specific citation beside every statistic if you include further research.
+</p>
+
+</div>
+
+<div class="card">
+
+<ol class="sources">
+
+<li>
+<b>United Nations — Sustainable Development Goals.</b>
+<a href="https://sdgs.un.org/goals" target="_blank" rel="noopener noreferrer">Official goals ↗</a>
+</li>
+
+<li>
+<b>UN SDG 11 — Sustainable Cities and Communities.</b>
+<a href="https://sdgs.un.org/goals/goal11" target="_blank" rel="noopener noreferrer">Targets and indicators ↗</a>
+</li>
+
+<li>
+<b>UN SDG 13 — Climate Action.</b>
+<a href="https://sdgs.un.org/goals/goal13" target="_blank" rel="noopener noreferrer">Official goal ↗</a>
+</li>
+
+<li>
+<b>UN SDG 14 — Life Below Water.</b>
+<a href="https://sdgs.un.org/goals/goal14" target="_blank" rel="noopener noreferrer">Official goal ↗</a>
+</li>
+
+<li>
+<b>UN SDG 15 — Life on Land.</b>
+<a href="https://sdgs.un.org/goals/goal15" target="_blank" rel="noopener noreferrer">Official goal ↗</a>
+</li>
+
+<li>
+<b>Open-Meteo Weather API documentation.</b>
+<a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Variables and units ↗</a>
+</li>
+
+<li>
+<b>Open-Meteo Air Quality API documentation.</b>
+<a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener noreferrer">PM2.5 and AQI details ↗</a>
+</li>
+
+</ol>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- PITCH -->
+
+<section id="pitch">
+
+<div class="wrap">
+
+<div class="card" style="padding:clamp(22px,5vw,45px);background:linear-gradient(130deg,#13351fde,#07150de8)">
+
+<div class="kicker">10 / Project direction & next steps</div>
+
+<p class="quote">
+“EcoDrop aims to help people connect environmental information with practical local action—through one student-friendly digital hub.”
+</p>
+
+<p>
+The next milestone is to build stronger evidence. Test the prototype, learn from users, improve the experience and document what changed. The long-term direction is to develop a reliable, accessible and responsible environmental learning platform.
+</p>
+
+<div class="actions">
+
+<a class="btn primary" href="explore.html">Explore EcoDrop ↗</a>
+
+<a class="btn" href="index.html">Home ↗</a>
+
+<a class="btn" href="#top">Back to top ↑</a>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+</main>
+
+
+<!-- FOOTER AND TRANSPARENCY NOTE -->
+
+<footer class="footer">
+
+<div class="wrap">
+
+<div>
+© <span id="year"></span> EcoDrop · Created by MD. Ariyan Tausif
+</div>
+
+<div class="disclaimer">
+
+<h3>Project Transparency, Acknowledgement & Safety Notice</h3>
+
+<p>
+<section id="project-note" style="padding:20px 0;">
+  <div class="wrap">
+    <div class="card">
+      <h3>Project Note</h3>
+      <p>
+        Some explanatory text on this website was prepared or refined
+        with AI assistance for clarity and grammatical accuracy.
+        External information, links and images were reviewed using
+        available online sources, although complete accuracy cannot
+        be guaranteed. I sincerely apologize for any unintended
+        errors or inaccuracies. This project is an independent
+        prototype and may have technical, privacy and safety limitations.
+      </p>
+      <p>Created by MD. Ariyan Tausif.</p>
+    </div>
+  </div>
+</section>
+</p>
+
+<p>
+<b>Thank you for understanding and supporting responsible environmental learning.</b>
+</p>
+
+</div>
+
+<p class="mapnote">
+EcoDrop is an evolving project. Information, links and features may be updated as further testing and verification are completed.
+</p>
+
+</div>
+
+</footer>
+
+
+<script>
+(()=>{
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+$('year').textContent = new Date().getFullYear();
+
+
+// MOBILE MENU
+
+const menu = $('menu');
+const links = $('links');
+
+menu.addEventListener('click',()=>{
+const opened = links.classList.toggle('open');
+menu.setAttribute('aria-expanded',String(opened));
+});
+
+document.querySelectorAll('#links a').forEach(link=>{
+link.addEventListener('click',()=>{
+links.classList.remove('open');
+menu.setAttribute('aria-expanded','false');
+});
+});
+
+
+// COORDINATE VALIDATION
+
+function getCoordinates(){
+
+const latInput = $('lat').value.trim();
+const lonInput = $('lon').value.trim();
+
+if(latInput === '' || lonInput === ''){
+$('status').textContent = 'Please enter both latitude and longitude.';
+return null;
+}
+
+const lat = Number(latInput);
+const lon = Number(lonInput);
+
+if(!Number.isFinite(lat) || !Number.isFinite(lon)){
+$('status').textContent = 'Please enter valid numeric coordinates.';
+return null;
+}
+
+if(lat < -90 || lat > 90){
+$('status').textContent = 'Latitude must be between -90 and 90.';
+return null;
+}
+
+if(lon < -180 || lon > 180){
+$('status').textContent = 'Longitude must be between -180 and 180.';
+return null;
+}
+
+return {lat,lon};
+
+}
+
+
+// API DATA DISPLAY
+
+function displayValue(id,value,suffix=''){
+
+$(id).textContent =
+value !== null && value !== undefined && value !== ''
+? value + suffix
+: 'N/A';
+
+}
+
+
+// API REQUEST
+
+let requestNumber = 0;
+
+$('fetch').addEventListener('click',async()=>{
+
+const coordinates = getCoordinates();
+
+if(!coordinates)return;
+
+const currentRequest = ++requestNumber;
+
+const {lat,lon} = coordinates;
+
+$('status').textContent = 'Requesting environmental data…';
+
+$('fetch').disabled = true;
+
+['temp','pm','aqi'].forEach(id=>{
+$(id).textContent = '—';
+});
+
+$('time').textContent = 'Waiting for response…';
+
+const weatherURL =
+'https://api.open-meteo.com/v1/forecast' +
+'?latitude='+encodeURIComponent(lat) +
+'&longitude='+encodeURIComponent(lon) +
+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m' +
+'&timezone=auto';
+
+const airURL =
+'https://air-quality-api.open-meteo.com/v1/air-quality' +
+'?latitude='+encodeURIComponent(lat) +
+'&longitude='+encodeURIComponent(lon) +
+'&current=pm2_5,european_aqi' +
+'&timezone=auto';
+
+try{
+
+const results = await Promise.allSettled([
+
+fetch(weatherURL),
+
+fetch(airURL)
+
+]);
+
+if(currentRequest !== requestNumber)return;
+
+let weather = null;
+let air = null;
+
+let weatherError = '';
+let airError = '';
+
+
+// WEATHER RESPONSE
+
+if(results[0].status === 'fulfilled'){
+
+const response = results[0].value;
+
+if(response.ok){
+
+try{
+
+weather = await response.json();
+
+if(weather.error){
+weatherError = weather.reason || 'Weather API returned an error.';
+weather = null;
+}
+
+}catch{
+weatherError = 'Weather response could not be read.';
+}
+
+}else{
+
+weatherError = 'Weather API HTTP '+response.status;
+
+}
+
+}else{
+
+weatherError = 'Weather API connection failed.';
+
+}
+
+
+// AIR QUALITY RESPONSE
+
+if(results[1].status === 'fulfilled'){
+
+const response = results[1].value;
+
+if(response.ok){
+
+try{
+
+air = await response.json();
+
+if(air.error){
+airError = air.reason || 'Air-quality API returned an error.';
+air = null;
+}
+
+}catch{
+airError = 'Air-quality response could not be read.';
+}
+
+}else{
+
+airError = 'Air-quality API HTTP '+response.status;
+
+}
+
+}else{
+
+airError = 'Air-quality API connection failed.';
+
+}
+
+
+// IGNORE OUTDATED REQUESTS
+
+if(currentRequest !== requestNumber)return;
+
+
+// WEATHER VALUES
+
+const temperature = weather?.current?.temperature_2m;
+
+displayValue(
+'temp',
+temperature,
+temperature !== null && temperature !== undefined ? ' °C' : ''
+);
+
+$('time').textContent =
+weather?.current?.time
+? 'Model timestamp: '+weather.current.time
+: 'Weather timestamp unavailable';
+
+
+// AIR QUALITY VALUES
+
+displayValue('pm',air?.current?.pm2_5);
+
+displayValue('aqi',air?.current?.european_aqi);
+
+
+// FINAL STATUS
+
+if(weather && air){
+
+$('status').textContent =
+'Both API responses received. These are model-based estimates, not direct local sensor measurements.';
+
+}else if(weather || air){
+
+$('status').textContent =
+'Partial data received. '+
+[weatherError,airError].filter(Boolean).join(' ');
+
+}else{
+
+$('status').textContent =
+'No API data could be loaded. '+
+[weatherError,airError].filter(Boolean).join(' ')+
+' Check your internet connection and retry.';
+
+}
+
+}catch(error){
+
+if(currentRequest === requestNumber){
+
+$('status').textContent =
+'An unexpected request error occurred. Please check your connection and try again.';
+
+}
+
+}finally{
+
+if(currentRequest === requestNumber){
+$('fetch').disabled = false;
+}
+
+}
+
+});
+
+
+// OPTIONAL LOCATION PERMISSION
+
+$('loc').addEventListener('click',()=>{
+
+if(!navigator.geolocation){
+
+$('status').textContent =
+'Geolocation is unavailable. Please enter coordinates manually.';
+
+return;
+
+}
+
+$('status').textContent =
+'Waiting for browser location permission…';
+
+navigator.geolocation.getCurrentPosition(
+
+position=>{
+
+$('lat').value = position.coords.latitude.toFixed(5);
+
+$('lon').value = position.coords.longitude.toFixed(5);
+
+$('status').textContent =
+'Coordinates received. Requesting API data…';
+
+$('fetch').click();
+
+},
+
+error=>{
+
+let message = 'Location was not shared.';
+
+if(error.code === error.PERMISSION_DENIED){
+message = 'Location permission was denied. You can enter coordinates manually.';
+}
+
+if(error.code === error.POSITION_UNAVAILABLE){
+message = 'Location information is unavailable. You can enter coordinates manually.';
+}
+
+if(error.code === error.TIMEOUT){
+message = 'Location request timed out. Please enter coordinates manually.';
+}
+
+$('status').textContent = message;
+
+},
+
+{
+timeout:10000,
+maximumAge:300000,
+enableHighAccuracy:false
+}
+
+);
+
+});
+
+
+// BUDGET PLANNER
+
+const money = number =>
+'$'+Math.round(number).toLocaleString('en-US');
+
+function updateBudget(){
+
+const amount = Number($('budget').value);
+
+$('budgetval').textContent = money(amount);
+
+const percentages = [.20,.30,.25,.25];
+
+['b1','b2','b3','b4'].forEach((id,index)=>{
+
+$(id).textContent =
+money(amount*percentages[index]);
+
+});
+
+}
+
+$('budget').addEventListener('input',updateBudget);
+
+updateBudget();
+
+})();
+</script>
+
+</body>
+</html>

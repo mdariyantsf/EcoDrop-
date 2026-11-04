@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10271e">
+<meta name="description" content="Legacy Forest by Ariyan Tausif — explore long-term forest stewardship, biodiversity records, and your personal conservation legacy.">
+<title>Legacy Forest | EarthPulse</title>
+
+<style>
+:root{
+  --bg:#081810;
+  --panel:#10271e;
+  --panel2:#163328;
+  --green:#b8f28b;
+  --mint:#d9f6dd;
+  --text:#f0f7ef;
+  --muted:#a9c0b0;
+  --line:rgba(205,240,212,.14);
+  --gold:#f0d28a;
+  --danger:#ffcfb9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.65
+}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,24,16,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)
+}
+.top-inner{
+  max-width:1180px;margin:auto;padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap
+}
+.brand{font-weight:900;letter-spacing:.6px;color:var(--green)}
+.top-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.nav-btn{
+  text-decoration:none;padding:8px 13px;border-radius:999px;
+  border:1px solid var(--line);font-size:.85rem;font-weight:700
+}
+.nav-btn:hover,.nav-btn:focus{background:var(--green);color:#10271e}
+.page{max-width:1180px;margin:auto;padding:26px 18px 60px}
+.hero{
+  min-height:430px;position:relative;overflow:hidden;
+  display:flex;align-items:center;border:1px solid var(--line);
+  border-radius:28px;padding:clamp(24px,6vw,66px);
+  background:
+    radial-gradient(ellipse at 80% 20%,rgba(151,219,122,.24),transparent 40%),
+    radial-gradient(ellipse at 70% 100%,rgba(42,115,76,.35),transparent 48%),
+    linear-gradient(135deg,#173d2a,#0b2017 65%,#102b1d)
+}
+.hero:after{
+  content:"";position:absolute;width:300px;height:300px;right:-75px;bottom:-120px;
+  border:1px solid rgba(184,242,139,.25);border-radius:50%;
+  box-shadow:0 0 0 35px rgba(184,242,139,.035),
+  0 0 0 75px rgba(184,242,139,.025)
+}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.eyebrow{
+  display:inline-block;color:var(--green);font-size:.76rem;
+  font-weight:800;letter-spacing:2px;text-transform:uppercase
+}
+h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1.02;margin:15px 0 20px;letter-spacing:-2px}
+h2{font-size:clamp(1.55rem,4vw,2.35rem);line-height:1.2;margin:0 0 12px}
+h3{margin:0 0 8px;font-size:1.08rem}
+p{margin:8px 0 14px}
+.lead{font-size:clamp(1rem,2vw,1.2rem);color:#d5e8d8;max-width:650px}
+.hero-note{font-size:.82rem;color:var(--muted);margin-top:24px}
+.section{margin-top:44px;scroll-margin-top:90px}
+.section-head{margin-bottom:20px;max-width:780px}
+.section-head p,.muted{color:var(--muted)}
+.kicker{color:var(--green);font-size:.75rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{
+  grid-column:span 4;min-width:0;padding:22px;
+  border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(145deg,rgba(22,51,40,.95),rgba(12,32,23,.98))
+}
+.card.wide{grid-column:span 6}
+.card.full{grid-column:span 12}
+.card p{color:var(--muted)}
+.number{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:var(--green);overflow-wrap:anywhere}
+.small{font-size:.82rem;color:var(--muted)}
+.pill{
+  display:inline-block;border:1px solid var(--line);border-radius:999px;
+  padding:5px 10px;font-size:.75rem;color:var(--mint)
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:12px;padding:11px 16px;
+  background:var(--green);color:#10271e;font-weight:800;text-decoration:none
+}
+.btn.secondary{background:transparent;color:var(--text)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+label{display:block;font-weight:700;font-size:.9rem;margin:15px 0 6px}
+input,select,textarea{
+  display:block;width:100%;padding:12px 13px;color:var(--text);
+  background:#091b12;border:1px solid rgba(205,240,212,.22);
+  border-radius:10px;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+input[type="range"]{padding:0;accent-color:var(--green);cursor:pointer}
+textarea{min-height:95px;resize:vertical}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field-grid>div{min-width:0}
+.result{
+  margin-top:16px;padding:17px;border:1px solid var(--line);
+  border-radius:14px;background:rgba(5,18,11,.45)
+}
+.result h3{color:var(--green)}
+.status{font-size:.86rem;color:var(--muted);margin:10px 0}
+.status.error{color:var(--danger)}
+.status.success{color:var(--green)}
+.rule{border:0;border-top:1px solid var(--line);margin:22px 0}
+.record-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.record{
+  min-width:0;padding:16px;border:1px solid var(--line);
+  border-radius:14px;background:rgba(5,18,11,.35)
+}
+.record strong{display:block;color:var(--mint);overflow-wrap:anywhere}
+.record p{font-size:.85rem;margin:5px 0;color:var(--muted);overflow-wrap:anywhere}
+.tag-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.empty{
+  padding:22px;border:1px dashed rgba(205,240,212,.25);
+  border-radius:14px;color:var(--muted)
+}
+.checkline{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.checkline input{width:auto;margin-top:7px;flex:0 0 auto}
+.checkline label{margin:0;font-weight:400}
+.steps{counter-reset:steps}
+.step{position:relative;padding:5px 0 18px 48px}
+.step:before{
+  counter-increment:steps;content:counter(steps);
+  position:absolute;left:0;top:0;width:32px;height:32px;
+  border-radius:50%;display:grid;place-items:center;
+  background:var(--green);color:#10271e;font-weight:900
+}
+footer{border-top:1px solid var(--line);padding:25px 18px;text-align:center;color:var(--muted)}
+footer strong{color:var(--green)}
+@media(max-width:760px){
+  .card,.card.wide{grid-column:span 12}
+  .field-grid,.record-list{grid-template-columns:1fr}
+  .hero{min-height:390px}
+  .top-inner{align-items:flex-start}
+  .top-buttons{width:100%}
+  .nav-btn{font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">EARTHPULSE · SDG 15</div>
+    <nav class="top-buttons" aria-label="Main navigation">
+      <a class="nav-btn" href="index.html">Home</a>
+      <a class="nav-btn" href="explore.html">Explore</a>
+      <a class="nav-btn" href="founder.html">Meet the Founder</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">Legacy Forest · SDG 15</span>
+      <h1>A forest is a legacy beyond a lifetime.</h1>
+      <p class="lead">
+        Imagine a future where forests, wildlife and people can thrive together.
+        Explore real biodiversity observations, design your own conservation
+        scenario and build a personal plan for the generations ahead.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="#future-lab">Explore the Future Lab ↓</a>
+        <a class="btn secondary" href="#live-data">Explore Live Data</a>
+      </div>
+      <p class="hero-note">
+        A long-term vision and planning experience created by Ariyan Tausif.
+        Forecasts and real-world impact are not claimed without verified evidence.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="vision">
+    <div class="section-head">
+      <span class="kicker">The 100-Year Vision</span>
+      <h2>What could we leave for the next generation?</h2>
+      <p>
+        A century-long vision is a goal, not a guaranteed prediction.
+        The outcome depends on conservation decisions, ecological conditions,
+        community participation and sustained protection.
+      </p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="pill">01 · Protect</span>
+        <h3 style="margin-top:13px">Protect existing forests</h3>
+        <p>Prioritise existing habitats, mature trees and the ecosystems that depend on them.</p>
+      </article>
+      <article class="card">
+        <span class="pill">02 · Restore</span>
+        <h3 style="margin-top:13px">Restore with care</h3>
+        <p>Support native vegetation and natural regeneration instead of assuming that planting any tree is enough.</p>
+      </article>
+      <article class="card">
+        <span class="pill">03 · Connect</span>
+        <h3 style="margin-top:13px">Keep habitats connected</h3>
+        <p>Consider wildlife movement, habitat fragmentation and the needs of local communities.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="live-data">
+    <div class="section-head">
+      <span class="kicker">Live Biodiversity Explorer</span>
+      <h2>Explore recorded wildlife observations</h2>
+      <p>
+        Retrieve real occurrence records from the GBIF public API. These are
+        records of organisms observed or collected—not a count of all living
+        animals, a forest-health score, or proof of population growth.
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card wide">
+        <h3>Search settings</h3>
+        <p>Choose a country and optionally enter a scientific or common name.</p>
+        <label for="country">Country</label>
+        <select id="country">
+          <option value="BD" selected>Bangladesh</option>
+          <option value="IN">India</option>
+          <option value="NP">Nepal</option>
+          <option value="LK">Sri Lanka</option>
+          <option value="ID">Indonesia</option>
+          <option value="BR">Brazil</option>
+          <option value="KE">Kenya</option>
+          <option value="AU">Australia</option>
+          <option value="US">United States</option>
+          <option value="GB">United Kingdom</option>
+        </select>
+        <label for="species">Species or scientific name (optional)</label>
+        <input id="species" type="text" maxlength="120"
+          placeholder="e.g. Panthera tigris">
+        <div class="btn-row">
+          <button class="btn" id="searchBtn" type="button">Fetch Live Records</button>
+          <button class="btn secondary" id="resetBtn" type="button">Reset Search</button>
+        </div>
+        <p id="apiStatus" class="status" role="status" aria-live="polite">
+          Ready to request current records. No figures are preloaded.
+        </p>
+      </article>
+
+      <article class="card wide">
+        <h3>Results from the API</h3>
+        <p>Values appear only after a successful response.</p>
+        <div class="grid">
+          <div class="card" style="grid-column:span 12;background:#091b12">
+            <div class="small">Matching occurrence records</div>
+            <div class="number" id="recordCount">—</div>
+            <div class="small">API-reported total for your selected search</div>
+          </div>
+          <div class="card" style="grid-column:span 12;background:#091b12">
+            <div class="small">Records displayed below</div>
+            <div class="number" id="shownCount">—</div>
+            <div class="small">Limited sample returned by this request</div>
+          </div>
+        </div>
+        <p class="small" id="retrievedAt">No successful retrieval yet.</p>
+      </article>
+
+      <article class="card full">
+        <h3>Occurrence records</h3>
+        <p class="small">The information below comes from the API response. Missing fields are labelled as unavailable.</p>
+        <div id="recordList" class="record-list">
+          <div class="empty">Records will appear here after you run a search.</div>
+        </div>
+      </article>
+    </div>
+    <p class="small">
+      Data provider: GBIF (Global Biodiversity Information Facility).
+      Records may be incomplete, duplicated, outdated or affected by sampling bias.
+      This page does not independently verify every record.
+      <a href="https://techdocs.gbif.org/en/openapi/v1/occurrence"
+         target="_blank" rel="noopener noreferrer">API documentation</a>.
+    </p>
+  </section>
+
+  <section class="section" id="future-lab">
+    <div class="section-head">
+      <span class="kicker">Interactive Planning Lab</span>
+      <h2>Build a forest-future scenario</h2>
+      <p>
+        Adjust your priorities and compare the choices you would make.
+        This tool records your selected scenario only; it does not calculate
+        a fake ecological score or claim to predict the future.
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card wide">
+        <h3>Choose your priorities</h3>
+
+        <label for="protection">Priority for protecting existing forest</label>
+        <input id="protection" type="range" min="1" max="5" value="4">
+        <p class="small">Selected level: <strong id="protectionValue">4 / 5</strong></p>
+
+        <label for="restoration">Priority for native habitat restoration</label>
+        <input id="restoration" type="range" min="1" max="5" value="4">
+        <p class="small">Selected level: <strong id="restorationValue">4 / 5</strong></p>
+
+        <label for="connectivity">Priority for connecting fragmented habitats</label>
+        <input id="connectivity" type="range" min="1" max="5" value="3">
+        <p class="small">Selected level: <strong id="connectivityValue">3 / 5</strong></p>
+
+        <label for="pressure">Attention to threats and human pressure</label>
+        <input id="pressure" type="range" min="1" max="5" value="4">
+        <p class="small">Selected level: <strong id="pressureValue">4 / 5</strong></p>
+
+        <label for="scenarioArea">Area or habitat you want to focus on</label>
+        <input id="scenarioArea" maxlength="120" placeholder="e.g. A local forest or wetland">
+        <label for="scenarioNotes">Your reasoning (optional)</label>
+        <textarea id="scenarioNotes" maxlength="1000" placeholder="Why are these priorities important for your chosen area?"></textarea>
+        <div class="btn-row">
+          <button class="btn" type="button" id="buildScenario">Build My Scenario</button>
+          <button class="btn secondary" type="button" id="clearScenario">Clear</button>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h3>Your scenario summary</h3>
+        <p class="muted">This is a summary of your choices, not a measured environmental result.</p>
+        <div id="scenarioOutput" class="result" aria-live="polite">
+          <p>Choose your priorities, then select “Build My Scenario”.</p>
+        </div>
+        <p class="small">
+          Real forecasting would require a validated ecological model,
+          a defined location, reliable baseline data and documented assumptions.
+          This planning tool does not pretend those requirements have been met.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="legacy-plan">
+    <div class="section-head">
+      <span class="kicker">Personal Forest Legacy</span>
+      <h2>Turn your intention into a practical plan</h2>
+      <p>
+        Create a plan using your own goals and commitments. Nothing is submitted
+        to a server, and the plan does not claim that actions have already happened.
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card wide">
+        <form id="legacyForm">
+          <label for="planName">Plan title</label>
+          <input id="planName" maxlength="100" required
+            placeholder="e.g. My Forest Legacy Plan">
+
+          <label for="planPlace">Place or community</label>
+          <input id="planPlace" maxlength="120" required
+            placeholder="Enter a place you want to support">
+
+          <label for="planGoal">Your main conservation goal</label>
+          <select id="planGoal" required>
+            <option value="">Choose a goal</option>
+            <option>Protect existing forest</option>
+            <option>Support native habitat restoration</option>
+            <option>Help protect local wildlife</option>
+            <option>Reduce waste and pressure on habitats</option>
+            <option>Raise community awareness</option>
+            <option>Research and document biodiversity</option>
+          </select>
+
+          <label for="planAction">A realistic first action</label>
+          <textarea id="planAction" maxlength="1000" required
+            placeholder="Describe one practical step you can take."></textarea>
+
+          <label for="planSupport">People or resources you may need (optional)</label>
+          <textarea id="planSupport" maxlength="700"
+            placeholder="For example, permission, local guidance, volunteers or learning resources."></textarea>
+
+          <div class="checkline">
+            <input id="planEvidence" type="checkbox">
+            <label for="planEvidence">I will document progress with dated notes or evidence if I carry out the action.</label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" type="submit">Generate My Plan</button>
+            <button class="btn secondary" type="button" id="downloadPlan" disabled>Download Plan</button>
+            <button class="btn secondary" type="button" id="clearPlan">Clear Form</button>
+          </div>
+          <p class="status" id="planStatus" role="status" aria-live="polite">
+            Your plan stays in this browser page until you choose to download it.
+          </p>
+        </form>
+      </article>
+
+      <article class="card wide">
+        <h3>Your personal plan</h3>
+        <div id="planOutput" class="result" aria-live="polite">
+          <p>Complete the form to generate a plan from your own answers.</p>
+        </div>
+        <p class="small">
+          A generated plan is a planning document, not evidence that the action
+          has been completed or that a particular environmental impact has occurred.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="commitment">
+    <div class="section-head">
+      <span class="kicker">The Legacy Principle</span>
+      <h2>Protect what exists. Restore what is lost. Prove what changes.</h2>
+      <p>
+        Long-term conservation is built through informed decisions, collaboration,
+        and honest evidence. A vision becomes more meaningful when progress is
+        documented rather than assumed.
+      </p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>Learn</h3>
+        <p>Use credible ecological information and understand its limitations.</p>
+      </article>
+      <article class="card">
+        <h3>Act responsibly</h3>
+        <p>Choose practical, locally appropriate actions with community guidance.</p>
+      </article>
+      <article class="card">
+        <h3>Document progress</h3>
+        <p>Keep dated evidence and distinguish completed work from future intentions.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="SDG 15 navigation">
+    <div class="section-head">
+      <span class="kicker">Explore SDG 15</span>
+      <h2>Land, life and the future</h2>
+      <p>Continue exploring the other parts of the EarthPulse SDG 15 experience.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn secondary" href="land.html">Land</a>
+      <a class="btn secondary" href="wilddna.html">WildDNA</a>
+      <a class="btn secondary" href="regenesis.html">ReGenesis</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Legacy Forest · EarthPulse</strong></p>
+  <p>Created by Ariyan Tausif · 2026</p>
+  <p class="small">A student-led environmental project. Live records and user-created plans are labelled according to their actual source and purpose.</p>
+</footer>
+
+<script>
+"use strict";
+
+/* ---------- LIVE GBIF BIODIVERSITY DATA ---------- */
+const countrySelect = document.getElementById("country");
+const speciesInput = document.getElementById("species");
+const searchBtn = document.getElementById("searchBtn");
+const resetBtn = document.getElementById("resetBtn");
+const apiStatus = document.getElementById("apiStatus");
+const recordCount = document.getElementById("recordCount");
+const shownCount = document.getElementById("shownCount");
+const retrievedAt = document.getElementById("retrievedAt");
+const recordList = document.getElementById("recordList");
+
+function safeText(value, fallback = "Not provided") {
+  if (value === null || value === undefined || String(value).trim() === "") {
+    return fallback;
+  }
+  return String(value);
+}
+
+function formatNumber(value) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number.toLocaleString() : "—";
+}
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function setApiStatus(message, type = "") {
+  apiStatus.textContent = message;
+  apiStatus.className = "status" + (type ? " " + type : "");
+}
+
+function clearApiResults() {
+  recordCount.textContent = "—";
+  shownCount.textContent = "—";
+  retrievedAt.textContent = "No successful retrieval yet.";
+  recordList.replaceChildren(
+    makeElement("div", "empty", "Run a search to load actual API records.")
+  );
+}
+
+function makeRecordCard(item) {
+  const card = makeElement("article", "record");
+  const scientificName = safeText(item.scientificName, "Name not provided");
+  card.appendChild(makeElement("strong", "", scientificName));
+
+  const commonName = item.vernacularName;
+  if (commonName) {
+    card.appendChild(makeElement("p", "", "Common name: " + commonName));
+  }
+
+  card.appendChild(makeElement("p", "", "Date: " + safeText(item.eventDate)));
+  card.appendChild(makeElement("p", "", "Location: " + safeText(item.locality || item.stateProvince)));
+  card.appendChild(makeElement("p", "", "Record type: " + safeText(item.basisOfRecord)));
+  card.appendChild(makeElement("p", "", "Recorded by: " + safeText(item.recordedBy)));
+
+  if (item.gbifID) {
+    const tagRow = makeElement("div", "tag-row");
+    tagRow.appendChild(makeElement("span", "pill", "GBIF record ID: " + item.gbifID));
+    card.appendChild(tagRow);
+  }
+  return card;
+}
+
+async function fetchLiveRecords() {
+  const country = countrySelect.value;
+  const scientificName = speciesInput.value.trim();
+
+  searchBtn.disabled = true;
+  resetBtn.disabled = true;
+  setApiStatus("Requesting live biodiversity records…");
+  clearApiResults();
+  recordList.replaceChildren(makeElement("div", "empty", "Loading records from the public API…"));
+
+  const params = new URLSearchParams({
+    country: country,
+    limit: "12",
+    offset: "0"
+  });
+  if (scientificName) params.set("scientificName", scientificName);
+
+  const endpoint = "https://api.gbif.org/v1/occurrence/search?" + params.toString();
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 18000);
+
+    let response;
+    try {
+      response = await fetch(endpoint, {
+        method: "GET",
+        headers: { "Accept": "application/json" },
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    if (!response.ok) {
+      throw new Error("The data service returned HTTP " + response.status + ".");
+    }
+
+    const data = await response.json();
+    if (!data || !Array.isArray(data.results) || !Number.isFinite(Number(data.count))) {
+      throw new Error("The data service returned an unexpected response.");
+    }
+
+    recordCount.textContent = formatNumber(data.count);
+    shownCount.textContent = formatNumber(data.results.length);
+    retrievedAt.textContent = "Successfully retrieved: " + new Date().toLocaleString();
+
+    recordList.replaceChildren();
+    if (data.results.length === 0) {
+      recordList.appendChild(makeElement("div", "empty",
+        "The API returned no records for this search. Try another country or a broader name."));
+    } else {
+      data.results.forEach(item => recordList.appendChild(makeRecordCard(item)));
+    }
+
+    setApiStatus(
+      "Live request successful. The displayed count describes matching database records, not the number of organisms alive.",
+      "success"
+    );
+  } catch (error) {
+    clearApiResults();
+    recordList.replaceChildren(makeElement(
+      "div", "empty",
+      error && error.name === "AbortError"
+        ? "The request timed out. Check your connection and try again."
+        : "Live data could not be loaded. Check your internet connection or try again later. No replacement figures have been invented."
+    ));
+    setApiStatus(
+      error && error.name === "AbortError"
+        ? "Request timed out."
+        : "Could not retrieve live records. " + (error && error.message ? error.message : "Unknown network error."),
+      "error"
+    );
+  } finally {
+    searchBtn.disabled = false;
+    resetBtn.disabled = false;
+  }
+}
+
+searchBtn.addEventListener("click", fetchLiveRecords);
+
+resetBtn.addEventListener("click", () => {
+  countrySelect.value = "BD";
+  speciesInput.value = "";
+  clearApiResults();
+  setApiStatus("Search reset. Select Fetch Live Records to request current data.");
+});
+
+/* ---------- FUTURE SCENARIO BUILDER ---------- */
+const rangeIds = ["protection", "restoration", "connectivity", "pressure"];
+
+function updateRangeLabels() {
+  rangeIds.forEach(id => {
+    const input = document.getElementById(id);
+    document.getElementById(id + "Value").textContent = input.value + " / 5";
+  });
+}
+rangeIds.forEach(id => document.getElementById(id).addEventListener("input", updateRangeLabels));
+
+document.getElementById("buildScenario").addEventListener("click", () => {
+  const output = document.getElementById("scenarioOutput");
+  output.replaceChildren();
+
+  const heading = makeElement("h3", "", "Your selected scenario");
+  output.appendChild(heading);
+
+  const area = document.getElementById("scenarioArea").value.trim();
+  const notes = document.getElementById("scenarioNotes").value.trim();
+
+  output.appendChild(makeElement("p", "", "Focus area: " + (area || "Not specified")));
+
+  const labels = {
+    protection: "Protect existing forest",
+    restoration: "Restore native habitat",
+    connectivity: "Connect fragmented habitats",
+    pressure: "Address threats and human pressure"
+  };
+
+  rangeIds.forEach(id => {
+    const value = Number(document.getElementById(id).value);
+    const line = makeElement("p", "", labels[id] + ": " + value + " / 5");
+    output.appendChild(line);
+  });
+
+  if (notes) {
+    output.appendChild(makeElement("p", "", "Your reasoning: " + notes));
+  }
+
+  output.appendChild(makeElement("hr", "rule"));
+  output.appendChild(makeElement("p", "small",
+    "Interpretation: these levels express your own priorities. They are not measurements of forest condition, biodiversity, carbon storage or future ecological outcomes."));
+});
+
+document.getElementById("clearScenario").addEventListener("click", () => {
+  document.getElementById("protection").value = "4";
+  document.getElementById("restoration").value = "4";
+  document.getElementById("connectivity").value = "3";
+  document.getElementById("pressure").value = "4";
+  document.getElementById("scenarioArea").value = "";
+  document.getElementById("scenarioNotes").value = "";
+  updateRangeLabels();
+  document.getElementById("scenarioOutput").replaceChildren(
+    makeElement("p", "", "Choose your priorities, then select “Build My Scenario”.")
+  );
+});
+
+/* ---------- PERSONAL PLAN: BUILT FROM USER INPUT ---------- */
+const legacyForm = document.getElementById("legacyForm");
+const planOutput = document.getElementById("planOutput");
+const planStatus = document.getElementById("planStatus");
+const downloadPlanButton = document.getElementById("downloadPlan");
+let generatedPlan = "";
+
+legacyForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const title = document.getElementById("planName").value.trim();
+  const place = document.getElementById("planPlace").value.trim();
+  const goal = document.getElementById("planGoal").value;
+  const action = document.getElementById("planAction").value.trim();
+  const support = document.getElementById("planSupport").value.trim();
+  const evidence = document.getElementById("planEvidence").checked;
+
+  if (!title || !place || !goal || !action) {
+    planStatus.textContent = "Please complete all required fields.";
+    planStatus.className = "status error";
+    return;
+  }
+
+  const createdDate = new Date().toLocaleDateString();
+  const lines = [
+    title,
+    "Created: " + createdDate,
+    "",
+    "Place or community: " + place,
+    "Main conservation goal: " + goal,
+    "",
+    "First action:",
+    action,
+    "",
+    "People or resources needed:",
+    support || "Not specified",
+    "",
+    "Progress evidence commitment: " +
+      (evidence ? "I intend to document progress if I carry out this action." : "No evidence commitment selected."),
+    "",
+    "Status: Personal plan created. This document does not establish that any action has been completed.",
+    "Created by Ariyan Tausif · EarthPulse Legacy Forest"
+  ];
+
+  generatedPlan = lines.join("\n");
+  planOutput.replaceChildren();
+
+  lines.forEach(line => {
+    planOutput.appendChild(makeElement(line === title ? "h3" : "p", "", line || " "));
+  });
+
+  downloadPlanButton.disabled = false;
+  planStatus.textContent = "Your plan has been generated from your own answers.";
+  planStatus.className = "status success";
+});
+
+downloadPlanButton.addEventListener("click", () => {
+  if (!generatedPlan) return;
+
+  const blob = new Blob([generatedPlan], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "earthpulse-forest-legacy-plan.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("clearPlan").addEventListener("click", () => {
+  legacyForm.reset();
+  generatedPlan = "";
+  downloadPlanButton.disabled = true;
+  planOutput.replaceChildren(
+    makeElement("p", "", "Complete the form to generate a plan from your own answers.")
+  );
+  planStatus.textContent = "Form cleared. No plan has been saved or submitted.";
+  planStatus.className = "status";
+});
+</script>
+</body>
+</html>

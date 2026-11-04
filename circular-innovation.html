@@ -1,0 +1,1420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09271c">
+<meta name="description" content="EarthPulse Circular Innovation Studio — material recovery, upcycling, recycling, and circular economy learning tools.">
+<title>Circular Innovation Studio | EarthPulse</title>
+
+<style>
+:root {
+  --bg: #f5f8ef;
+  --paper: #ffffff;
+  --ink: #123c2c;
+  --green: #126447;
+  --green2: #25835b;
+  --lime: #b7ef83;
+  --soft: #e8f5e6;
+  --muted: #5e7669;
+  --line: #dce9dc;
+  --warning: #fff2d6;
+  --danger: #9b3d2d;
+  --shadow: 0 12px 35px rgba(18,60,44,.07);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+button, input, select { font: inherit; }
+button, a { touch-action: manipulation; }
+a { color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--green2);
+  outline-offset: 3px;
+}
+
+/* HEADER */
+
+.topbar {
+  background: rgba(8,39,27,.97);
+  color: white;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.top-inner {
+  max-width: 1240px;
+  margin: auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: #103e2a;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 1.1rem;
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+.brand-name span,
+.footer-brand span {
+  color: var(--lime);
+}
+
+.brand-sub {
+  font-size: .68rem;
+  color: #c2d9ca;
+}
+
+.main-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.2);
+  transition: background .2s;
+}
+
+.nav-btn:hover {
+  background: rgba(183,239,131,.15);
+}
+
+/* SDG NAVIGATION */
+
+.sdg-nav-bar {
+  background: #0c3324;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  padding: 10px 16px;
+  overflow-x: auto;
+}
+
+.sdg-nav-inner {
+  max-width: 1240px;
+  margin: auto;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.sdg-nav-btn {
+  text-decoration: none;
+  color: #d7ebd9;
+  font-size: .78rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(183,239,131,.3);
+  background: rgba(255,255,255,.05);
+  transition: all .2s;
+}
+
+.sdg-nav-btn:hover,
+.sdg-nav-btn.active {
+  background: var(--lime);
+  color: #09271c;
+  border-color: var(--lime);
+}
+
+/* MAIN LAYOUT */
+
+.page {
+  max-width: 1240px;
+  margin: auto;
+  padding: 20px 16px 50px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: clamp(22px,4vw,50px);
+  background: linear-gradient(135deg,#f0f7e6 0%,#d8ecc1 50%,#b1df95 100%);
+  border: 1px solid #d0e4c5;
+  box-shadow: var(--shadow);
+}
+
+.hero-content { max-width: 720px; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #c3e89e;
+  color: #123c2c;
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(2.1rem,5vw,3.8rem);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  color: #0f3527;
+}
+
+h2 {
+  font-size: clamp(1.4rem,3vw,1.9rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: var(--green);
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  color: var(--green);
+}
+
+p { margin: 6px 0 12px; }
+
+.lead {
+  font-size: clamp(.95rem,1.8vw,1.12rem);
+  color: #2c4d3d;
+}
+
+.small {
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+.kicker {
+  color: var(--green);
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: .88rem;
+  transition: background .15s;
+}
+
+.btn:hover { background: #0a5038; }
+
+.btn.secondary {
+  background: #fff;
+  color: var(--green);
+  border-color: #cbded0;
+}
+
+.btn.secondary:hover { background: var(--soft); }
+
+.section { margin-top: 36px; }
+
+.section-head {
+  max-width: 780px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12,minmax(0,1fr));
+  gap: 14px;
+}
+
+.card {
+  grid-column: span 12;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+@media(min-width:768px) {
+  .card.wide { grid-column: span 6; }
+  .card.full { grid-column: span 12; }
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.icon-box {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #dcf5df;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+/* FORMS */
+
+label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 800;
+  margin: 12px 0 4px;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d4e2d5;
+  border-radius: 10px;
+  background: #fbfdf9;
+  color: var(--ink);
+}
+
+input:focus, select:focus {
+  border-color: var(--green2);
+  outline: 2px solid rgba(37,131,91,.12);
+}
+
+.help-text {
+  display: block;
+  color: var(--muted);
+  font-size: .77rem;
+  margin-top: 4px;
+}
+
+.status {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f0f6ed;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.status.success {
+  background: #e6f6e6;
+  color: #165b39;
+}
+
+.status.error {
+  background: #fff0ed;
+  color: var(--danger);
+}
+
+/* RESULTS */
+
+.result {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fbf5;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+
+.result h4 {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 1.05rem;
+}
+
+.result ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.result li { margin: 6px 0; }
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.result-stat {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.result-stat strong {
+  display: block;
+  color: var(--green);
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.result-stat span {
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #e4ecdf;
+  margin: 8px 0 14px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--green2);
+  border-radius: 99px;
+  transition: width .3s;
+}
+
+.notice {
+  background: var(--warning);
+  border: 1px solid #f0dfb9;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #654d20;
+  font-size: .82rem;
+  margin-top: 14px;
+}
+
+/* INNOVATION CARDS */
+
+.inno-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media(min-width:768px) {
+  .inno-grid { grid-template-columns: repeat(3,1fr); }
+}
+
+.inno-item {
+  background: #fafdf7;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  transition: transform .2s,border-color .2s;
+}
+
+.inno-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--green);
+}
+
+.inno-item h4 {
+  color: var(--green);
+  margin-top: 0;
+}
+
+.inno-item p {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* TRANSPARENCY */
+
+.transparency {
+  background: #eaf5e6;
+  border: 1px solid #d3e6cf;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 20px;
+}
+
+.transparency h3 { margin-bottom: 8px; }
+
+.transparency p {
+  color: #456553;
+  font-size: .9rem;
+}
+
+.transparency ul {
+  padding-left: 20px;
+  color: #456553;
+  font-size: .87rem;
+}
+
+.transparency li { margin: 6px 0; }
+
+/* FOOTER */
+
+footer {
+  background: #09271c;
+  color: #eaf6eb;
+  padding: 24px 16px;
+  text-align: center;
+  border-top: 4px solid #83c65e;
+  margin-top: 40px;
+}
+
+.footer-brand {
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+
+.footer-sub {
+  color: #b6cdbd;
+  font-size: .78rem;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  font-size: .8rem;
+}
+
+.footer-nav a {
+  color: #eaf6eb;
+  text-decoration: none;
+}
+
+@media(max-width:600px) {
+  .top-inner { justify-content: center; }
+  .main-nav { justify-content: center; }
+  .sdg-nav-inner { justify-content: flex-start; }
+  .result-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GLOBAL HEADER -->
+
+<header class="topbar">
+  <div class="top-inner">
+
+    <a href="index.html" class="brand" aria-label="EarthPulse Home">
+      <span class="brand-mark" aria-hidden="true">🌱</span>
+
+      <span class="brand-text-wrap">
+        <span class="brand-name">Earth<span>Pulse</span></span>
+        <span class="brand-sub">Sustainable Cities & Action</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-btn" href="index.html">⌂ Home</a>
+      <a class="nav-btn" href="explore.html">◎ Explore</a>
+      <a class="nav-btn" href="founder.html">♙ Meet Founder</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- SDG 11 NAVIGATION -->
+
+<nav class="sdg-nav-bar" aria-label="SDG 11 Navigation">
+  <div class="sdg-nav-inner">
+    <a class="sdg-nav-btn" href="city.html">1. Waste Lab</a>
+    <a class="sdg-nav-btn active" href="circular-innovation.html">2. Circular Studio</a>
+    <a class="sdg-nav-btn" href="sustainable-cities.html">3. Sustainable Cities</a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        ♻ SDG 11 · CIRCULAR DESIGN & UPCYCLING
+      </span>
+
+      <h1>Circular Innovation Studio</h1>
+
+      <p class="lead">
+        Explore how materials can remain in use for longer through
+        repair, reuse, recycling, composting, and responsible
+        resource recovery. Use the material balance calculator
+        to understand what happens to recovered materials.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn" href="#calculator">Material Recovery Calculator ↓</a>
+        <a class="btn secondary" href="#blueprints">Circular Blueprints</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+
+  <section class="section" id="calculator">
+
+    <div class="section-head">
+      <span class="kicker">01 · Material Balance Calculator</span>
+
+      <h2>Material Recovery & Circularity Calculator</h2>
+
+      <p>
+        Enter the amount of material collected and the amount
+        successfully recovered. The calculator will show the
+        recovery rate, remaining material, and declared landfill
+        diversion.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <!-- INPUT FORM -->
+
+      <article class="card wide">
+
+        <div class="card-head">
+          <div class="icon-box">♻</div>
+          <div>
+            <h3>Material Information</h3>
+            <p class="small">Enter your actual or project-estimated quantities.</p>
+          </div>
+        </div>
+
+        <form id="calcForm">
+
+          <label for="materialType">Material Type</label>
+
+          <select id="materialType" required>
+            <option value="">Select material type</option>
+            <option value="PET">PET Plastic</option>
+            <option value="HDPE">HDPE Plastic</option>
+            <option value="CARDBOARD">Corrugated Cardboard</option>
+            <option value="ALUMINUM">Aluminum Scrap</option>
+            <option value="ORGANIC">Organic Food Waste</option>
+            <option value="EWASTE">Electronic Waste (E-Waste)</option>
+          </select>
+
+          <label for="materialKg">Total Collected Material (kg)</label>
+
+          <input
+            id="materialKg"
+            type="number"
+            min="0.01"
+            max="1000000"
+            step="any"
+            placeholder="Example: 250"
+            required>
+
+          <span class="help-text">
+            Total incoming material before sorting or processing.
+          </span>
+
+          <label for="recoveredKg">Successfully Recovered Material (kg)</label>
+
+          <input
+            id="recoveredKg"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            placeholder="Example: 200"
+            required>
+
+          <span class="help-text">
+            The quantity actually reused, recycled, or processed
+            into a usable recovered material.
+          </span>
+
+          <label for="landfillKg">
+            Recovered Material That Would Otherwise Have Gone to Landfill (kg)
+          </label>
+
+          <input
+            id="landfillKg"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            placeholder="Example: 150"
+            required>
+
+          <span class="help-text">
+            Enter only the recovered quantity that you have reason
+            to believe would otherwise have been landfilled.
+          </span>
+
+          <label for="circularProcess">Recovery Process</label>
+
+          <select id="circularProcess" required disabled>
+            <option value="">Select a material first</option>
+          </select>
+
+          <span class="help-text" id="processHelp">
+            Available processes depend on the selected material.
+          </span>
+
+          <label for="pricePerKg">
+            Estimated Market Value per kg (Optional, USD)
+          </label>
+
+          <input
+            id="pricePerKg"
+            type="number"
+            min="0"
+            max="100000"
+            step="any"
+            placeholder="Example: 0.50">
+
+          <span class="help-text">
+            Enter a price from your own supplier, buyer, or market
+            quotation. Leave empty if unknown.
+          </span>
+
+          <div class="btn-row">
+
+            <button class="btn" type="submit">
+              Calculate Material Balance
+            </button>
+
+            <button class="btn secondary" type="button" id="resetCalc">
+              Reset
+            </button>
+
+          </div>
+
+        </form>
+
+        <div class="status" id="calcStatus" role="status" aria-live="polite">
+          Calculator ready. Enter your material information.
+        </div>
+
+      </article>
+
+      <!-- RESULTS -->
+
+      <article class="card wide">
+
+        <div class="card-head">
+          <div class="icon-box">📊</div>
+          <div>
+            <h3>Material Balance Report</h3>
+            <p class="small">Calculated from your submitted quantities.</p>
+          </div>
+        </div>
+
+        <div class="result" id="calcOutput" aria-live="polite">
+
+          <h4>Awaiting Input</h4>
+
+          <p>
+            Select a material, enter the collected and recovered
+            quantities, and calculate your material balance.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <!-- TRANSPARENCY -->
+
+    <div class="transparency">
+
+      <h3>Understanding the Calculations</h3>
+
+      <p>
+        This calculator uses mass-balance arithmetic. It does not
+        estimate carbon emissions, water savings, or environmental
+        benefits without a verified life-cycle assessment.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Recovery Rate:</strong>
+          Recovered material ÷ Collected material × 100.
+        </li>
+
+        <li>
+          <strong>Unrecovered Material:</strong>
+          Collected material − Recovered material.
+        </li>
+
+        <li>
+          <strong>Declared Landfill Diversion:</strong>
+          Material declared as otherwise landfilled ÷ Collected
+          material × 100.
+        </li>
+
+        <li>
+          <strong>Estimated Economic Value:</strong>
+          Recovered material × User-entered market value per kg.
+        </li>
+      </ul>
+
+      <p>
+        Results depend on the accuracy of the information entered.
+        They are not independently verified, certified, or proof
+        of actual environmental impact.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- CIRCULAR BLUEPRINTS -->
+
+  <section class="section" id="blueprints">
+
+    <div class="section-head">
+
+      <span class="kicker">02 · Urban Circular Infrastructure</span>
+
+      <h2>Core Circular Innovation Frameworks</h2>
+
+      <p>
+        Practical approaches that can help reduce waste generation
+        and keep useful materials in circulation.
+      </p>
+
+    </div>
+
+    <div class="inno-grid">
+
+      <div class="inno-item">
+        <h4>♺ Closed-Loop Packaging</h4>
+
+        <p>
+          Reusable packaging systems allow containers to be collected,
+          cleaned, refilled, and used again. Effective systems require
+          collection points, hygiene controls, and reliable return
+          arrangements.
+        </p>
+      </div>
+
+      <div class="inno-item">
+        <h4>♳ Industrial Symbiosis</h4>
+
+        <p>
+          Industrial symbiosis connects businesses so that a by-product
+          or surplus material from one process can become a useful
+          input for another, where technically and environmentally
+          appropriate.
+        </p>
+      </div>
+
+      <div class="inno-item">
+        <h4>♴ Repairable & Modular Design</h4>
+
+        <p>
+          Products and infrastructure designed for repair, component
+          replacement, disassembly, and material recovery can help
+          extend useful life and reduce unnecessary waste.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MATERIAL-SPECIFIC GUIDANCE -->
+
+  <section class="section">
+
+    <div class="section-head">
+
+      <span class="kicker">03 · Responsible Material Handling</span>
+
+      <h2>Different Materials Need Different Solutions</h2>
+
+      <p>
+        Recycling and recovery methods depend on material composition,
+        contamination, local facilities, and applicable regulations.
+      </p>
+
+    </div>
+
+    <div class="inno-grid">
+
+      <div class="inno-item">
+        <h4>🧴 PET & HDPE Plastics</h4>
+        <p>
+          Keep plastic types separated. Suitable clean plastics may
+          be sorted, washed, and processed through appropriate
+          mechanical recycling facilities.
+        </p>
+      </div>
+
+      <div class="inno-item">
+        <h4>📦 Cardboard</h4>
+        <p>
+          Keep cardboard dry and separate from food contamination.
+          Suitable material can be reused or sent to paper-recycling
+          facilities.
+        </p>
+      </div>
+
+      <div class="inno-item">
+        <h4>🥬 Organic Waste</h4>
+        <p>
+          Suitable separated organic waste can be treated through
+          managed composting or anaerobic digestion systems.
+        </p>
+      </div>
+
+      <div class="inno-item">
+        <h4>🥫 Aluminum</h4>
+        <p>
+          Clean aluminum scrap can be sorted and sent to appropriate
+          metal-recycling facilities for processing.
+        </p>
+      </div>
+
+      <div class="inno-item">
+        <h4>💻 Electronic Waste</h4>
+        <p>
+          E-waste should be handled by authorized collection and
+          recycling facilities. Batteries and hazardous components
+          require appropriate specialist handling.
+        </p>
+      </div>
+
+      <div class="inno-item">
+        <h4>🌍 Local Recycling Systems</h4>
+        <p>
+          A material is only practically recyclable when suitable
+          collection, sorting, processing, and end markets are
+          available in the relevant location.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PAGE NAVIGATION -->
+
+  <section class="section">
+
+    <div class="btn-row" style="justify-content:space-between;">
+
+      <a class="btn secondary" href="city.html">
+        ← 1. Waste Lab
+      </a>
+
+      <a class="btn" href="sustainable-cities.html">
+        3. Sustainable Cities →
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-brand">
+    Earth<span>Pulse</span>
+  </div>
+
+  <p class="footer-sub">
+    Small Actions. Big Changes.
+  </p>
+
+  <div class="footer-nav">
+    <a href="index.html">Home</a>
+    ·
+    <a href="explore.html">Explore</a>
+    ·
+    <a href="founder.html">Meet Founder</a>
+  </div>
+
+  <p class="footer-sub">
+    Created by Ariyan Tausif · SDG 11 Sustainable Cities
+  </p>
+
+</footer>
+
+<script>
+"use strict";
+
+/* MATERIAL AND PROCESS COMPATIBILITY */
+
+const materialProcesses = {
+  PET: {
+    name: "PET Plastic",
+    processes: [
+      "Mechanical PET Recycling",
+      "Reuse or Upcycling"
+    ]
+  },
+
+  HDPE: {
+    name: "HDPE Plastic",
+    processes: [
+      "Mechanical HDPE Recycling",
+      "Reuse or Upcycling"
+    ]
+  },
+
+  CARDBOARD: {
+    name: "Corrugated Cardboard",
+    processes: [
+      "Paper Pulping and Recycling",
+      "Reuse or Upcycling"
+    ]
+  },
+
+  ALUMINUM: {
+    name: "Aluminum Scrap",
+    processes: [
+      "Aluminum Metal Recycling",
+      "Reuse or Component Recovery"
+    ]
+  },
+
+  ORGANIC: {
+    name: "Organic Food Waste",
+    processes: [
+      "Aerobic Composting",
+      "Anaerobic Digestion"
+    ]
+  },
+
+  EWASTE: {
+    name: "Electronic Waste",
+    processes: [
+      "Authorized E-Waste Material Recovery",
+      "Component Reuse and Refurbishment"
+    ]
+  }
+};
+
+const materialSelect = document.getElementById("materialType");
+const processSelect = document.getElementById("circularProcess");
+const processHelp = document.getElementById("processHelp");
+const calcForm = document.getElementById("calcForm");
+const outputBox = document.getElementById("calcOutput");
+const statusEl = document.getElementById("calcStatus");
+
+/* UPDATE PROCESS OPTIONS */
+
+materialSelect.addEventListener("change", function() {
+
+  const selected = materialSelect.value;
+
+  processSelect.replaceChildren();
+
+  if (!selected || !materialProcesses[selected]) {
+
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Select a material first";
+
+    processSelect.appendChild(option);
+    processSelect.disabled = true;
+
+    processHelp.textContent =
+      "Available processes depend on the selected material.";
+
+    return;
+  }
+
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Select recovery process";
+
+  processSelect.appendChild(placeholder);
+
+  materialProcesses[selected].processes.forEach(function(process) {
+
+    const option = document.createElement("option");
+    option.value = process;
+    option.textContent = process;
+
+    processSelect.appendChild(option);
+
+  });
+
+  processSelect.disabled = false;
+
+  processHelp.textContent =
+    "Choose a process suitable for the selected material and available facilities.";
+
+});
+
+/* NUMBER FORMATTING */
+
+function formatNumber(value, decimals = 2) {
+
+  return new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: decimals
+  }).format(value);
+
+}
+
+/* SAFE RESULT ELEMENT CREATION */
+
+function addResultStat(container, value, label) {
+
+  const box = document.createElement("div");
+  box.className = "result-stat";
+
+  const strong = document.createElement("strong");
+  strong.textContent = value;
+
+  const span = document.createElement("span");
+  span.textContent = label;
+
+  box.appendChild(strong);
+  box.appendChild(span);
+
+  container.appendChild(box);
+
+}
+
+/* CALCULATOR */
+
+calcForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const material = materialSelect.value;
+  const collected = Number(
+    document.getElementById("materialKg").value
+  );
+
+  const recovered = Number(
+    document.getElementById("recoveredKg").value
+  );
+
+  const landfillAvoided = Number(
+    document.getElementById("landfillKg").value
+  );
+
+  const process = processSelect.value;
+
+  const priceInput =
+    document.getElementById("pricePerKg").value.trim();
+
+  const hasPrice = priceInput !== "";
+  const price = hasPrice ? Number(priceInput) : null;
+
+  /* VALIDATION */
+
+  if (!materialProcesses[material]) {
+    showError("Please select a valid material type.");
+    return;
+  }
+
+  if (!Number.isFinite(collected) || collected <= 0) {
+    showError("Collected material must be greater than zero.");
+    return;
+  }
+
+  if (collected > 1000000) {
+    showError("Maximum collected material is 1,000,000 kg.");
+    return;
+  }
+
+  if (!Number.isFinite(recovered) || recovered < 0) {
+    showError("Enter a valid recovered material quantity.");
+    return;
+  }
+
+  if (recovered > collected) {
+    showError("Recovered material cannot exceed collected material.");
+    return;
+  }
+
+  if (!Number.isFinite(landfillAvoided) || landfillAvoided < 0) {
+    showError("Enter a valid landfill diversion quantity.");
+    return;
+  }
+
+  if (landfillAvoided > recovered) {
+    showError(
+      "The declared landfill diversion cannot exceed the recovered material quantity."
+    );
+    return;
+  }
+
+  if (!process ||
+      !materialProcesses[material].processes.includes(process)) {
+
+    showError("Please select a compatible recovery process.");
+    return;
+  }
+
+  if (hasPrice &&
+      (!Number.isFinite(price) || price < 0 || price > 100000)) {
+
+    showError("Enter a valid market value per kg.");
+    return;
+  }
+
+  /* MATERIAL BALANCE */
+
+  const unrecovered = collected - recovered;
+
+  const recoveryRate = (recovered / collected) * 100;
+
+  const landfillDiversionRate =
+    (landfillAvoided / collected) * 100;
+
+  const unrecoveredRate =
+    (unrecovered / collected) * 100;
+
+  const estimatedValue =
+    hasPrice ? recovered * price : null;
+
+  /* DISPLAY RESULTS */
+
+  outputBox.replaceChildren();
+
+  const title = document.createElement("h4");
+  title.textContent = "Material Balance Summary";
+
+  outputBox.appendChild(title);
+
+  const description = document.createElement("p");
+  description.textContent =
+    materialProcesses[material].name +
+    " — " + process;
+
+  outputBox.appendChild(description);
+
+  const stats = document.createElement("div");
+  stats.className = "result-grid";
+
+  addResultStat(
+    stats,
+    formatNumber(collected) + " kg",
+    "Total Collected"
+  );
+
+  addResultStat(
+    stats,
+    formatNumber(recovered) + " kg",
+    "Successfully Recovered"
+  );
+
+  addResultStat(
+    stats,
+    formatNumber(unrecovered) + " kg",
+    "Unrecovered Material"
+  );
+
+  addResultStat(
+    stats,
+    formatNumber(recoveryRate) + "%",
+    "Material Recovery Rate"
+  );
+
+  addResultStat(
+    stats,
+    formatNumber(landfillAvoided) + " kg",
+    "Declared Landfill Diversion"
+  );
+
+  addResultStat(
+    stats,
+    formatNumber(landfillDiversionRate) + "%",
+    "Diversion Rate of Collected Mass"
+  );
+
+  outputBox.appendChild(stats);
+
+  /* RECOVERY PROGRESS */
+
+  const progressTitle = document.createElement("p");
+  progressTitle.style.marginTop = "16px";
+  progressTitle.style.fontWeight = "800";
+  progressTitle.textContent =
+    "Material Recovery Progress";
+
+  outputBox.appendChild(progressTitle);
+
+  const progressTrack = document.createElement("div");
+  progressTrack.className = "progress-track";
+
+  const progressFill = document.createElement("div");
+  progressFill.className = "progress-fill";
+  progressFill.style.width = recoveryRate + "%";
+
+  progressTrack.appendChild(progressFill);
+  outputBox.appendChild(progressTrack);
+
+  /* ECONOMIC VALUE */
+
+  const valueText = document.createElement("p");
+
+  if (hasPrice) {
+
+    valueText.textContent =
+      "Estimated gross material value: $" +
+      formatNumber(estimatedValue) +
+      " USD. Based only on the market value you entered.";
+
+  } else {
+
+    valueText.textContent =
+      "Economic value: Not calculated. No market price was provided.";
+
+  }
+
+  outputBox.appendChild(valueText);
+
+  /* UNRECOVERED MATERIAL INFORMATION */
+
+  const unrecoveredInfo = document.createElement("p");
+
+  unrecoveredInfo.textContent =
+    "Unrecovered material represents the difference between collected " +
+    "and recovered mass. Its final destination is not known from these inputs.";
+
+  outputBox.appendChild(unrecoveredInfo);
+
+  /* TRANSPARENCY NOTE */
+
+  const note = document.createElement("div");
+  note.className = "notice";
+
+  note.textContent =
+    "Important: These are arithmetic estimates based on user-entered " +
+    "quantities. Landfill diversion is only the amount you declared " +
+    "would otherwise have gone to landfill. This calculator does not " +
+    "verify actual processing, carbon savings, water savings, or " +
+    "independently measured environmental benefits.";
+
+  outputBox.appendChild(note);
+
+  statusEl.textContent =
+    "Material balance calculated successfully from your inputs.";
+
+  statusEl.className = "status success";
+
+});
+
+/* ERROR MESSAGE */
+
+function showError(message) {
+
+  statusEl.textContent = message;
+  statusEl.className = "status error";
+
+}
+
+/* RESET */
+
+document.getElementById("resetCalc").addEventListener("click", function() {
+
+  calcForm.reset();
+
+  processSelect.replaceChildren();
+
+  const option = document.createElement("option");
+  option.value = "";
+  option.textContent = "Select a material first";
+
+  processSelect.appendChild(option);
+  processSelect.disabled = true;
+
+  processHelp.textContent =
+    "Available processes depend on the selected material.";
+
+  outputBox.replaceChildren();
+
+  const title = document.createElement("h4");
+  title.textContent = "Awaiting Input";
+
+  const description = document.createElement("p");
+  description.textContent =
+    "Select a material, enter the collected and recovered quantities, " +
+    "and calculate your material balance.";
+
+  outputBox.appendChild(title);
+  outputBox.appendChild(description);
+
+  statusEl.textContent =
+    "Calculator ready. Enter your material information.";
+
+  statusEl.className = "status";
+
+});
+
+</script>
+
+</body>
+</html>

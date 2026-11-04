@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b20">
+<title>BlueWatch | BluePulse Ocean Intelligence</title>
+
+<style>
+:root{
+  --bg:#061b20;
+  --panel:#0b292e;
+  --panel2:#10343a;
+  --cyan:#45dfc5;
+  --blue:#48b9ed;
+  --text:#effcfb;
+  --muted:#a3c0c1;
+  --line:rgba(126,220,210,.15);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  background:var(--bg);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(ellipse at 15% 25%,rgba(31,133,135,.18),transparent 40%),
+    radial-gradient(ellipse at 85% 65%,rgba(24,107,142,.13),transparent 43%),
+    linear-gradient(145deg,#061b20,#071820 55%,#061d25);
+}
+body:after{
+  content:"";
+  position:fixed;
+  width:750px;height:750px;
+  border:1px solid rgba(70,210,190,.09);
+  border-radius:50%;
+  top:210px;left:-350px;
+  z-index:-1;
+  box-shadow:0 0 0 90px rgba(70,210,190,.018),
+             0 0 0 180px rgba(70,210,190,.012);
+  pointer-events:none;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.eyebrow{
+  color:var(--cyan);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:.78rem;
+  font-weight:800;
+}
+h1,h2,h3{line-height:1.2}
+h1{
+  font-size:clamp(2.6rem,7vw,5rem);
+  letter-spacing:-2.5px;
+  margin:18px 0;
+}
+h2{font-size:clamp(1.65rem,4vw,2.45rem);margin:0 0 12px}
+h3{font-size:1.12rem;margin:0 0 9px}
+p{color:var(--muted)}
+section{padding:76px 0}
+.section-head{
+  max-width:760px;
+  text-align:center;
+  margin:0 auto 35px;
+}
+.section-head p{max-width:670px;margin:0 auto}
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(4,22,27,.94);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  min-height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+.brand-symbol{
+  width:55px;height:55px;
+  display:grid;place-items:center;
+  border-radius:17px;
+  background:linear-gradient(135deg,#43ddc7,#4caeea);
+  color:#05252b;
+  font-size:1.9rem;
+  font-weight:900;
+}
+.brand-name{
+  font-size:1.35rem;
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.brand-sub{
+  font-size:.69rem;
+  letter-spacing:3px;
+  color:#9cb9bb;
+  font-weight:800;
+}
+.menu-wrap{position:relative}
+.menu-button{
+  width:62px;height:58px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  color:var(--text);
+  background:rgba(10,42,47,.65);
+  font-size:1.65rem;
+}
+.menu-button:hover{border-color:var(--cyan);color:var(--cyan)}
+.menu-panel{
+  display:none;
+  position:absolute;
+  top:68px;right:0;
+  width:220px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#0a252b;
+  box-shadow:0 18px 45px #0008;
+}
+.menu-panel.open{display:grid;gap:6px}
+.menu-panel a{
+  padding:12px 14px;
+  border-radius:10px;
+  color:#d7ecea;
+}
+.menu-panel a:hover{background:rgba(69,223,197,.12);color:var(--cyan)}
+.module-strip{
+  background:rgba(5,27,32,.94);
+  border-bottom:1px solid var(--line);
+}
+.module-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:75px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  padding:10px 0;
+}
+.module-nav a{
+  flex:0 0 auto;
+  min-width:125px;
+  text-align:center;
+  padding:13px 18px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  color:#a9c6c7;
+  font-weight:800;
+  transition:.2s;
+}
+.module-nav a:hover{
+  color:var(--cyan);
+  border-color:rgba(69,223,197,.4);
+}
+.module-nav a.active{
+  color:#04272b;
+  border-color:transparent;
+  background:linear-gradient(110deg,#45dfc5,#4bb6ed);
+}
+.hero{
+  min-height:610px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:95px 0 80px;
+}
+.hero-content{max-width:900px;margin:auto}
+.hero h1 span{
+  display:block;
+  background:linear-gradient(90deg,#45dfc5,#55b7ee);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-description{
+  max-width:760px;
+  margin:25px auto 0;
+  font-size:1.1rem;
+  line-height:1.9;
+}
+.actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:35px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 21px;
+  border-radius:15px;
+  border:1px solid rgba(69,223,197,.25);
+  color:var(--text);
+  background:#10343a;
+  font-weight:800;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.primary{
+  background:linear-gradient(110deg,#45dfc5,#51b8ee);
+  color:#05252a;
+  border:0;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{
+  min-width:0;
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(15,48,53,.85),rgba(8,33,40,.9));
+  box-shadow:0 15px 40px rgba(0,0,0,.13);
+}
+.card.center{text-align:center}
+.card-icon{
+  width:49px;height:49px;
+  display:grid;place-items:center;
+  margin:0 auto 16px;
+  border-radius:15px;
+  color:var(--cyan);
+  background:rgba(69,223,197,.1);
+  font-size:1.4rem;
+}
+.card p{margin:0}
+.photo{
+  width:100%;
+  height:185px;
+  object-fit:cover;
+  border-radius:13px;
+  margin-bottom:17px;
+  background:#10343a;
+}
+.notice{
+  padding:17px 20px;
+  border:1px solid rgba(69,223,197,.22);
+  background:rgba(26,105,96,.12);
+  border-radius:14px;
+  margin:22px 0;
+  color:#c9e9e5;
+}
+.notice.warning{
+  border-color:rgba(242,184,100,.25);
+  background:rgba(120,83,35,.12);
+}
+.field{margin:15px 0;text-align:left}
+.field label{
+  display:block;
+  margin-bottom:7px;
+  font-weight:750;
+  color:#cce5e3;
+  font-size:.9rem;
+}
+input,textarea,select{
+  width:100%;
+  padding:13px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  outline:none;
+  color:var(--text);
+  background:#071f26;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(69,223,197,.09);
+}
+textarea{min-height:120px;resize:vertical}
+input[type=file]::file-selector-button{
+  background:#164b50;
+  color:white;
+  border:0;
+  padding:8px 11px;
+  border-radius:7px;
+  margin-right:10px;
+}
+.result{
+  padding:17px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(3,22,28,.6);
+  margin-top:15px;
+  overflow-wrap:anywhere;
+}
+.result strong{color:var(--cyan)}
+.small{font-size:.83rem}
+.data-table-wrap{overflow-x:auto;margin-top:15px}
+table{width:100%;border-collapse:collapse;min-width:430px}
+th,td{
+  padding:11px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  font-size:.88rem;
+}
+th{color:var(--cyan)}
+.bar-row{margin:14px 0}
+.bar-label{display:flex;justify-content:space-between;gap:10px;font-size:.86rem}
+.bar-track{height:9px;background:#173b40;border-radius:20px;overflow:hidden;margin-top:7px}
+.bar-fill{height:100%;background:linear-gradient(90deg,#45dfc5,#4bb6ed);border-radius:20px}
+.parameter-list{display:grid;gap:12px}
+.parameter{
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(5,28,34,.55);
+}
+.parameter p{margin:5px 0 0;font-size:.91rem}
+.source-link{color:var(--cyan);font-weight:750;display:inline-block;margin-top:13px}
+footer{
+  border-top:1px solid var(--line);
+  padding:35px 0;
+  text-align:center;
+  background:rgba(3,17,22,.8);
+}
+footer p{font-size:.85rem}
+.hidden{display:none!important}
+@media(max-width:800px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+  .container{width:calc(100% - 30px)}
+  .header-inner{min-height:82px}
+  .brand-symbol{width:51px;height:51px}
+  .brand-name{font-size:1.2rem}
+  .brand-sub{font-size:.61rem;letter-spacing:2.5px}
+  .menu-button{width:55px;height:53px}
+  .module-nav{justify-content:flex-start;gap:9px}
+  .module-nav a{min-width:116px;padding:12px 14px}
+  .hero{min-height:560px;padding:75px 0}
+  .hero h1{letter-spacing:-1.5px}
+  .hero-description{font-size:1rem}
+  .grid,.grid.two{grid-template-columns:1fr}
+  section{padding:58px 0}
+  .card{padding:21px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN HEADER -->
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="ocean.html" aria-label="BluePulse home">
+      <span class="brand-symbol">≈</span>
+      <span>
+        <span class="brand-name">BLUEPULSE</span><br>
+        <span class="brand-sub">OCEAN INTELLIGENCE</span>
+      </span>
+    </a>
+
+    <div class="menu-wrap">
+      <button class="menu-button" id="menuButton"
+        aria-label="Open main menu" aria-expanded="false">☰</button>
+
+      <nav class="menu-panel" id="mainMenu">
+        <a href="ocean.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="founder.html">Meet the Founder</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- FIVE MODULE BUTTONS -->
+<div class="module-strip">
+  <nav class="container module-nav" aria-label="BluePulse modules">
+    <a href="ocean.html">BluePulse</a>
+    <a href="bluelab.html">BlueLab</a>
+    <a href="bluewatch.html" class="active">BlueWatch</a>
+    <a href="blueconnect.html">BlueConnect</a>
+    <a href="blueimpact.html">BlueImpact</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">03 · BluePulse Ocean Observation Division</div>
+
+    <h1>
+      Observe the ocean.
+      <span>Understand the change.</span>
+    </h1>
+
+    <p class="hero-description">
+      BlueWatch is an ocean observation and research workspace.
+      Explore marine environmental indicators, document observations,
+      examine your own datasets and understand the science behind
+      ocean change through transparent methods.
+    </p>
+
+    <div class="actions">
+      <a href="#observation" class="btn primary">Record an Observation ↗</a>
+      <a href="#data-lab" class="btn">Open Data Laboratory</a>
+    </div>
+
+    <p class="small muted" style="margin-top:25px">
+      Independent educational platform · No fabricated live measurements
+    </p>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">The Purpose</div>
+      <h2>From ocean information to meaningful understanding</h2>
+      <p>
+        BlueWatch helps people work with ocean-related information
+        responsibly. Every observation needs context, every dataset
+        needs a source, and every conclusion needs evidence.
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card center">
+        <div class="card-icon">🌊</div>
+        <h3>Observe</h3>
+        <p>Record environmental observations with location, date, method and supporting notes.</p>
+      </article>
+      <article class="card center">
+        <div class="card-icon">📊</div>
+        <h3>Analyse</h3>
+        <p>Explore numerical datasets and understand the meaning and limitations of measurements.</p>
+      </article>
+      <article class="card center">
+        <div class="card-icon">🌍</div>
+        <h3>Understand</h3>
+        <p>Connect scientific evidence with environmental awareness and responsible action.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OCEAN INDICATORS -->
+<section id="indicators">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Ocean Health Indicators</div>
+      <h2>What do scientists observe?</h2>
+      <p>
+        Ocean conditions are studied through multiple measurements.
+        No single indicator can independently describe the complete
+        health of a marine ecosystem.
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Sea Surface Temperature</h3>
+        <p>Temperature near the ocean surface. Important for climate research, marine heatwaves and ocean-atmosphere interactions.</p>
+      </article>
+      <article class="card">
+        <h3>Salinity</h3>
+        <p>The concentration of dissolved salts in seawater. Helps scientists investigate freshwater input, evaporation and circulation.</p>
+      </article>
+      <article class="card">
+        <h3>Dissolved Oxygen</h3>
+        <p>Oxygen available in water. Essential for marine organisms and important when investigating low-oxygen conditions.</p>
+      </article>
+      <article class="card">
+        <h3>pH & Ocean Acidification</h3>
+        <p>Seawater chemistry measurements help researchers understand changes associated with ocean acidification.</p>
+      </article>
+      <article class="card">
+        <h3>Turbidity</h3>
+        <p>A measure of water cloudiness caused by suspended particles. It can influence underwater light availability.</p>
+      </article>
+      <article class="card">
+        <h3>Sea Level</h3>
+        <p>Sea-level observations help researchers investigate long-term changes and regional coastal conditions.</p>
+      </article>
+    </div>
+
+    <div class="notice">
+      <strong>Important scientific distinction:</strong>
+      These indicators require appropriate instruments and methods.
+      A visual observation alone cannot reliably determine pH,
+      dissolved oxygen, salinity or other laboratory measurements.
+    </div>
+  </div>
+</section>
+
+<!-- WATER QUALITY EXPLORER -->
+<section id="water-explorer">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Interactive Learning Tool</div>
+      <h2>Water Quality Explorer</h2>
+      <p>
+        Understand what common water-quality parameters represent.
+        Enter a measurement to see its unit and scientific context.
+        This tool does not diagnose pollution or certify water safety.
+      </p>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h3>Explore a measurement</h3>
+
+        <div class="field">
+          <label for="parameter">Select parameter</label>
+          <select id="parameter">
+            <option value="temperature">Water temperature</option>
+            <option value="ph">pH</option>
+            <option value="oxygen">Dissolved oxygen</option>
+            <option value="salinity">Salinity</option>
+            <option value="turbidity">Turbidity</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="measurement">Your measured value</label>
+          <input id="measurement" type="number" step="any"
+            placeholder="Enter a measurement">
+        </div>
+
+        <button class="btn primary" id="interpretButton">Explain Measurement</button>
+
+        <div class="result" id="measurementResult" aria-live="polite">
+          Select a parameter and enter a measured value.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Scientific context</h3>
+        <div class="parameter-list">
+          <div class="parameter">
+            <strong>Temperature</strong>
+            <p>Usually expressed in degrees Celsius (°C). Measurement depth and time matter.</p>
+          </div>
+          <div class="parameter">
+            <strong>pH</strong>
+            <p>A dimensionless measure related to hydrogen ion activity. Measurement method matters.</p>
+          </div>
+          <div class="parameter">
+            <strong>Dissolved oxygen</strong>
+            <p>Often reported in milligrams per litre (mg/L) or percentage saturation.</p>
+          </div>
+          <div class="parameter">
+            <strong>Salinity</strong>
+            <p>May be expressed using practical salinity or other specified measurement conventions.</p>
+          </div>
+          <div class="parameter">
+            <strong>Turbidity</strong>
+            <p>Often measured in nephelometric turbidity units (NTU), depending on the instrument.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice warning">
+      A measurement without its location, depth, date, instrument and
+      collection method is incomplete scientific evidence. This tool
+      explains parameters; it does not classify an entered value as safe
+      or unsafe.
+    </div>
+  </div>
+</section>
+
+<!-- OBSERVATION WORKSPACE -->
+<section id="observation">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Field Observation Workspace</div>
+      <h2>Record an Ocean Observation</h2>
+      <p>
+        Keep a structured record of your own field observations.
+        Records remain on your device and are not automatically
+        published or independently verified.
+      </p>
+    </div>
+
+    <div class="card" style="max-width:800px;margin:auto">
+      <div class="field">
+        <label for="obsTitle">Observation title</label>
+        <input id="obsTitle" maxlength="120"
+          placeholder="Example: Coastal water observation">
+      </div>
+
+      <div class="grid two">
+        <div class="field">
+          <label for="obsLocation">Location</label>
+          <input id="obsLocation" maxlength="150"
+            placeholder="Coastal area, country">
+        </div>
+        <div class="field">
+          <label for="obsDate">Observation date</label>
+          <input id="obsDate" type="date">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="obsType">Observation category</label>
+        <select id="obsType">
+          <option>Water appearance</option>
+          <option>Marine wildlife</option>
+          <option>Coastal waste</option>
+          <option>Habitat condition</option>
+          <option>Other environmental observation</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="obsMethod">Observation method</label>
+        <select id="obsMethod">
+          <option>Visual observation</option>
+          <option>Instrument measurement</option>
+          <option>Published dataset review</option>
+          <option>Other method</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="obsNotes">Observation details</label>
+        <textarea id="obsNotes" maxlength="5000"
+          placeholder="Describe what you observed. Include relevant conditions and limitations."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="obsSource">Source or supporting reference (optional)</label>
+        <input id="obsSource" maxlength="500"
+          placeholder="Dataset reference, instrument, report or source">
+      </div>
+
+      <button class="btn primary" id="saveObservation">Save Observation</button>
+      <button class="btn" id="exportObservations">Export Records (CSV)</button>
+      <button class="btn" id="clearObservationForm">Clear Form</button>
+
+      <div class="result" id="observationStatus" aria-live="polite">
+        No new observation saved.
+      </div>
+
+      <div id="observationRecords"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA LAB -->
+<section id="data-lab">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">BlueWatch Data Laboratory</div>
+      <h2>Explore Your Own Ocean Dataset</h2>
+      <p>
+        Upload a CSV file and calculate basic statistics from its
+        numerical columns. All processing happens locally in your browser.
+      </p>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h3>Dataset input</h3>
+        <p class="small">CSV files only · Maximum file size: 2 MB · Maximum 10,000 data rows.</p>
+
+        <div class="field">
+          <label for="csvFile">Choose a CSV dataset</label>
+          <input type="file" id="csvFile" accept=".csv,text/csv">
+        </div>
+
+        <div class="field">
+          <label for="valueColumn">Numerical column</label>
+          <select id="valueColumn" disabled>
+            <option value="">Upload a CSV first</option>
+          </select>
+        </div>
+
+        <button class="btn primary" id="analyseBtn" disabled>Analyse Dataset</button>
+        <button class="btn" id="clearDataset">Clear Dataset</button>
+
+        <div class="result small" id="uploadStatus" aria-live="polite">
+          No dataset loaded.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Statistical summary</h3>
+        <div class="result" id="analysisResult" aria-live="polite">
+          <span class="muted">Upload a dataset to begin.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>Dataset preview</h3>
+      <div id="tablePreview" class="data-table-wrap">
+        <p class="muted">No dataset available.</p>
+      </div>
+      <div id="chartArea" style="margin-top:25px"></div>
+    </div>
+
+    <div class="notice warning">
+      BlueWatch does not authenticate uploaded datasets. The results are
+      mathematical summaries of the supplied file, not proof that the
+      measurements are accurate, representative or scientifically valid.
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH NOTEBOOK -->
+<section id="notebook">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Research Notebook</div>
+      <h2>Keep Your Research Organised</h2>
+      <p>
+        Save questions, research ideas, methods and findings in your
+        personal browser workspace.
+      </p>
+    </div>
+
+    <div class="card" style="max-width:800px;margin:auto">
+      <div class="field">
+        <label for="researchTitle">Research title</label>
+        <input id="researchTitle" maxlength="150"
+          placeholder="Enter a research title">
+      </div>
+
+      <div class="field">
+        <label for="researchCategory">Research area</label>
+        <select id="researchCategory">
+          <option>Marine biodiversity</option>
+          <option>Ocean chemistry</option>
+          <option>Ocean pollution</option>
+          <option>Ocean and climate</option>
+          <option>Coastal ecosystems</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="researchText">Research notes</label>
+        <textarea id="researchText" maxlength="7000"
+          placeholder="Write your research question, method, evidence, findings and limitations..."></textarea>
+      </div>
+
+      <button class="btn primary" id="saveResearch">Save Research Note</button>
+      <div class="result" id="researchStatus" aria-live="polite">
+        No research note saved.
+      </div>
+      <div id="researchRecords"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTION -->
+<section id="action">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Responsible Ocean Action</div>
+      <h2>Turn knowledge into meaningful action</h2>
+      <p>
+        Scientific understanding becomes valuable when it helps people
+        make informed and responsible environmental decisions.
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card center">
+        <div class="card-icon">♻️</div>
+        <h3>Reduce Waste</h3>
+        <p>Prevent litter, reduce unnecessary single-use materials and dispose of waste responsibly.</p>
+      </article>
+      <article class="card center">
+        <div class="card-icon">🔎</div>
+        <h3>Respect Evidence</h3>
+        <p>Check original sources, measurement methods and uncertainty before sharing environmental claims.</p>
+      </article>
+      <article class="card center">
+        <div class="card-icon">🤝</div>
+        <h3>Support Conservation</h3>
+        <p>Learn about responsible local initiatives and participate in appropriate community activities.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Scientific Reference Directory</div>
+      <h2>Explore Original Scientific Sources</h2>
+      <p>
+        These are external reference providers. They are not represented
+        as BlueWatch API connections.
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>NOAA</h3>
+        <p>Oceanic, atmospheric and environmental science resources.</p>
+        <a class="source-link" href="https://www.noaa.gov/"
+          target="_blank" rel="noopener noreferrer">Official website ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>UNESCO-IOC</h3>
+        <p>International ocean science and observation cooperation.</p>
+        <a class="source-link" href="https://www.ioc.unesco.org/"
+          target="_blank" rel="noopener noreferrer">Official website ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>GOOS</h3>
+        <p>Global Ocean Observing System and its observing framework.</p>
+        <a class="source-link" href="https://goosocean.org/"
+          target="_blank" rel="noopener noreferrer">Official website ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>OBIS</h3>
+        <p>Marine biodiversity information and species occurrence data.</p>
+        <a class="source-link" href="https://obis.org/"
+          target="_blank" rel="noopener noreferrer">Official website ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>NASA Earthdata</h3>
+        <p>Earth science data and satellite observation resources.</p>
+        <a class="source-link" href="https://earthdata.nasa.gov/"
+          target="_blank" rel="noopener noreferrer">Official website ↗</a>
+      </article>
+
+      <article class="card">
+        <h3>Copernicus Marine</h3>
+        <p>Marine environmental information and ocean data services.</p>
+        <a class="source-link" href="https://marine.copernicus.eu/"
+          target="_blank" rel="noopener noreferrer">Official website ↗</a>
+      </article>
+    </div>
+
+    <div class="notice">
+      BluePulse is an independent project. Listing an organisation does
+      not imply partnership, endorsement, certification or an active
+      technical integration.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="brand" style="justify-content:center">
+      <span class="brand-symbol">≈</span>
+      <span>
+        <span class="brand-name">BLUEPULSE</span><br>
+        <span class="brand-sub">OCEAN INTELLIGENCE</span>
+      </span>
+    </div>
+    <p>BlueWatch · Global Ocean Observation & Research Workspace</p>
+    <p class="small">Created by Ariyan Tausif</p>
+    <p class="small">Independent educational and research platform.</p>
+    <p class="small">© <span id="year"></span> BluePulse. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* MAIN MENU */
+const menuButton = document.getElementById("menuButton");
+const mainMenu = document.getElementById("mainMenu");
+
+menuButton.addEventListener("click", () => {
+  const isOpen = mainMenu.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest(".menu-wrap")) {
+    mainMenu.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+});
+
+/* SAFE HTML */
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+/* WATER QUALITY EXPLAINER */
+const parameterInfo = {
+  temperature:{
+    name:"Water temperature",
+    unit:"°C",
+    explanation:"Temperature varies with location, depth, season and local conditions. A single value cannot establish overall ocean health."
+  },
+  ph:{
+    name:"pH",
+    unit:"pH units",
+    explanation:"pH describes acidity. Reliable interpretation requires a suitable calibrated instrument, sampling conditions and measurement method."
+  },
+  oxygen:{
+    name:"Dissolved oxygen",
+    unit:"mg/L",
+    explanation:"Dissolved oxygen depends on temperature, salinity, depth, biological activity and mixing. Context is essential."
+  },
+  salinity:{
+    name:"Salinity",
+    unit:"measurement-specific",
+    explanation:"Salinity conventions vary. Check the instrument and dataset metadata before interpreting a reported value."
+  },
+  turbidity:{
+    name:"Turbidity",
+    unit:"NTU (if measured using a suitable method)",
+    explanation:"Turbidity measurements depend on the instrument and method. They do not directly identify the type or source of suspended material."
+  }
+};
+
+document.getElementById("interpretButton").addEventListener("click",()=>{
+  const key = document.getElementById("parameter").value;
+  const raw = document.getElementById("measurement").value;
+  const output = document.getElementById("measurementResult");
+
+  if(raw.trim()==="" || !Number.isFinite(Number(raw))){
+    output.textContent="Please enter a valid numerical measurement.";
+    return;
+  }
+
+  const item = parameterInfo[key];
+  output.innerHTML =
+    "<strong>"+escapeHTML(item.name)+"</strong>"+
+    "<p>Entered value: "+escapeHTML(raw)+"</p>"+
+    "<p>Unit/context: "+escapeHTML(item.unit)+"</p>"+
+    "<p>"+escapeHTML(item.explanation)+"</p>"+
+    '<p class="small muted">This is a parameter explanation, not a safety assessment or pollution diagnosis.</p>';
+});
+
+/* LOCAL STORAGE HELPERS */
+function getStored(key){
+  try{
+    const data=JSON.parse(localStorage.getItem(key)||"[]");
+    return Array.isArray(data)?data:[];
+  }catch{
+    return [];
+  }
+}
+function saveStored(key,data){
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+/* OBSERVATION RECORDS */
+const OBS_KEY="bluewatch_observations_v1";
+const observationRecords=document.getElementById("observationRecords");
+
+function renderObservations(){
+  const records=getStored(OBS_KEY);
+  observationRecords.innerHTML="";
+
+  if(!records.length){
+    observationRecords.innerHTML='<p class="muted small">No saved observations yet.</p>';
+    return;
+  }
+
+  const heading=document.createElement("h3");
+  heading.textContent="Your saved observations";
+  observationRecords.appendChild(heading);
+
+  records.forEach(record=>{
+    const box=document.createElement("article");
+    box.className="result";
+
+    const title=document.createElement("h3");
+    title.textContent=record.title;
+
+    const meta=document.createElement("p");
+    meta.className="small muted";
+    meta.textContent=[record.date,record.location,record.type].filter(Boolean).join(" · ");
+
+    const method=document.createElement("p");
+    method.className="small";
+    method.textContent="Method: "+record.method;
+
+    const notes=document.createElement("p");
+    notes.textContent=record.notes;
+
+    const source=document.createElement("p");
+    source.className="small muted";
+    source.textContent=record.source?"Reference: "+record.source:"No reference supplied.";
+
+    const remove=document.createElement("button");
+    remove.className="btn";
+    remove.textContent="Delete record";
+    remove.addEventListener("click",()=>{
+      saveStored(OBS_KEY,getStored(OBS_KEY).filter(item=>item.id!==record.id));
+      renderObservations();
+    });
+
+    box.append(title,meta,method,notes,source,remove);
+    observationRecords.appendChild(box);
+  });
+}
+
+document.getElementById("saveObservation").addEventListener("click",()=>{
+  const title=document.getElementById("obsTitle").value.trim();
+  const notes=document.getElementById("obsNotes").value.trim();
+  const status=document.getElementById("observationStatus");
+
+  if(!title||!notes){
+    status.textContent="Please enter an observation title and details.";
+    return;
+  }
+
+  const records=getStored(OBS_KEY);
+  records.unshift({
+    id:Date.now()+"-"+Math.random().toString(36).slice(2),
+    title,
+    location:document.getElementById("obsLocation").value.trim(),
+    date:document.getElementById("obsDate").value,
+    type:document.getElementById("obsType").value,
+    method:document.getElementById("obsMethod").value,
+    notes,
+    source:document.getElementById("obsSource").value.trim()
+  });
+
+  try{
+    saveStored(OBS_KEY,records);
+    status.textContent="Observation saved locally in this browser.";
+    document.getElementById("obsTitle").value="";
+    document.getElementById("obsLocation").value="";
+    document.getElementById("obsNotes").value="";
+    document.getElementById("obsSource").value="";
+    renderObservations();
+  }catch{
+    status.textContent="Unable to save. Browser storage may be unavailable or full.";
+  }
+});
+
+document.getElementById("clearObservationForm").addEventListener("click",()=>{
+  ["obsTitle","obsLocation","obsNotes","obsSource"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+  document.getElementById("observationStatus").textContent="Form cleared.";
+});
+
+document.getElementById("exportObservations").addEventListener("click",()=>{
+  const records=getStored(OBS_KEY);
+  if(!records.length){
+    document.getElementById("observationStatus").textContent="There are no records to export.";
+    return;
+  }
+
+  const headers=["title","location","date","type","method","notes","source"];
+  const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+  const csv=[
+    headers.join(","),
+    ...records.map(record=>headers.map(key=>quote(record[key])).join(","))
+  ].join("\r\n");
+
+  downloadFile("bluewatch-observations.csv",csv,"text/csv;charset=utf-8");
+});
+
+renderObservations();
+
+/* CSV DATA LAB */
+const csvFile=document.getElementById("csvFile");
+const valueColumn=document.getElementById("valueColumn");
+const analyseBtn=document.getElementById("analyseBtn");
+const uploadStatus=document.getElementById("uploadStatus");
+const analysisResult=document.getElementById("analysisResult");
+const tablePreview=document.getElementById("tablePreview");
+const chartArea=document.getElementById("chartArea");
+
+let headers=[];
+let rows=[];
+
+function parseCSV(text){
+  const result=[];
+  let row=[],value="",quoted=false;
+
+  for(let i=0;i<text.length;i++){
+    const c=text[i],next=text[i+1];
+
+    if(c==='"'&&quoted&&next==='"'){
+      value+='"';i++;
+    }else if(c==='"'){
+      quoted=!quoted;
+    }else if(c===","&&!quoted){
+      row.push(value);value="";
+    }else if((c==="\n"||c==="\r")&&!quoted){
+      if(c==="\r"&&next==="\n")i++;
+      row.push(value);
+      if(row.some(cell=>cell.trim()!==""))result.push(row);
+      row=[];value="";
+    }else{
+      value+=c;
+    }
+  }
+
+  row.push(value);
+  if(row.some(cell=>cell.trim()!==""))result.push(row);
+  if(quoted)throw new Error("The CSV contains an unclosed quoted field.");
+  return result;
+}
+
+function showPreview(){
+  if(!rows.length){
+    tablePreview.innerHTML='<p class="muted">No dataset available.</p>';
+    return;
+  }
+
+  let html="<table><thead><tr>";
+  headers.forEach(h=>html+="<th>"+escapeHTML(h)+"</th>");
+  html+="</tr></thead><tbody>";
+
+  rows.slice(0,8).forEach(row=>{
+    html+="<tr>";
+    headers.forEach((_,i)=>html+="<td>"+escapeHTML(row[i]??"")+"</td>");
+    html+="</tr>";
+  });
+
+  html+="</tbody></table>";
+  html+='<p class="small muted">Showing '+Math.min(rows.length,8)+" of "+rows.length+" rows.</p>";
+  tablePreview.innerHTML=html;
+}
+
+function clearAnalysis(){
+  analysisResult.innerHTML='<span class="muted">Upload a dataset to begin.</span>';
+  chartArea.innerHTML="";
+}
+
+csvFile.addEventListener("change",async()=>{
+  const file=csvFile.files[0];
+  headers=[];rows=[];
+  clearAnalysis();
+
+  if(!file)return;
+
+  if(file.size>2*1024*1024){
+    uploadStatus.textContent="File exceeds the 2 MB limit.";
+    csvFile.value="";
+    return;
+  }
+
+  try{
+    const parsed=parseCSV(await file.text());
+
+    if(parsed.length<2)throw new Error("A header row and at least one data row are required.");
+    if(parsed[0].length>50)throw new Error("Maximum 50 columns supported.");
+    if(parsed.length-1>10000)throw new Error("Maximum 10,000 data rows supported.");
+
+    headers=parsed[0].map((h,i)=>h.trim()||"Column "+(i+1));
+    rows=parsed.slice(1).map(row=>headers.map((_,i)=>row[i]??""));
+
+    valueColumn.innerHTML="";
+    let found=0;
+
+    headers.forEach((header,index)=>{
+      const count=rows.filter(row=>
+        row[index].trim()!==""&&Number.isFinite(Number(row[index]))
+      ).length;
+
+      if(count>0){
+        const option=document.createElement("option");
+        option.value=index;
+        option.textContent=header;
+        valueColumn.appendChild(option);
+        found++;
+      }
+    });
+
+    if(!found)throw new Error("No numerical columns were found.");
+
+    valueColumn.disabled=false;
+    analyseBtn.disabled=false;
+    uploadStatus.textContent="Loaded "+rows.length+" rows and "+headers.length+" columns from "+file.name+".";
+    showPreview();
+  }catch(error){
+    headers=[];rows=[];
+    valueColumn.disabled=true;
+    analyseBtn.disabled=true;
+    uploadStatus.textContent=error.message;
+    tablePreview.innerHTML='<p class="muted">Dataset could not be loaded.</p>';
+  }
+});
+
+analyseBtn.addEventListener("click",()=>{
+  if(!rows.length)return;
+
+  const index=Number(valueColumn.value);
+  const values=rows
+    .map(row=>row[index].trim())
+    .filter(value=>value!=="")
+    .map(Number)
+    .filter(Number.isFinite);
+
+  if(!values.length){
+    analysisResult.textContent="No valid numerical values found.";
+    return;
+  }
+
+  const sorted=[...values].sort((a,b)=>a-b);
+  const sum=values.reduce((a,b)=>a+b,0);
+  const mean=sum/values.length;
+  const median=sorted.length%2
+    ?sorted[Math.floor(sorted.length/2)]
+    :(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+
+  analysisResult.innerHTML=`
+    <p><strong>Selected column:</strong> ${escapeHTML(headers[index])}</p>
+    <p><strong>Valid values:</strong> ${values.length}</p>
+    <p><strong>Minimum:</strong> ${sorted[0]}</p>
+    <p><strong>Maximum:</strong> ${sorted[sorted.length-1]}</p>
+    <p><strong>Mean:</strong> ${mean.toFixed(4)}</p>
+    <p><strong>Median:</strong> ${median.toFixed(4)}</p>
+    <p class="small muted">Calculated directly from your uploaded file. No external data was added.</p>
+  `;
+
+  const frequencies=new Map();
+  values.forEach(v=>frequencies.set(v,(frequencies.get(v)||0)+1));
+  const entries=[...frequencies.entries()].sort((a,b)=>a[0]-b[0]).slice(0,15);
+  const highest=Math.max(...entries.map(item=>item[1]));
+
+  chartArea.innerHTML="<h3>Value frequency</h3><p class='small muted'>Frequency of up to 15 distinct numerical values.</p>";
+
+  entries.forEach(([value,count])=>{
+    const bar=document.createElement("div");
+    bar.className="bar-row";
+    const label=document.createElement("div");
+    label.className="bar-label";
+
+    const left=document.createElement("span");
+    left.textContent=String(value);
+    const right=document.createElement("span");
+    right.textContent=String(count);
+
+    label.append(left,right);
+
+    const track=document.createElement("div");
+    track.className="bar-track";
+    const fill=document.createElement("div");
+    fill.className="bar-fill";
+    fill.style.width=(count/highest*100)+"%";
+    track.appendChild(fill);
+
+    bar.append(label,track);
+    chartArea.appendChild(bar);
+  });
+});
+
+document.getElementById("clearDataset").addEventListener("click",()=>{
+  csvFile.value="";
+  headers=[];rows=[];
+  valueColumn.innerHTML='<option value="">Upload a CSV first</option>';
+  valueColumn.disabled=true;
+  analyseBtn.disabled=true;
+  uploadStatus.textContent="Dataset cleared.";
+  tablePreview.innerHTML='<p class="muted">No dataset available.</p>';
+  clearAnalysis();
+});
+
+/* RESEARCH NOTEBOOK */
+const RESEARCH_KEY="bluewatch_research_v1";
+const researchRecords=document.getElementById("researchRecords");
+
+function renderResearch(){
+  const records=getStored(RESEARCH_KEY);
+  researchRecords.innerHTML="";
+
+  if(!records.length){
+    researchRecords.innerHTML='<p class="muted small">No research notes saved.</p>';
+    return;
+  }
+
+  const heading=document.createElement("h3");
+  heading.textContent="Saved research notes";
+  researchRecords.appendChild(heading);
+
+  records.forEach(record=>{
+    const box=document.createElement("article");
+    box.className="result";
+
+    const title=document.createElement("h3");
+    title.textContent=record.title;
+
+    const category=document.createElement("p");
+    category.className="small muted";
+    category.textContent=record.category+" · "+record.date;
+
+    const text=document.createElement("p");
+    text.textContent=record.text;
+
+    const remove=document.createElement("button");
+    remove.className="btn";
+    remove.textContent="Delete note";
+    remove.addEventListener("click",()=>{
+      saveStored(RESEARCH_KEY,getStored(RESEARCH_KEY).filter(item=>item.id!==record.id));
+      renderResearch();
+    });
+
+    box.append(title,category,text,remove);
+    researchRecords.appendChild(box);
+  });
+}
+
+document.getElementById("saveResearch").addEventListener("click",()=>{
+  const title=document.getElementById("researchTitle").value.trim();
+  const text=document.getElementById("researchText").value.trim();
+  const status=document.getElementById("researchStatus");
+
+  if(!title||!text){
+    status.textContent="Please enter a research title and notes.";
+    return;
+  }
+
+  const records=getStored(RESEARCH_KEY);
+  records.unshift({
+    id:Date.now()+"-"+Math.random().toString(36).slice(2),
+    title,
+    category:document.getElementById("researchCategory").value,
+    text,
+    date:new Date().toISOString().slice(0,10)
+  });
+
+  try{
+    saveStored(RESEARCH_KEY,records);
+    status.textContent="Research note saved in this browser.";
+    document.getElementById("researchTitle").value="";
+    document.getElementById("researchText").value="";
+    renderResearch();
+  }catch{
+    status.textContent="Could not save. Browser storage may be unavailable or full.";
+  }
+});
+
+renderResearch();
+
+/* DOWNLOAD HELPER */
+function downloadFile(filename,content,type){
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* DEFAULT DATE AND FOOTER */
+document.getElementById("obsDate").value=new Date().toISOString().slice(0,10);
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>

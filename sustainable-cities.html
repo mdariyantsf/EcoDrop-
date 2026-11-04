@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082b1d">
+<meta name="description" content="EarthPulse Sustainable Cities and Communities — exploring nature-based urban design, inclusive infrastructure, and resilient communities.">
+<title>Sustainable Cities Showcase | EarthPulse</title>
+
+<style>
+:root {
+  --bg: #061c13;
+  --bg-card: rgba(14, 48, 33, 0.7);
+  --ink: #eaf6ee;
+  --green: #116848;
+  --lime: #a2f06b;
+  --lime-glow: rgba(162, 240, 107, 0.3);
+  --muted: #9bb8a7;
+  --line: rgba(162, 240, 107, 0.18);
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+button, input, select { font: inherit; }
+button, a { touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; }
+
+:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+}
+
+/* HEADER */
+
+.topbar {
+  background: rgba(5, 20, 14, 0.95);
+  color: white;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.top-inner {
+  max-width: 1240px;
+  margin: auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: var(--bg);
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 0 15px var(--lime-glow);
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 1.15rem;
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+.brand-name span,
+.footer-brand span {
+  color: var(--lime);
+}
+
+.brand-sub {
+  font-size: .68rem;
+  color: var(--muted);
+}
+
+.main-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  transition: all .2s;
+  background: var(--glass);
+}
+
+.nav-btn:hover {
+  background: var(--lime);
+  color: var(--bg);
+}
+
+/* SDG NAVIGATION */
+
+.sdg-nav-bar {
+  background: rgba(8, 35, 24, 0.9);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  overflow-x: auto;
+  backdrop-filter: blur(8px);
+}
+
+.sdg-nav-inner {
+  max-width: 1240px;
+  margin: auto;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.sdg-nav-btn {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 800;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  transition: all .2s;
+}
+
+.sdg-nav-btn:hover,
+.sdg-nav-btn.active {
+  background: var(--lime);
+  color: var(--bg);
+  border-color: var(--lime);
+  box-shadow: 0 0 12px var(--lime-glow);
+}
+
+/* PAGE */
+
+.page {
+  max-width: 1240px;
+  margin: auto;
+  padding: 24px 16px 80px;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  padding: clamp(36px, 6vw, 80px);
+  background:
+    linear-gradient(135deg, rgba(6, 28, 19, 0.88), rgba(17, 104, 72, 0.75)),
+    url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1600&q=85')
+    center/cover no-repeat;
+  color: white;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  margin-bottom: 40px;
+}
+
+.hero-content {
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(162, 240, 107, 0.15);
+  color: var(--lime);
+  font-size: .8rem;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  border: 1px solid var(--lime);
+  backdrop-filter: blur(6px);
+}
+
+h1 {
+  margin: 20px 0 14px;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  color: #fff;
+}
+
+p.lead {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: #d4ebd9;
+  max-width: 720px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 12px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--lime);
+  color: var(--bg);
+  font-weight: 900;
+  font-size: .95rem;
+  transition: all .2s;
+  box-shadow: 0 4px 20px var(--lime-glow);
+}
+
+.btn:hover {
+  background: #bdfc8d;
+  transform: translateY(-2px);
+}
+
+.btn.secondary {
+  background: var(--glass);
+  color: #fff;
+  border-color: var(--glass-border);
+  backdrop-filter: blur(6px);
+  box-shadow: none;
+}
+
+.btn.secondary:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* GENERAL SECTIONS */
+
+.section { margin-top: 50px; }
+
+.section-head {
+  max-width: 800px;
+  margin-bottom: 24px;
+}
+
+.kicker {
+  color: var(--lime);
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  line-height: 1.15;
+  margin: 6px 0 10px;
+  color: #fff;
+}
+
+p.desc {
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* VISION CARD */
+
+.pitch-card {
+  background: linear-gradient(135deg, rgba(17, 104, 72, 0.4), rgba(10, 42, 28, 0.9));
+  border: 1px solid var(--lime);
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  position: relative;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+  margin-bottom: 50px;
+  overflow: hidden;
+}
+
+.pitch-badge {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--bg);
+  font-size: .75rem;
+  font-weight: 900;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.pitch-title {
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 12px;
+  font-weight: 900;
+}
+
+.pitch-body {
+  color: #d4ebd9;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 900px;
+}
+
+.pitch-body p { margin: 0 0 14px; }
+.pitch-body p:last-child { margin-bottom: 0; }
+
+/* PILLAR TABS */
+
+.tab-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: .9rem;
+  transition: all .22s;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  background: var(--lime);
+  color: var(--bg);
+  border-color: var(--lime);
+  box-shadow: 0 4px 18px var(--lime-glow);
+}
+
+.pillar-content {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(20px, 4vw, 36px);
+  backdrop-filter: blur(12px);
+}
+
+.pillar-content.active {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  animation: fadeIn .3s ease-out;
+}
+
+@media(min-width: 850px) {
+  .pillar-content.active {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.pillar-info h3 {
+  font-size: 1.8rem;
+  color: var(--lime);
+  margin: 0 0 12px;
+}
+
+.pillar-info p {
+  color: #d8eadc;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.pillar-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.metric-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.metric-val {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--lime);
+  display: block;
+  line-height: 1.4;
+}
+
+.metric-lbl {
+  font-size: .78rem;
+  color: var(--muted);
+  font-weight: 700;
+  display: block;
+  margin-top: 5px;
+}
+
+.pillar-img {
+  width: 100%;
+  height: 320px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+/* POLICY MATRIX */
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.matrix-card {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  transition: all .25s;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.matrix-card:hover,
+.matrix-card.active {
+  border-color: var(--lime);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px var(--lime-glow);
+  background: rgba(18, 62, 43, 0.85);
+}
+
+.matrix-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.matrix-card h4 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.matrix-card p {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.matrix-detail {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  color: #d8eadc;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.matrix-card.active .matrix-detail {
+  display: block;
+}
+
+/* CITY MONITORING FRAMEWORK */
+
+.status-board {
+  background: rgba(4, 20, 13, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 36px);
+  margin-top: 40px;
+}
+
+.monitoring-notice {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 204, 102, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 204, 102, 0.07);
+  color: #f5dca6;
+  font-size: .9rem;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.status-item {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  padding: 20px 18px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f0c66e;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.status-title {
+  font-size: .85rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-num {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 12px 0 6px;
+}
+
+.status-tag {
+  font-size: .78rem;
+  color: var(--lime);
+  font-weight: 800;
+}
+
+.status-description {
+  color: var(--muted);
+  font-size: .85rem;
+  margin-top: 10px;
+}
+
+/* SOURCES */
+
+.sources-box {
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.035);
+}
+
+.sources-box h3 {
+  color: var(--lime);
+  margin: 0 0 10px;
+}
+
+.sources-box p {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 0 0 12px;
+}
+
+.source-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.source-links a {
+  color: #d4ebd9;
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.source-links a:hover { color: var(--lime); }
+
+/* FOOTER */
+
+footer {
+  background: #03120c;
+  color: #eaf6eb;
+  padding: 32px 16px;
+  text-align: center;
+  border-top: 2px solid var(--line);
+  margin-top: 60px;
+}
+
+.footer-brand {
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.footer-sub {
+  color: var(--muted);
+  font-size: .82rem;
+  margin-top: 4px;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  font-size: .88rem;
+}
+
+.footer-nav a {
+  color: #eaf6eb;
+  transition: color .2s;
+}
+
+.footer-nav a:hover { color: var(--lime); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 600px) {
+  .top-inner { justify-content: center; }
+  .main-nav { justify-content: center; }
+  .sdg-nav-inner { justify-content: flex-start; }
+  .pillar-metrics { grid-template-columns: 1fr 1fr; }
+  .pillar-img { height: 240px; }
+  .matrix-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GLOBAL HEADER -->
+
+<header class="topbar">
+  <div class="top-inner">
+
+    <a href="index.html" class="brand" aria-label="EarthPulse Home">
+      <span class="brand-mark" aria-hidden="true">🌱</span>
+
+      <span class="brand-text-wrap">
+        <span class="brand-name">Earth<span>Pulse</span></span>
+        <span class="brand-sub">Sustainable Cities & Action</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-btn" href="index.html">⌂ Home</a>
+      <a class="nav-btn" href="explore.html">◎ Explore</a>
+      <a class="nav-btn" href="founder.html">♙ Meet Founder</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- SDG 11 NAVIGATION -->
+
+<nav class="sdg-nav-bar" aria-label="SDG 11 Navigation">
+  <div class="sdg-nav-inner">
+
+    <a class="sdg-nav-btn" href="city.html">1. Waste Lab</a>
+
+    <a class="sdg-nav-btn" href="circular-innovation.html">
+      2. Circular Studio
+    </a>
+
+    <a class="sdg-nav-btn active" href="sustainable-cities.html">
+      3. Sustainable Cities
+    </a>
+
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        🌿 SDG 11 · BIOPHILIC URBAN ECOSYSTEMS
+      </span>
+
+      <h1>Sustainable Cities & Natural Habitats</h1>
+
+      <p class="lead">
+        Explore how thoughtful urban planning can bring nature into
+        cities through green spaces, healthier buildings, sustainable
+        mobility, and resilient public infrastructure.
+      </p>
+
+      <div class="btn-row">
+
+        <a class="btn" href="#pitch">
+          Judges' Vision Pitch ↓
+        </a>
+
+        <a class="btn secondary" href="#pillars">
+          Explore Biophilic Pillars
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EARTHPULSE VISION -->
+
+  <section id="pitch" class="pitch-card">
+
+    <span class="pitch-badge">
+      SDG 11 Strategic Vision
+    </span>
+
+    <div class="pitch-title">
+      Why Sustainable Cities Matter: The EarthPulse Vision
+    </div>
+
+    <div class="pitch-body">
+
+      <p>
+        Cities are home to a growing share of the world's population.
+        Managing urban growth responsibly is essential for improving
+        living conditions, protecting the environment, and building
+        communities that can respond to future challenges.
+      </p>
+
+      <p>
+        The <strong>EarthPulse Sustainable Cities Framework</strong>
+        explores how urban development can work alongside nature.
+        It brings together urban greenery, wetlands, sustainable
+        transport, and climate-conscious building design as practical
+        approaches to more inclusive and resilient communities.
+      </p>
+
+      <p>
+        These approaches are presented as planning ideas and educational
+        strategies—not as measured results from a completed city project.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- BIOPHILIC PILLARS -->
+
+  <section class="section" id="pillars">
+
+    <div class="section-head">
+
+      <span class="kicker">
+        01 · Interactive Ecosystem Frameworks
+      </span>
+
+      <h2>Pillars of Biophilic Urban Architecture</h2>
+
+      <p class="desc">
+        Explore four approaches that can help cities become greener,
+        more accessible, and more environmentally resilient.
+      </p>
+
+    </div>
+
+    <div class="tab-controls" role="tablist" aria-label="Urban design pillars">
+
+      <button
+        class="tab-btn active"
+        id="tab-canopy"
+        role="tab"
+        aria-selected="true"
+        aria-controls="pillar-canopy"
+        onclick="switchPillar('canopy', this)">
+        🌳 Micro-Forest Canopies
+      </button>
+
+      <button
+        class="tab-btn"
+        id="tab-wetlands"
+        role="tab"
+        aria-selected="false"
+        aria-controls="pillar-wetlands"
+        onclick="switchPillar('wetlands', this)">
+        💧 Urban Wetlands & Bioswales
+      </button>
+
+      <button
+        class="tab-btn"
+        id="tab-facades"
+        role="tab"
+        aria-selected="false"
+        aria-controls="pillar-facades"
+        onclick="switchPillar('facades', this)">
+        🌿 Living Vertical Facades
+      </button>
+
+      <button
+        class="tab-btn"
+        id="tab-transit"
+        role="tab"
+        aria-selected="false"
+        aria-controls="pillar-transit"
+        onclick="switchPillar('transit', this)">
+        🚲 Sustainable Mobility
+      </button>
+
+    </div>
+
+    <!-- PILLAR 1 -->
+
+    <div
+      id="pillar-canopy"
+      class="pillar-content active"
+      role="tabpanel"
+      aria-labelledby="tab-canopy">
+
+      <div class="pillar-info">
+
+        <h3>Integrated Urban Micro-Forests</h3>
+
+        <p>
+          Planting a diverse range of suitable native trees and vegetation
+          in urban spaces can create valuable green areas. Thoughtful
+          planting can provide shade, support urban wildlife, improve
+          the experience of public spaces, and contribute to healthier
+          local environments.
+        </p>
+
+        <div class="pillar-metrics">
+
+          <div class="metric-box">
+            <span class="metric-val">Urban Shade</span>
+            <span class="metric-lbl">
+              Trees can provide shade in exposed public areas
+            </span>
+          </div>
+
+          <div class="metric-box">
+            <span class="metric-val">Habitat Support</span>
+            <span class="metric-lbl">
+              Native plants can support local biodiversity
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80"
+        alt="Green urban forest canopy"
+        class="pillar-img">
+
+    </div>
+
+    <!-- PILLAR 2 -->
+
+    <div
+      id="pillar-wetlands"
+      class="pillar-content"
+      role="tabpanel"
+      aria-labelledby="tab-wetlands">
+
+      <div class="pillar-info">
+
+        <h3>Urban Wetlands & Sponge Landscapes</h3>
+
+        <p>
+          Urban wetlands, rain gardens, bioswales, and permeable surfaces
+          can help manage rainwater. Depending on their design, soil,
+          vegetation, and maintenance, these systems may slow runoff,
+          support water infiltration, and help remove some pollutants.
+        </p>
+
+        <div class="pillar-metrics">
+
+          <div class="metric-box">
+            <span class="metric-val">Water Management</span>
+            <span class="metric-lbl">
+              Help slow and manage surface runoff
+            </span>
+          </div>
+
+          <div class="metric-box">
+            <span class="metric-val">Natural Filtration</span>
+            <span class="metric-lbl">
+              Vegetation and soil can retain some pollutants
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80"
+        alt="Natural wetland landscape"
+        class="pillar-img">
+
+    </div>
+
+    <!-- PILLAR 3 -->
+
+    <div
+      id="pillar-facades"
+      class="pillar-content"
+      role="tabpanel"
+      aria-labelledby="tab-facades">
+
+      <div class="pillar-info">
+
+        <h3>Living Walls & Green Building Design</h3>
+
+        <p>
+          Green walls and carefully designed building vegetation can
+          introduce plants into dense urban environments. Depending
+          on the building, climate, plant selection, and maintenance,
+          green facades may provide shade, contribute to thermal comfort,
+          and create additional habitat opportunities.
+        </p>
+
+        <div class="pillar-metrics">
+
+          <div class="metric-box">
+            <span class="metric-val">Building Shade</span>
+            <span class="metric-lbl">
+              Vegetation can shade selected exterior surfaces
+            </span>
+          </div>
+
+          <div class="metric-box">
+            <span class="metric-val">Urban Greening</span>
+            <span class="metric-lbl">
+              Plants can add greenery to dense built environments
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80"
+        alt="Green landscape and sustainable building environment"
+        class="pillar-img">
+
+    </div>
+
+    <!-- PILLAR 4 -->
+
+    <div
+      id="pillar-transit"
+      class="pillar-content"
+      role="tabpanel"
+      aria-labelledby="tab-transit">
+
+      <div class="pillar-info">
+
+        <h3>Active Mobility & Cleaner Public Transport</h3>
+
+        <p>
+          Safe walking routes, connected cycling networks, accessible
+          public transport, and cleaner vehicles can help make urban
+          mobility more sustainable. Good transport planning should
+          consider road safety, affordability, accessibility, and the
+          needs of people of different ages and abilities.
+        </p>
+
+        <div class="pillar-metrics">
+
+          <div class="metric-box">
+            <span class="metric-val">Active Mobility</span>
+            <span class="metric-lbl">
+              Support walking and cycling where practical
+            </span>
+          </div>
+
+          <div class="metric-box">
+            <span class="metric-val">Public Transport</span>
+            <span class="metric-lbl">
+              Improve access to safe and sustainable transport
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80"
+        alt="Urban city transport and buildings"
+        class="pillar-img">
+
+    </div>
+
+  </section>
+
+  <!-- SDG 11 POLICY MATRIX -->
+
+  <section class="section">
+
+    <div class="section-head">
+
+      <span class="kicker">
+        02 · Policy & Action Matrix
+      </span>
+
+      <h2>SDG 11 Urban Action Directives</h2>
+
+      <p class="desc">
+        Explore selected official SDG 11 targets and practical ways
+        cities can work towards them. Select a card to read more.
+      </p>
+
+    </div>
+
+    <div class="matrix-grid">
+
+      <!-- TARGET 11.1 -->
+
+      <button
+        class="matrix-card"
+        type="button"
+        aria-expanded="false"
+        onclick="toggleMatrix(this)">
+
+        <span class="matrix-icon">🏡</span>
+
+        <h4>SDG 11.1 · Adequate & Affordable Housing</h4>
+
+        <p>
+          Improve access to adequate, safe, and affordable housing
+          and basic services for everyone.
+        </p>
+
+        <div class="matrix-detail">
+          <strong>Official target:</strong>
+          By 2030, ensure access for all to adequate, safe, and
+          affordable housing and basic services, and upgrade slums.
+
+          <br><br>
+
+          <strong>Possible actions:</strong>
+          Support inclusive housing policies, improve essential
+          services, encourage climate-conscious building design,
+          and involve affected communities in planning.
+        </div>
+
+      </button>
+
+      <!-- TARGET 11.2 -->
+
+      <button
+        class="matrix-card"
+        type="button"
+        aria-expanded="false"
+        onclick="toggleMatrix(this)">
+
+        <span class="matrix-icon">🚌</span>
+
+        <h4>SDG 11.2 · Sustainable Transport</h4>
+
+        <p>
+          Improve access to safe, affordable, accessible, and
+          sustainable transport systems.
+        </p>
+
+        <div class="matrix-detail">
+          <strong>Official target:</strong>
+          By 2030, provide access to safe, affordable, accessible,
+          and sustainable transport systems for all, with improved
+          road safety and expanded public transport.
+
+          <br><br>
+
+          <strong>Possible actions:</strong>
+          Improve public transport connections, make walking and
+          cycling safer, improve road safety, and consider the
+          needs of women, children, older persons, and persons
+          with disabilities.
+        </div>
+
+      </button>
+
+      <!-- TARGET 11.7 -->
+
+      <button
+        class="matrix-card"
+        type="button"
+        aria-expanded="false"
+        onclick="toggleMatrix(this)">
+
+        <span class="matrix-icon">🏞️</span>
+
+        <h4>SDG 11.7 · Inclusive Green & Public Spaces</h4>
+
+        <p>
+          Improve universal access to safe, inclusive, and accessible
+          green and public spaces.
+        </p>
+
+        <div class="matrix-detail">
+          <strong>Official target:</strong>
+          By 2030, provide universal access to safe, inclusive,
+          and accessible green and public spaces, particularly
+          for women and children, older persons, and persons
+          with disabilities.
+
+          <br><br>
+
+          <strong>Possible actions:</strong>
+          Develop accessible parks, improve public-space safety,
+          provide inclusive recreation areas, and involve local
+          communities in the design and maintenance of green spaces.
+        </div>
+
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- CITY MONITORING FRAMEWORK -->
+
+  <section class="status-board">
+
+    <div class="section-head" style="margin-bottom: 0;">
+
+      <span class="kicker">
+        03 · City Monitoring Framework
+      </span>
+
+      <h2>EarthPulse Urban Sustainability Monitor</h2>
+
+      <p class="desc">
+        A framework showing the types of information that can help
+        evaluate a city's environmental and social conditions.
+      </p>
+
+    </div>
+
+    <div class="monitoring-notice">
+      <strong>Data transparency notice:</strong>
+      This is a monitoring framework, not a live monitoring system.
+      No city sensor, government database, air-quality API, or
+      community survey is currently connected to this page.
+      Values are therefore not displayed as measured results.
+    </div>
+
+    <div class="status-grid">
+
+      <div class="status-item">
+
+        <span class="status-title">
+          <span class="status-indicator"></span>
+          Air Quality
+        </span>
+
+        <div class="status-num">
+          Not Connected
+        </div>
+
+        <span class="status-tag">
+          PM2.5 / PM10 Monitoring
+        </span>
+
+        <p class="status-description">
+          Could use verified air-quality monitoring data
+          from a clearly identified city and date.
+        </p>
+
+      </div>
+
+      <div class="status-item">
+
+        <span class="status-title">
+          <span class="status-indicator"></span>
+          Urban Green Cover
+        </span>
+
+        <div class="status-num">
+          Not Connected
+        </div>
+
+        <span class="status-tag">
+          Tree & Green-Space Coverage
+        </span>
+
+        <p class="status-description">
+          Could use satellite imagery, land-cover datasets,
+          or an official urban green-space assessment.
+        </p>
+
+      </div>
+
+      <div class="status-item">
+
+        <span class="status-title">
+          <span class="status-indicator"></span>
+          Clean Energy
+        </span>
+
+        <div class="status-num">
+          Not Connected
+        </div>
+
+        <span class="status-tag">
+          Energy-Mix Information
+        </span>
+
+        <p class="status-description">
+          Could use verified electricity-generation and
+          energy-consumption statistics.
+        </p>
+
+      </div>
+
+      <div class="status-item">
+
+        <span class="status-title">
+          <span class="status-indicator"></span>
+          Public-Space Access
+        </span>
+
+        <div class="status-num">
+          Not Connected
+        </div>
+
+        <span class="status-tag">
+          Accessibility & Inclusion
+        </span>
+
+        <p class="status-description">
+          Could use mapped public spaces, accessibility
+          assessments, and community survey results.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="sources-box">
+
+      <h3>Recommended Official Data Sources</h3>
+
+      <p>
+        These sources can be used when real city-level monitoring
+        data is added in a future development stage.
+      </p>
+
+      <div class="source-links">
+
+        <a
+          href="https://sdgs.un.org/goals/goal11"
+          target="_blank"
+          rel="noopener noreferrer">
+          United Nations — Sustainable Development Goal 11
+        </a>
+
+        <a
+          href="https://unstats.un.org/sdgs/metadata/?Goal=11&Target="
+          target="_blank"
+          rel="noopener noreferrer">
+          UN Statistics Division — SDG 11 Indicators & Metadata
+        </a>
+
+        <a
+          href="https://sdg.gov.bd/meta-data"
+          target="_blank"
+          rel="noopener noreferrer">
+          Bangladesh SDG Tracker — Official SDG Indicator Metadata
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PAGE NAVIGATION -->
+
+  <section class="section">
+
+    <div class="btn-row" style="justify-content: space-between;">
+
+      <a class="btn secondary" href="circular-innovation.html">
+        ← 2. Circular Studio
+      </a>
+
+      <a class="btn" href="city.html">
+        1. Waste Lab (Hub) →
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-brand">
+    Earth<span>Pulse</span>
+  </div>
+
+  <p class="footer-sub">
+    Small Actions. Big Changes.
+  </p>
+
+  <div class="footer-nav">
+
+    <a href="index.html">Home</a>
+    ·
+    <a href="explore.html">Explore</a>
+    ·
+    <a href="founder.html">Meet Founder</a>
+
+  </div>
+
+  <p class="footer-sub">
+    Created by Ariyan Tausif · SDG 11 Sustainable Cities
+  </p>
+
+</footer>
+
+<script>
+"use strict";
+
+/* INTERACTIVE PILLAR TABS */
+
+function switchPillar(pillarId, btnEl) {
+
+  const contents = document.querySelectorAll(".pillar-content");
+  const buttons = document.querySelectorAll(".tab-btn");
+
+  contents.forEach(function(element) {
+    element.classList.remove("active");
+  });
+
+  buttons.forEach(function(button) {
+    button.classList.remove("active");
+    button.setAttribute("aria-selected", "false");
+  });
+
+  const selectedPanel = document.getElementById("pillar-" + pillarId);
+
+  if (!selectedPanel || !btnEl) return;
+
+  selectedPanel.classList.add("active");
+  btnEl.classList.add("active");
+  btnEl.setAttribute("aria-selected", "true");
+}
+
+/* INTERACTIVE POLICY MATRIX */
+
+function toggleMatrix(cardEl) {
+
+  const cards = document.querySelectorAll(".matrix-card");
+  const wasActive = cardEl.classList.contains("active");
+
+  cards.forEach(function(card) {
+    card.classList.remove("active");
+    card.setAttribute("aria-expanded", "false");
+  });
+
+  if (!wasActive) {
+    cardEl.classList.add("active");
+    cardEl.setAttribute("aria-expanded", "true");
+  }
+
+}
+</script>
+
+</body>
+</html>

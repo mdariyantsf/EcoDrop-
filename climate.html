@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Action | EcoDrop</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#F4FBF8;color:#18342C}
+header{background:#fff;padding:12px;position:sticky;top:0;z-index:100;border-bottom:1px solid #dfeee7}
+.top{display:flex;justify-content:flex-end;gap:12px;padding-bottom:10px}
+.top a{text-decoration:none;color:#0F7A53;font-weight:bold}
+.tabs{display:flex;gap:10px;overflow-x:auto}
+.tab{padding:10px 16px;border-radius:22px;background:#E8F6EF;color:#0F7A53;text-decoration:none;font-weight:bold;white-space:nowrap}
+.active{background:#0F7A53;color:#fff}
+
+.hero{
+text-align:center;
+padding:55px 22px;
+background:
+linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.90)),
+url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=85");
+background-size:cover;
+background-position:center;
+}
+
+.badge{display:inline-block;background:#DDF5E9;color:#0F7A53;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:bold}
+.hero h1{font-size:42px;margin:18px 0 12px}
+.hero p{font-size:19px;line-height:1.8;max-width:760px;margin:auto;color:#3F5F54}
+
+.container{width:min(1120px,92%);margin:auto;padding-bottom:40px}
+h2{font-size:30px;margin:36px 0 22px;color:#0C6545}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.content{padding:18px}
+.content h3{font-size:22px;margin-bottom:10px}
+.content p{font-size:16px;line-height:1.7;color:#48675B}
+
+.snapshot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.stat{background:#fff;border-left:6px solid #19A96C;border-radius:18px;padding:18px;box-shadow:0 6px 16px rgba(0,0,0,.05)}
+
+details{background:#fff;border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 5px 12px rgba(0,0,0,.05)}
+summary{font-size:18px;font-weight:bold;cursor:pointer}
+details p{margin-top:12px;line-height:1.7;color:#4C6B5F}
+
+.check{display:flex;align-items:center;gap:16px;background:#fff;padding:18px;margin:12px 0;border-radius:16px;box-shadow:0 5px 12px rgba(0,0,0,.05)}
+.check input{width:26px;height:26px;accent-color:#16A34A}
+
+.ownerTip{display:none;background:#FEF3C7;color:#92400E;padding:10px;border-radius:12px;margin-top:12px;font-size:13px}
+
+.owner-edit{cursor:pointer}
+.owner-edit:hover{outline:3px dashed #19A96C;outline-offset:-3px}
+
+@media(max-width:600px){
+.hero h1{font-size:34px}
+.hero p{font-size:16px}
+h2{font-size:25px}
+.top{justify-content:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<a href="index.html">🏠 Home</a>
+<a href="explore.html">🌍 Explore</a>
+<a href="founder.html">👤 Founder</a>
+</div>
+
+<div class="tabs">
+<a class="tab active" href="climate.html">Knowledge</a>
+<a class="tab" href="ai.html">AI Lab</a>
+<a class="tab" href="map.html">Map</a>
+<a class="tab" href="calculator.html">Calculator</a>
+<a class="tab" href="simulator.html">Simulator</a>
+<a class="tab" href="game.html">Game</a>
+<a class="tab" href="business.html">Business</a>
+</div>
+</header>
+
+<section class="hero" id="heroImage">
+<div class="badge">United Nations SDG 13</div>
+<h1>Climate Action</h1>
+<p>Understand climate change, heatwaves, floods and practical solutions through science and interactive technology.</p>
+<div class="ownerTip" id="heroTip">Owner Mode: Tap banner to change Hero Image</div>
+</section>
+
+<div class="container">
+
+<h2>🌍 Climate Quick Facts</h2>
+
+<div class="grid">
+
+<div class="card">
+<img id="img1"
+src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=900&q=85"
+alt="Climate change and environmental pollution">
+<div class="content">
+<h3>Climate Change</h3>
+<p>Long-term warming driven mainly by greenhouse gas emissions.</p>
+<div class="ownerTip" id="tip1">Tap image to replace</div>
+</div>
+</div>
+
+<div class="card">
+<img id="img2"
+src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=85"
+alt="Hot and dry landscape representing extreme heat">
+<div class="content">
+<h3>Extreme Heat</h3>
+<p>Heatwaves are becoming more frequent across many countries.</p>
+<div class="ownerTip" id="tip2">Tap image to replace</div>
+</div>
+</div>
+
+<div class="card">
+<img id="img3"
+src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=900&q=85"
+alt="Heavy water flow and rainfall">
+<div class="content">
+<h3>Heavy Rainfall</h3>
+<p>Warmer air stores more moisture, increasing intense rainfall events.</p>
+<div class="ownerTip" id="tip3">Tap image to replace</div>
+</div>
+</div>
+
+<div class="card">
+<img id="img4"
+src="https://images.unsplash.com/photo-1547683905-f686c9939dfe?auto=format&fit=crop&w=1200&q=85"
+alt="Flooded urban area"
+onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504817343863-5092a923803e?auto=format&fit=crop&w=1200&q=85';">
+<div class="content">
+<h3>Flood Risk</h3>
+<p>Floods threaten homes, agriculture, drinking water and public health.</p>
+<div class="ownerTip" id="tip4">Tap image to replace</div>
+</div>
+</div>
+
+</div>
+
+<!-- ===== PART 2 এখান থেকে শুরু হবে ===== -->
+
+<h2>📊 Global Climate Snapshot</h2>
+
+<div class="snapshot">
+  <div class="stat">
+    <b>2024 Climate Record</b>
+    <p>Among the warmest years ever observed globally.</p>
+  </div>
+
+  <div class="stat">
+    <b>Forests</b>
+    <p>Forests absorb carbon dioxide and stabilize Earth's climate.</p>
+  </div>
+
+  <div class="stat">
+    <b>Heatwaves</b>
+    <p>Extreme heat continues increasing across many regions.</p>
+  </div>
+
+  <div class="stat">
+    <b>Flooding</b>
+    <p>Heavy rainfall is increasing flood risk in vulnerable cities.</p>
+  </div>
+</div>
+
+<h2>❓ 10 Key Questions</h2>
+
+<details><summary>1. What is Climate Change?</summary><p>Long-term changes in Earth's climate mainly driven by greenhouse gas emissions.</p></details>
+<details><summary>2. Why are global temperatures rising?</summary><p>Greenhouse gases trap heat inside the atmosphere.</p></details>
+<details><summary>3. What causes heatwaves?</summary><p>Persistent high-pressure systems combined with global warming.</p></details>
+<details><summary>4. Why does heavy rainfall increase?</summary><p>Warmer air stores more water vapour, producing stronger storms.</p></details>
+<details><summary>5. How do floods affect communities?</summary><p>They damage homes, agriculture and drinking water systems.</p></details>
+<details><summary>6. What is the greenhouse effect?</summary><p>Natural greenhouse gases retain heat, but human activity has intensified this process.</p></details>
+<details><summary>7. Why are forests important?</summary><p>Forests remove carbon dioxide, cool the planet and protect biodiversity.</p></details>
+<details><summary>8. What is a carbon footprint?</summary><p>The total greenhouse gas emissions produced by our activities.</p></details>
+<details><summary>9. How can renewable energy help?</summary><p>It reduces dependence on fossil fuels and lowers emissions.</p></details>
+<details><summary>10. What can students do to fight climate change?</summary><p>Save energy, reduce waste, plant trees and inspire local climate action.</p></details>
+
+<h2>✅ Climate Action Checklist</h2>
+
+<div class="check"><input type="checkbox"><label>Save Electricity</label></div>
+<div class="check"><input type="checkbox"><label>Plant Trees</label></div>
+<div class="check"><input type="checkbox"><label>Reduce Plastic Use</label></div>
+<div class="check"><input type="checkbox"><label>Use Public Transport</label></div>
+<div class="check"><input type="checkbox"><label>Recycle Electronics</label></div>
+<div class="check"><input type="checkbox"><label>Protect Wetlands</label></div>
+
+</div>
+
+<script>
+const ownerMode = localStorage.getItem("ownerMode") === "true";
+
+if(ownerMode){
+
+    document.querySelectorAll(".ownerTip").forEach(x=>{
+        x.style.display="block";
+    });
+
+    const picker = document.createElement("input");
+    picker.type = "file";
+    picker.accept = "image/*";
+    picker.style.display = "none";
+    document.body.appendChild(picker);
+
+    /*
+      Resize uploaded images before saving.
+      This helps prevent localStorage from becoming too large.
+    */
+    function compressImage(file){
+
+        return new Promise((resolve,reject)=>{
+
+            const reader = new FileReader();
+
+            reader.onload = function(event){
+
+                const image = new Image();
+
+                image.onload = function(){
+
+                    const canvas = document.createElement("canvas");
+
+                    const maxWidth = 1400;
+                    const scale = Math.min(1,maxWidth/image.width);
+
+                    canvas.width = Math.round(image.width*scale);
+                    canvas.height = Math.round(image.height*scale);
+
+                    const context = canvas.getContext("2d");
+
+                    context.drawImage(
+                        image,
+                        0,
+                        0,
+                        canvas.width,
+                        canvas.height
+                    );
+
+                    resolve(canvas.toDataURL("image/jpeg",0.82));
+                };
+
+                image.onerror = reject;
+                image.src = event.target.result;
+            };
+
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+
+        });
+
+    }
+
+    function editable(id,key,isHero=false){
+
+        const el = document.getElementById(id);
+
+        const saved = localStorage.getItem(key);
+
+        if(saved){
+            if(isHero){
+                el.style.background =
+                `linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.90)),url("${saved}") center/cover`;
+            }else{
+                el.src = saved;
+            }
+        }
+
+        el.classList.add("owner-edit");
+
+        el.addEventListener("click",()=>{
+
+            picker.value = "";
+
+            picker.onchange = async function(event){
+
+                const file = event.target.files[0];
+
+                if(!file) return;
+
+                if(!file.type.startsWith("image/")){
+                    alert("Please select a valid image.");
+                    return;
+                }
+
+                try{
+
+                    const imageData = await compressImage(file);
+
+                    try{
+                        localStorage.setItem(key,imageData);
+                    }catch(storageError){
+                        alert("The image is too large to save in this browser. Please choose a smaller image.");
+                        return;
+                    }
+
+                    if(isHero){
+                        el.style.background =
+                        `linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.90)),url("${imageData}") center/cover`;
+                    }else{
+                        el.src = imageData;
+                    }
+
+                }catch(error){
+
+                    alert("Unable to load this image. Please try another image.");
+
+                }
+
+            };
+
+            picker.click();
+
+        });
+
+    }
+
+    editable("heroImage","climateHero",true);
+    editable("img1","climate1");
+    editable("img2","climate2");
+    editable("img3","climate3");
+    editable("img4","climate4");
+
+}
+</script>
+
+</body>
+</html>

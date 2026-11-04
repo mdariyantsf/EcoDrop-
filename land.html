@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e8f5e9">
+<title>EarthPulse | EcoDrop</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#e8f5e9;color:#16342B}
+header{background:#fff;padding:12px;position:sticky;top:0;z-index:999;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.top{display:flex;justify-content:flex-end;gap:12px;padding-bottom:10px;flex-wrap:wrap}
+.top a{text-decoration:none;color:#166534;font-weight:bold}
+.tabs{display:flex;gap:8px;overflow:auto}
+.tabs a{padding:10px 14px;border-radius:18px;background:#DCFCE7;text-decoration:none;color:#166534;font-weight:bold;white-space:nowrap}
+.active{background:#166534!important;color:#fff!important}
+.hero{padding:70px 20px;text-align:center;background:linear-gradient(180deg,#14532D,#166534,#4ADE80);color:#fff}
+.hero h1{font-size:38px;margin:12px 0}
+.hero p{font-size:18px;max-width:720px;margin:auto;line-height:1.6}
+.hero img{width:100%;border-radius:22px;margin-top:22px}
+.wrap{max-width:960px;margin:auto;padding:18px}
+.card{background:#fff;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.tag{display:inline-block;background:#DCFCE7;color:#166534;padding:6px 12px;border-radius:30px;font-size:13px;font-weight:bold;margin-bottom:10px}
+h2{font-size:28px;color:#14532D;margin-bottom:12px}
+p{font-size:17px;line-height:1.7}
+.quote{margin-top:18px;background:#F0FDF4;border-left:5px solid #16A34A;padding:18px;border-radius:14px;font-style:italic}
+/* Adds the missing layout for the four existing FMI items. */
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.metric{min-width:0;background:#F0FDF4;border:1px solid #DCFCE7;border-radius:16px;padding:14px}
+.metric h3{color:#14532D;margin:6px 0}
+.metric p{font-size:15px}
+img{max-width:100%;height:auto}
+button,select{font:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #4ADE80;outline-offset:3px}
+@media(max-width:600px){
+.top{justify-content:center}
+.hero{padding:52px 16px}
+.hero h1{font-size:30px}
+.hero p{font-size:16px}
+.wrap{padding:10px}
+.card{padding:18px;margin:14px 0}
+h2{font-size:24px}
+p{font-size:16px}
+.metrics{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<a href="index.html">🏠 Home</a>
+<a href="explore.html">🌍 Explore</a>
+<a href="founder.html">👤 Founder</a>
+</div>
+<div class="tabs" aria-label="SDG 15 project navigation">
+<a class="active" href="earthpulse.html" aria-current="page">EarthPulse</a>
+<a href="wilddna.html">WildDNA</a>
+<a href="regenesis.html">ReGenesis</a>
+<a href="legacyforest.html">Legacy</a>
+</div>
+</header>
+
+<section class="hero">
+<div>EARTHPULSE • SDG 15</div>
+<h1>The Forest Has a Memory</h1>
+<p>Forests are not collections of trees—they are living networks where roots, soil, wildlife and climate are connected through one shared ecosystem.</p>
+<img src="images/earthpulse-hero.jpg" alt="Forest landscape representing the EarthPulse project" loading="lazy">
+</section>
+
+<div class="wrap">
+<div class="card">
+<div class="tag">LIVING ECOSYSTEM</div>
+<h2>What If a Forest Could Remember?</h2>
+<p>EarthPulse uses the idea of a living forest memory as a way to explain ecological connections. Forests store carbon in trees, other vegetation and soils; roots interact with soil organisms; and different species contribute to ecosystem functions and resilience.</p>
+<div class="quote">“A forest remembers every season, every rainfall and every life it protects.”</div>
+</div>
+
+<div class="card">
+<div class="tag">FOREST MEMORY INDEX</div>
+<h2>The Living Pulse of a Forest</h2>
+<p>EarthPulse introduces the Forest Memory Index (FMI)—a conceptual educational framework developed for this project. It represents four interconnected elements of forest ecosystems. It is not a validated scientific index or a measured score.</p>
+<img src="images/forest-memory.jpg" style="width:100%;border-radius:20px;margin:18px 0" alt="Forest ecosystem" loading="lazy">
+<div class="metrics">
+<div class="metric">
+<img src="images/fmi-canopy.jpg" style="width:100%;border-radius:12px;margin-bottom:10px" alt="Forest canopy" loading="lazy>
+<div>🌳</div><h3>Canopy</h3><p>Influences local climate, provides shade and creates habitat for many species.</p>
+</div>
+<div class="metric">
+<img src="images/fmi-wildlife.jpg" style="width:100%;border-radius:12px;margin-bottom:10px" alt="Wildlife in a forest" loading="lazy>
+<div>🦉</div><h3>Wildlife</h3><p>Species interact with one another and help maintain biodiversity and ecosystem processes.</p>
+</div>
+<div class="metric">
+<img src="images/fmi-soil.jpg" style="width:100%;border-radius:12px;margin-bottom:10px" alt="Forest soil and fungi" loading="lazy>
+<div>🍄</div><h3>Soil Life</h3><p>Microorganisms, fungi and soil animals contribute to nutrient cycling and soil structure.</p>
+</div>
+<div class="metric">
+<img src="images/fmi-regeneration.jpg" style="width:100%;border-radius:12px;margin-bottom:10px" alt="Young plants regenerating in a forest" loading="lazy>
+<div>🌱</div><h3>Regeneration</h3><p>Natural regrowth and successful restoration help forests recover over time.</p>
+</div>
+</div>
+<div class="quote">“The strongest forests are remembered not by one tree, but by every life connected beneath the soil.”</div>
+</div>
+
+<div class="card">
+<div class="tag">ROOT NETWORK</div>
+<h2>The Hidden Language Beneath the Forest</h2>
+<img src="images/root-network.jpg" style="width:100%;border-radius:20px;margin:18px 0" alt="Tree roots and forest soil" loading="lazy">
+<p>Beneath a forest lies a complex world of roots, fungi, microorganisms and other soil life. These organisms interact in many ways, including through nutrient cycling and relationships between plants and fungi. EarthPulse uses the idea of a hidden network to help explain these ecological connections.</p>
+</div>
+
+<div class="card">
+<div class="tag">WHISPER OF THE FOREST</div>
+<h2>Listen to the Living Forest</h2>
+<p>Choose a forest ecosystem to receive a short educational forest whisper based on general ecological knowledge. These descriptions are educational summaries, not live measurements or scientific assessments of a particular forest.</p>
+<label for="forestType">Forest Ecosystem</label>
+<select id="forestType" style="width:100%;padding:14px;border-radius:12px;border:1px solid #D1D5DB;margin:14px 0">
+<option>Tropical Rainforest</option><option>Mangrove Forest</option><option>Temperate Forest</option><option>Pine Forest</option><option>Bamboo Forest</option>
+</select>
+<button id="whisperBtn" type="button" style="width:100%;background:#166534;color:#fff;padding:15px;border:none;border-radius:14px;font-size:17px;font-weight:bold">🌿 Hear the Forest</button>
+<div id="forestWhisper" role="status" aria-live="polite" style="margin-top:18px;background:#F0FDF4;border-radius:16px;padding:18px;border-left:5px solid #16A34A">The forest is waiting to speak...</div>
+</div>
+
+<div class="card">
+<div class="tag">ANCIENT TREE MEMORY</div>
+<h2>Every Ring Records a Story</h2>
+<img src="images/ancient-tree.jpg" style="width:100%;border-radius:20px;margin:18px 0" alt="An old tree trunk" loading="lazy">
+<p>A tree's growth rings can preserve evidence of past growing conditions. Their patterns may reflect factors such as age, rainfall and temperature, but interpretation depends on the tree species, location and other environmental influences. EarthPulse uses this as a metaphor for environmental memory.</p>
+<div class="quote">“A forest remembers through roots, soil and time.”</div>
+</div>
+
+<div class="card">
+<div class="tag">FOREST LEGACY</div>
+<h2>What Will This Forest Become?</h2>
+<p>Every generation influences the future of forests. Protecting existing habitats, restoring degraded areas with suitable native species and supporting biodiversity can help leave healthier ecosystems for future generations.</p>
+<img src="images/forest-legacy.jpg" style="width:100%;border-radius:20px;margin:18px 0" alt="A thriving forest landscape" loading="lazy">
+<div class="quote">“The greatest inheritance is not land itself, but a living forest that continues to protect life.”</div>
+</div>
+
+<div class="card">
+<div class="tag">EARTHPULSE PROMISE</div>
+<h2>From Living Memory to Living Action</h2>
+<p>EarthPulse aims to turn awareness of forests into informed action. Protecting habitats, reducing pressure on ecosystems and supporting evidence-based restoration can contribute to the long-term health of life on land.</p>
+<img src="images/forest-future.jpg" style="width:100%;border-radius:20px;margin:18px 0" alt="A forest landscape representing future restoration" loading="lazy">
+</div>
+
+<div class="card">
+<div class="tag">NEXT CHAPTER</div>
+<h2>Enter WildDNA</h2>
+<p>Discover how every species has its own ecological role and contributes to the wider web of life through the WildDNA experience.</p>
+<a href="wilddna.html" style="display:block;text-align:center;margin-top:20px;background:#166534;color:#fff;text-decoration:none;padding:16px;border-radius:18px;font-weight:bold;font-size:18px">Enter WildDNA →</a>
+</div>
+</div>
+
+<script>
+/* Curated local educational text: no exposed API key or external AI request. */
+const forestWhispers = {
+"Tropical Rainforest":"A tropical rainforest holds many layers of life. Its canopy provides habitat, while roots, fungi and soil organisms help cycle nutrients. High biodiversity creates a web of ecological relationships, and protecting connected habitat helps support resilience.",
+"Mangrove Forest":"Mangrove forests grow along sheltered tropical and subtropical coasts. Their roots provide habitat for aquatic and terrestrial species, trap sediments and help reduce some wave energy. Healthy mangroves depend on suitable tidal flows, water conditions and connected coastal ecosystems.",
+"Temperate Forest":"Temperate forests change with the seasons. Trees, shrubs, fungi, insects, birds and mammals form connected communities. Leaf litter returns nutrients to the soil, while diverse habitats support food webs and help the ecosystem respond to environmental change.",
+"Pine Forest":"Pine forests are shaped by their climate, soils and the species that live among the trees. Needles, roots and soil organisms contribute to nutrient cycling, while birds, insects and mammals use the habitat. Healthy management depends on local biodiversity and natural conditions.",
+"Bamboo Forest":"Bamboo-dominated forests and woodlands can provide food and shelter for many organisms. Their ecological value depends on the species present and the surrounding habitat. Protecting soil, water and connected native vegetation helps maintain the wider ecosystem."
+};
+const whisperButton=document.getElementById("whisperBtn");
+const whisperOutput=document.getElementById("forestWhisper");
+const forestSelect=document.getElementById("forestType");
+whisperButton.addEventListener("click",function(){
+ const message=forestWhispers[forestSelect.value];
+ whisperOutput.textContent=message || "Please select a forest ecosystem.";
+});
+</script>
+
+<footer style="text-align:center;padding:22px 16px;color:#166534;font-size:14px">Created by Ariyan Tausif • EcoDrop • SDG 15</footer>
+</body>
+</html>

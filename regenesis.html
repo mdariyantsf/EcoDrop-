@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173d2b">
+<title>ReGenesis | Forest Rebirth — EcoDrop</title>
+
+<style>
+:root {
+  --forest: #173d2b;
+  --deep: #0b2118;
+  --leaf: #b9dc94;
+  --light: #f4f7ef;
+  --text: #24372b;
+  --muted: #607363;
+  --border: #dce6d7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 25px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rg-shell {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+/* BRAND HEADER */
+.rg-top {
+  background: var(--deep);
+  color: white;
+  padding: 17px 0;
+}
+
+.rg-brand {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.rg-brand span {
+  color: var(--leaf);
+}
+
+.rg-tagline {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d4e5d1;
+  margin-top: 2px;
+}
+
+/* REQUIRED THREE MAIN OPTIONS */
+.rg-main-nav {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.rg-main-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 12px 0;
+}
+
+.rg-main-link {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 9px 5px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rg-main-link:hover,
+.rg-main-link:focus-visible {
+  background: #e9f2e2;
+  outline: 2px solid #86a977;
+}
+
+/* SDG 15 NAVIGATION */
+.rg-page-nav {
+  background: #e9f0e4;
+  border-bottom: 1px solid #d5e2ce;
+}
+
+.rg-page-nav-inner {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 11px 0;
+  scrollbar-width: thin;
+}
+
+.rg-page-link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid #c9d9c0;
+  background: white;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.rg-page-link.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: white;
+}
+
+/* HERO */
+.rg-hero {
+  min-height: 475px;
+  display: flex;
+  align-items: center;
+  padding: 65px 0;
+  color: white;
+  background:
+    linear-gradient(90deg,
+      rgba(7,29,19,.94),
+      rgba(13,46,29,.80),
+      rgba(20,57,34,.50)),
+    url("images/regenesis-hero.jpg") center/cover no-repeat,
+    linear-gradient(145deg, #102e20, #577b4b);
+}
+
+.rg-hero-content {
+  max-width: 780px;
+}
+
+.rg-eyebrow {
+  display: inline-block;
+  color: #d3e9b5;
+  border: 1px solid rgba(215,239,192,.45);
+  border-radius: 999px;
+  padding: 7px 13px;
+  margin-bottom: 22px;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  font-weight: 800;
+}
+
+.rg-hero h1 {
+  font-size: clamp(39px, 7vw, 76px);
+  line-height: 1.07;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
+}
+
+.rg-hero h1 span {
+  color: var(--leaf);
+}
+
+.rg-hero p {
+  max-width: 640px;
+  font-size: 16px;
+  color: #e4ede1;
+  margin-bottom: 28px;
+}
+
+.rg-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rg-btn {
+  min-height: 48px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 21px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform .2s ease;
+}
+
+.rg-btn:hover {
+  transform: translateY(-2px);
+}
+
+.rg-btn-primary {
+  background: #c6e4a6;
+  color: #163a25;
+}
+
+.rg-btn-secondary {
+  color: white;
+  border-color: rgba(255,255,255,.45);
+  background: rgba(255,255,255,.08);
+}
+
+/* GENERAL SECTIONS */
+.rg-section {
+  padding: 66px 0;
+}
+
+.rg-section-white {
+  background: white;
+}
+
+.rg-heading {
+  max-width: 760px;
+  margin-bottom: 30px;
+}
+
+.rg-kicker {
+  color: #527d42;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 11px;
+}
+
+.rg-heading h2 {
+  color: var(--forest);
+  font-size: clamp(29px, 4.5vw, 44px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.rg-heading p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* INTRODUCTION */
+.rg-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.rg-intro-copy {
+  padding: 12px 0;
+}
+
+.rg-intro-copy p {
+  margin-bottom: 15px;
+  color: #536756;
+  font-size: 15px;
+}
+
+.rg-principle {
+  margin-top: 20px;
+  padding: 19px;
+  background: #edf4e7;
+  border-left: 4px solid #729957;
+  border-radius: 0 13px 13px 0;
+  color: #405c43;
+  font-size: 14px;
+}
+
+.rg-principle strong {
+  color: #234a30;
+}
+
+/* FOREST ILLUSTRATION — NO IMAGE REQUIRED */
+.rg-image-panel {
+  min-height: 380px;
+  padding: 23px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 24px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 78% 17%,
+      rgba(199,220,139,.8), transparent 29%),
+    radial-gradient(ellipse at 12% 20%,
+      rgba(116,157,91,.7), transparent 33%),
+    linear-gradient(160deg,
+      #9b8059 0%,
+      #617a4d 38%,
+      #2c5739 70%,
+      #143b29 100%);
+  box-shadow: 0 14px 38px rgba(18,54,34,.10);
+}
+
+.rg-image-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rg-image-labels span {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(8,33,21,.65);
+  border: 1px solid rgba(255,255,255,.22);
+}
+
+.rg-forest-art {
+  min-height: 135px;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 5px;
+  font-size: clamp(48px, 9vw, 85px);
+  line-height: 1.2;
+  text-shadow: 0 7px 12px rgba(0,0,0,.22);
+}
+
+.rg-forest-art span:nth-child(even) {
+  font-size: .72em;
+}
+
+.rg-image-caption {
+  padding: 19px;
+  background: rgba(8,33,21,.86);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 16px;
+}
+
+.rg-image-caption small {
+  display: block;
+  color: #cce9a9;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.rg-image-caption h3 {
+  font-size: clamp(20px, 3vw, 27px);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.rg-image-caption p {
+  color: #e0eade;
+  font-size: 13px;
+}
+
+/* THREE CORE PRINCIPLES */
+.rg-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.rg-principle-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 7px 24px rgba(20,50,28,.045);
+}
+
+.rg-principle-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #e9f2e1;
+  font-size: 27px;
+  margin-bottom: 17px;
+}
+
+.rg-principle-card h3 {
+  color: var(--forest);
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+
+.rg-principle-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* NEXT PAGE */
+.rg-next-section {
+  background: var(--forest);
+  color: white;
+  padding: 50px 0;
+}
+
+.rg-next-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.rg-next-inner h2 {
+  font-size: clamp(25px, 4vw, 36px);
+  margin-bottom: 8px;
+}
+
+.rg-next-inner p {
+  max-width: 650px;
+  color: #d6e5d4;
+  font-size: 14px;
+}
+
+.rg-next-link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 13px 20px;
+  background: #c6e4a6;
+  color: #153823;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.rg-footer {
+  background: var(--deep);
+  color: #cfdfce;
+  text-align: center;
+  padding: 23px 12px;
+  font-size: 12px;
+}
+
+.rg-footer strong {
+  color: var(--leaf);
+}
+
+@media (max-width: 760px) {
+  .rg-intro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rg-principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rg-hero {
+    min-height: 440px;
+    padding: 52px 0;
+  }
+
+  .rg-hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .rg-image-panel {
+    min-height: 340px;
+  }
+
+  .rg-next-inner {
+    align-items: flex-start;
+  }
+
+  .rg-next-link {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="rg-app">
+
+  <!-- BRAND HEADER -->
+  <header class="rg-top">
+    <div class="rg-shell">
+      <div class="rg-brand">RE<span>GENESIS</span></div>
+      <div class="rg-tagline">
+        THE SCIENCE &amp; ART OF FOREST REBIRTH
+      </div>
+    </div>
+  </header>
+
+  <!-- REQUIRED TOP THREE OPTIONS -->
+  <nav class="rg-main-nav" aria-label="Main navigation">
+    <div class="rg-shell rg-main-nav-inner">
+      <a class="rg-main-link" href="index.html">⌂ Home</a>
+      <a class="rg-main-link" href="explore.html">◎ Explore</a>
+      <a class="rg-main-link" href="founder.html">♧ Meet the Founder</a>
+    </div>
+  </nav>
+
+  <!-- SDG 15 PAGE NAVIGATION -->
+  <nav class="rg-page-nav" aria-label="SDG 15 pages">
+    <div class="rg-shell rg-page-nav-inner">
+      <a class="rg-page-link" href="land.html">EarthPulse</a>
+      <a class="rg-page-link" href="wilddna.html">WildDNA</a>
+      <a class="rg-page-link active"
+         href="regenesis.html"
+         aria-current="page">ReGenesis</a>
+      <a class="rg-page-link" href="legacyforest.html">Legacy Forest</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="rg-hero">
+      <div class="rg-shell rg-hero-content">
+        <div class="rg-eyebrow">SDG 15 · LIFE ON LAND</div>
+
+        <h1>
+          Give Nature<br>
+          A <span>Second Beginning.</span>
+        </h1>
+
+        <p>
+          ReGenesis explores how damaged landscapes can begin to recover
+          through ecological restoration, native vegetation, healthier
+          soil, connected habitats and responsible community action.
+        </p>
+
+        <div class="rg-button-row">
+          <a class="rg-btn rg-btn-primary" href="#rg-recovery">
+            Explore Forest Recovery ↓
+          </a>
+
+          <a class="rg-btn rg-btn-secondary" href="#rg-principles">
+            Discover the Principles
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="rg-section rg-section-white"
+             id="rg-recovery">
+      <div class="rg-shell">
+
+        <div class="rg-heading">
+          <div class="rg-kicker">THE REGENESIS MISSION</div>
+          <h2>A Forest Is More Than Trees.</h2>
+          <p>
+            A healthy forest is a living network of plants, animals,
+            fungi, soil organisms, water and people. Restoring a forest
+            means helping these connections recover—not simply planting
+            as many trees as possible.
+          </p>
+        </div>
+
+        <div class="rg-intro-grid">
+
+          <div class="rg-intro-copy">
+            <p>
+              Deforestation, habitat fragmentation, soil degradation
+              and changing environmental conditions can weaken entire
+              ecosystems. Recovery depends on the type of damage and
+              the conditions of the local landscape.
+            </p>
+
+            <p>
+              ReGenesis introduces a nature-centred approach:
+              understand the site, protect what remains, support
+              natural regeneration and choose restoration methods
+              suited to local ecological conditions.
+            </p>
+
+            <p>
+              The aim is not to promise instant recovery. It is to
+              understand how careful, evidence-informed action can
+              support a healthier and more resilient landscape over time.
+            </p>
+
+            <div class="rg-principle">
+              <strong>ReGenesis principle:</strong>
+              Forest restoration is not one universal recipe. The right
+              approach depends on native species, soil, water, climate,
+              previous land use and nearby communities.
+            </div>
+          </div>
+
+          <!-- SELF-CONTAINED FOREST VISUAL -->
+          <div class="rg-image-panel">
+
+            <div class="rg-image-labels">
+              <span>FOREST REBIRTH</span>
+              <span>A LIVING ECOSYSTEM</span>
+            </div>
+
+            <div class="rg-forest-art"
+                 role="img"
+                 aria-label="Illustration of a recovering forest">
+              <span>🌳</span>
+              <span>🌲</span>
+              <span>🌳</span>
+              <span>🌱</span>
+            </div>
+
+            <div class="rg-image-caption">
+              <small>FROM RECOVERY TO RESILIENCE</small>
+              <h3>
+                From Damaged Ground to a Living, Connected Landscape.
+              </h3>
+              <p>
+                Protect the soil. Support native vegetation. Rebuild
+                habitats. Give natural regeneration a chance.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESTORATION PRINCIPLES -->
+    <section class="rg-section" id="rg-principles">
+      <div class="rg-shell">
+
+        <div class="rg-heading">
+          <div class="rg-kicker">THREE CORE PRINCIPLES</div>
+          <h2>Restoration Begins With Understanding.</h2>
+          <p>
+            Effective restoration starts by identifying what the
+            ecosystem needs. These principles introduce the foundation
+            for the recovery tools in the following parts of ReGenesis.
+          </p>
+        </div>
+
+        <div class="rg-principles-grid">
+
+          <article class="rg-principle-card">
+            <div class="rg-principle-icon" aria-hidden="true">🌱</div>
+            <h3>Let Nature Regenerate</h3>
+            <p>
+              Where conditions allow, protect naturally regenerating
+              native plants and existing habitats. Additional planting
+              should respond to the site's actual needs.
+            </p>
+          </article>
+
+          <article class="rg-principle-card">
+            <div class="rg-principle-icon" aria-hidden="true">🪴</div>
+            <h3>Restore Living Soil</h3>
+            <p>
+              Soil structure, organic matter, moisture and soil
+              organisms help support plant growth. Preventing erosion
+              and protecting soil are important parts of recovery.
+            </p>
+          </article>
+
+          <article class="rg-principle-card">
+            <div class="rg-principle-icon" aria-hidden="true">🦋</div>
+            <h3>Reconnect Habitats</h3>
+            <p>
+              Native vegetation and habitat connections can help
+              wildlife move, find resources and interact with other
+              parts of the ecosystem.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2 WILL BE INSERTED HERE -->
+
+    <!-- NEXT PAGE ONLY -->
+    <section class="rg-next-section">
+      <div class="rg-shell rg-next-inner">
+        <div>
+          <h2>Continue the Forest Journey.</h2>
+          <p>
+            Explore Legacy Forest to consider how today's conservation
+            choices could shape landscapes and ecosystems in the future.
+          </p>
+        </div>
+
+        <a class="rg-next-link" href="legacyforest.html">
+          Next: Legacy Forest <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rg-footer">
+    <p><strong>ReGenesis</strong> · An EcoDrop environmental project</p>
+    <p>Created by Ariyan Tausif · 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4FBF8">
+<title>Climate Mission | EcoDrop</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#F4FBF8;
+  color:#16352D;
+  line-height:1.55;
+}
+
+header{
+  background:#fff;
+  padding:12px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 10px #16352D12;
+}
+
+.top{
+  display:flex;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.top a,.tabs a{
+  text-decoration:none;
+  color:#0A6B49;
+  font-weight:bold;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  margin-top:12px;
+  padding-bottom:4px;
+}
+
+.tabs a{
+  padding:9px 14px;
+  border-radius:18px;
+  background:#DFF5EA;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.tabs a.active{
+  background:#0A6B49;
+  color:#fff;
+}
+
+.hero{
+  text-align:center;
+  padding:42px 18px;
+  background:linear-gradient(135deg,#C9F4DF,#EEFDF6);
+}
+
+.hero h1{font-size:clamp(27px,5vw,38px)}
+.hero p{margin-top:8px}
+
+.wrap{
+  max-width:920px;
+  margin:auto;
+  padding:18px;
+}
+
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:22px;
+  margin:18px 0;
+  box-shadow:0 4px 18px #16352D08;
+}
+
+.card h2{margin-bottom:14px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:14px;
+}
+
+.box{
+  padding:17px;
+  border-radius:16px;
+  text-align:center;
+  min-width:0;
+}
+
+.box h2{margin:5px 0;font-size:25px}
+.box p{font-size:14px}
+
+.red{background:#FEE2E2}
+.blue{background:#DBEAFE}
+.green{background:#DCFCE7}
+.yellow{background:#FEF3C7}
+
+button{
+  cursor:pointer;
+  border:none;
+  border-radius:13px;
+  background:#0A6B49;
+  color:#fff;
+  font-size:15px;
+  font-weight:bold;
+  padding:13px 15px;
+  min-height:46px;
+}
+
+button:focus-visible,a:focus-visible{
+  outline:3px solid #F59E0B;
+  outline-offset:3px;
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.yearBar{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:10px;
+  align-items:center;
+}
+
+.yearBar h2{
+  margin:0;
+  text-align:center;
+  min-width:65px;
+}
+
+.policy-button{
+  width:100%;
+  margin-top:10px;
+  text-align:left;
+  background:#E8F5EE;
+  color:#145C40;
+  border:2px solid transparent;
+}
+
+.policy-button.on{
+  background:#15803D;
+  color:#fff;
+  border-color:#0A6B49;
+}
+
+.policy-status{
+  font-size:13px;
+  margin-top:5px;
+  opacity:.85;
+}
+
+.action-button{width:100%;margin-top:12px}
+.reset-button{background:#64748B}
+
+.notice{
+  background:#FFF7DF;
+  border-left:5px solid #D69E22;
+  padding:15px;
+  border-radius:10px;
+  font-size:14px;
+  margin-top:14px;
+}
+
+.method{
+  background:#EFF8F3;
+  padding:15px;
+  border-radius:12px;
+  margin-top:12px;
+  font-size:14px;
+}
+
+.method li{margin:6px 0 6px 20px}
+
+.chart-wrap{
+  width:100%;
+  overflow:hidden;
+}
+
+svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+.chart-label{
+  font-size:10px;
+  fill:#52665D;
+}
+
+.legend{
+  font-size:13px;
+  color:#52665D;
+  margin-top:8px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#64756D;
+  font-size:13px;
+}
+
+@media(max-width:520px){
+  .wrap{padding:10px}
+  .card{padding:16px}
+  .grid{gap:9px}
+  .box{padding:12px 7px}
+  .box h2{font-size:21px}
+  .yearBar{gap:6px}
+  .yearBar button{font-size:13px;padding:10px 5px}
+  .top{justify-content:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <a href="index.html">🏠 Home</a>
+    <a href="explore.html">🌍 Explore</a>
+    <a href="founder.html">👤 Founder</a>
+  </div>
+
+  <nav class="tabs" aria-label="EcoDrop navigation">
+    <a href="climate.html">Knowledge</a>
+    <a href="ai.html">AI Lab</a>
+    <a href="map.html">Map</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="simulator.html">Simulator</a>
+    <a class="active" href="game.html" aria-current="page">Game</a>
+    <a href="business.html">Business</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>🌍 Climate Mission</h1>
+  <p>Build a more sustainable city through climate policy decisions.</p>
+</section>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2>📖 How to Use</h2>
+
+    <div class="grid">
+      <div class="box green">
+        <h3>① Choose Year</h3>
+        <p>Select a year from 2026 to 2030.</p>
+      </div>
+
+      <div class="box blue">
+        <h3>② Activate Policies</h3>
+        <p>Choose one, two or all three policies for each year.</p>
+      </div>
+
+      <div class="box yellow">
+        <h3>③ Compare Results</h3>
+        <p>See how your selected policies change the model indicators.</p>
+      </div>
+
+      <div class="box red">
+        <h3>④ Review Your Future</h3>
+        <p>Compare the illustrative results and final score.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📅 Mission Year</h2>
+
+    <div class="yearBar">
+      <button id="previousBtn" type="button">◀ Previous</button>
+      <h2 id="year">2026</h2>
+      <button id="nextBtn" type="button">Next ▶</button>
+    </div>
+
+    <p id="yearStatus" class="legend" aria-live="polite">
+      You are editing the 2026 policy plan.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>🏙️ City Dashboard</h2>
+    <p class="legend">Current scenario results, based on all selected policies up to the selected year.</p>
+
+    <div class="grid">
+      <div class="box red">
+        <h3>CO₂ Pressure Index</h3>
+        <h2 id="co2">100</h2>
+        <p>Illustrative index</p>
+      </div>
+
+      <div class="box blue">
+        <h3>Flood Exposure Index</h3>
+        <h2 id="flood">70</h2>
+        <p>Illustrative index</p>
+      </div>
+
+      <div class="box green">
+        <h3>Forest Cover Index</h3>
+        <h2 id="forest">18</h2>
+        <p>Illustrative index points</p>
+      </div>
+
+      <div class="box yellow">
+        <h3>Well-being Index</h3>
+        <h2 id="happy">55</h2>
+        <p>Illustrative index points</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🌱 Climate Policies</h2>
+    <p>Select policies for <strong id="policyYear">2026</strong>. You can activate any combination.</p>
+
+    <button class="policy-button" id="solar" type="button" aria-pressed="false">
+      ☀️ Build Solar Schools
+      <div class="policy-status" id="solarStatus">OFF</div>
+    </button>
+
+    <button class="policy-button" id="wetland" type="button" aria-pressed="false">
+      🌿 Restore Wetlands
+      <div class="policy-status" id="wetlandStatus">OFF</div>
+    </button>
+
+    <button class="policy-button" id="bus" type="button" aria-pressed="false">
+      🚌 Electric Bus Network
+      <div class="policy-status" id="busStatus">OFF</div>
+    </button>
+
+    <button class="action-button reset-button" id="resetBtn" type="button">
+      ↻ Reset All Policies
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>📈 Climate Progress</h2>
+    <p class="legend">Illustrative CO₂ pressure index by year. Lower values indicate improvement in this model.</p>
+
+    <div class="chart-wrap">
+      <svg viewBox="0 0 330 190" role="img" aria-label="Line graph showing illustrative CO2 pressure index from 2026 to 2030">
+        <line x1="38" y1="15" x2="38" y2="150" stroke="#94A3A0"/>
+        <line x1="38" y1="150" x2="315" y2="150" stroke="#94A3A0"/>
+
+        <line x1="38" y1="45" x2="315" y2="45" stroke="#E2E8E5" stroke-dasharray="4 4"/>
+        <line x1="38" y1="95" x2="315" y2="95" stroke="#E2E8E5" stroke-dasharray="4 4"/>
+
+        <text x="5" y="19" class="chart-label">100</text>
+        <text x="12" y="49" class="chart-label">75</text>
+        <text x="12" y="99" class="chart-label">50</text>
+        <text x="12" y="154" class="chart-label">0</text>
+
+        <polyline id="line"
+          fill="none"
+          stroke="#0A6B49"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          points="38,15 105,15 172,15 239,15 306,15"/>
+
+        <g id="chartPoints"></g>
+
+        <text x="38" y="170" text-anchor="middle" class="chart-label">2026</text>
+        <text x="105" y="170" text-anchor="middle" class="chart-label">2027</text>
+        <text x="172" y="170" text-anchor="middle" class="chart-label">2028</text>
+        <text x="239" y="170" text-anchor="middle" class="chart-label">2029</text>
+        <text x="306" y="170" text-anchor="middle" class="chart-label">2030</text>
+      </svg>
+    </div>
+
+    <p class="legend">The graph uses the selected policies for each year. It is a scenario visualization, not measured climate data.</p>
+  </section>
+
+  <section class="card">
+    <h2>🏆 Final Report</h2>
+    <p class="legend">Results through 2030, including every policy selected in the mission.</p>
+
+    <div class="grid">
+      <div class="box green">
+        <h3>CO₂ Index Reduction</h3>
+        <h2 id="rco2">0%</h2>
+      </div>
+
+      <div class="box blue">
+        <h3>Flood Index Reduction</h3>
+        <h2 id="rflood">0%</h2>
+      </div>
+
+      <div class="box yellow">
+        <h3>Tree-equivalent Units</h3>
+        <h2 id="trees">0</h2>
+      </div>
+
+      <div class="box green">
+        <h3>SDG Progress Score</h3>
+        <h2 id="score">55</h2>
+        <p>Illustrative score out of 100</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>⚠️ Scientific limitation:</strong>
+      These results are generated by a simplified educational model.
+      They are not real measurements, verified environmental outcomes,
+      or predictions of future climate conditions.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔬 Model Methodology & Assumptions</h2>
+
+    <p>This simulator uses a simplified points-based model to demonstrate how different policy choices may influence environmental indicators.</p>
+
+    <div class="method">
+      <strong>Initial model values</strong>
+      <ul>
+        <li>CO₂ Pressure Index: 100</li>
+        <li>Flood Exposure Index: 70</li>
+        <li>Forest Cover Index: 18</li>
+        <li>Well-being Index: 55</li>
+      </ul>
+    </div>
+
+    <div class="method">
+      <strong>Illustrative policy effects per selected year</strong>
+      <ul>
+        <li>Solar Schools: CO₂ pressure index −10; Well-being index +5.</li>
+        <li>Wetland Restoration: Flood exposure index −8; Forest cover index +7; 1,200 tree-equivalent units.</li>
+        <li>Electric Bus Network: CO₂ pressure index −6; Flood exposure index −3; Well-being index +7.</li>
+      </ul>
+    </div>
+
+    <div class="method">
+      <strong>Calculation rules</strong>
+      <ul>
+        <li>Only policies selected in the current year and previous years are included in the current dashboard.</li>
+        <li>Each policy selection contributes its illustrative effect once.</li>
+        <li>CO₂ and flood indices cannot fall below zero.</li>
+        <li>Forest cover and well-being indicators are capped at 100.</li>
+        <li>The final score is a simplified combination of well-being and forest indicators.</li>
+      </ul>
+    </div>
+
+    <p class="notice">
+      These policy-effect values are demonstration assumptions, not values taken from a verified scientific study. Real-world outcomes depend on location, implementation quality, investment, local ecology and many other factors.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  Created by Ariyan Tausif<br>
+  EcoDrop | Climate Action Learning Experience
+</footer>
+
+<script>
+"use strict";
+
+let yearNow = 2026;
+
+const years = {
+  2026:{solar:false,wetland:false,bus:false},
+  2027:{solar:false,wetland:false,bus:false},
+  2028:{solar:false,wetland:false,bus:false},
+  2029:{solar:false,wetland:false,bus:false},
+  2030:{solar:false,wetland:false,bus:false}
+};
+
+const $ = id => document.getElementById(id);
+
+function calculate(untilYear){
+  let CO2 = 100;
+  let Flood = 70;
+  let Forest = 18;
+  let Happy = 55;
+  let Trees = 0;
+
+  for(let y=2026;y<=untilYear;y++){
+    const p = years[y];
+
+    if(p.solar){
+      CO2 -= 10;
+      Happy += 5;
+    }
+
+    if(p.wetland){
+      Flood -= 8;
+      Forest += 7;
+      Trees += 1200;
+    }
+
+    if(p.bus){
+      CO2 -= 6;
+      Flood -= 3;
+      Happy += 7;
+    }
+  }
+
+  CO2 = Math.max(0,CO2);
+  Flood = Math.max(0,Flood);
+  Forest = Math.min(100,Forest);
+  Happy = Math.min(100,Happy);
+
+  return {CO2,Flood,Forest,Happy,Trees};
+}
+
+function toggle(name){
+  years[yearNow][name] = !years[yearNow][name];
+  update();
+}
+
+function change(step){
+  const nextYear = yearNow + step;
+
+  if(nextYear < 2026 || nextYear > 2030) return;
+
+  yearNow = nextYear;
+  update();
+}
+
+function update(){
+  const current = calculate(yearNow);
+  const final = calculate(2030);
+
+  $("year").textContent = yearNow;
+  $("policyYear").textContent = yearNow;
+  $("yearStatus").textContent =
+    "You are editing the " + yearNow + " policy plan.";
+
+  $("previousBtn").disabled = yearNow === 2026;
+  $("nextBtn").disabled = yearNow === 2030;
+
+  $("co2").textContent = current.CO2;
+  $("flood").textContent = current.Flood;
+  $("forest").textContent = current.Forest;
+  $("happy").textContent = current.Happy;
+
+  $("rco2").textContent =
+    Math.round((100-final.CO2)/100*100) + "%";
+
+  $("rflood").textContent =
+    Math.round((70-final.Flood)/70*100) + "%";
+
+  $("trees").textContent = final.Trees.toLocaleString("en-US");
+
+  $("score").textContent =
+    Math.min(100,Math.round(final.Happy + final.Forest/2));
+
+  ["solar","wetland","bus"].forEach(id=>{
+    const active = years[yearNow][id];
+    const button = $(id);
+
+    button.classList.toggle("on",active);
+    button.setAttribute("aria-pressed",String(active));
+    $(id+"Status").textContent = active ? "ON — Selected" : "OFF — Not selected";
+  });
+
+  updateGraph();
+}
+
+function updateGraph(){
+  const points = [];
+
+  for(let y=2026;y<=2030;y++){
+    const result = calculate(y);
+    const x = 38 + (y-2026)*67;
+    const value = result.CO2;
+
+    const graphY = 150 - (value/100)*135;
+
+    points.push({
+      x,
+      y:Math.max(15,Math.min(150,graphY)),
+      value
+    });
+  }
+
+  $("line").setAttribute(
+    "points",
+    points.map(p=>p.x+","+p.y).join(" ")
+  );
+
+  $("chartPoints").innerHTML = points.map(p=>
+    '<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#0A6B49">' +
+    '<title>CO₂ pressure index: '+p.value+'</title></circle>'
+  ).join("");
+}
+
+function resetAll(){
+  for(let y=2026;y<=2030;y++){
+    years[y] = {solar:false,wetland:false,bus:false};
+  }
+
+  yearNow = 2026;
+  update();
+}
+
+$("previousBtn").addEventListener("click",()=>change(-1));
+$("nextBtn").addEventListener("click",()=>change(1));
+
+$("solar").addEventListener("click",()=>toggle("solar"));
+$("wetland").addEventListener("click",()=>toggle("wetland"));
+$("bus").addEventListener("click",()=>toggle("bus"));
+
+$("resetBtn").addEventListener("click",resetAll);
+
+update();
+</script>
+
+</body>
+</html>

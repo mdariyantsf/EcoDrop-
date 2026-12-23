@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F4FBF8">
+<meta name="description" content="Explore hypothetical city sustainability policies through an interactive educational scenario simulator.">
 <title>Climate Mission | EcoDrop</title>
 
 <style>
@@ -223,6 +224,14 @@ footer{
   .yearBar button{font-size:13px;padding:10px 5px}
   .top{justify-content:center}
 }
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
 
@@ -248,7 +257,7 @@ footer{
 
 <section class="hero">
   <h1>🌍 Climate Mission</h1>
-  <p>Build a more sustainable city through climate policy decisions.</p>
+  <p>Explore how different policy choices shape a hypothetical sustainable city.</p>
 </section>
 
 <main class="wrap">
@@ -269,13 +278,19 @@ footer{
 
       <div class="box yellow">
         <h3>③ Compare Results</h3>
-        <p>See how your selected policies change the model indicators.</p>
+        <p>Explore how your choices change the illustrative model indicators.</p>
       </div>
 
       <div class="box red">
-        <h3>④ Review Your Future</h3>
-        <p>Compare the illustrative results and final score.</p>
+        <h3>④ Review Your Scenario</h3>
+        <p>Review your final illustrative score and policy selections.</p>
       </div>
+    </div>
+
+    <div class="notice">
+      <strong>Important:</strong> This is an educational policy simulation.
+      Its numerical effects are hypothetical assumptions, not scientific
+      forecasts or measured environmental outcomes.
     </div>
   </section>
 
@@ -284,7 +299,7 @@ footer{
 
     <div class="yearBar">
       <button id="previousBtn" type="button">◀ Previous</button>
-      <h2 id="year">2026</h2>
+      <h2 id="year" aria-live="polite">2026</h2>
       <button id="nextBtn" type="button">Next ▶</button>
     </div>
 
@@ -294,39 +309,47 @@ footer{
   </section>
 
   <section class="card">
-    <h2>🏙️ City Dashboard</h2>
-    <p class="legend">Current scenario results, based on all selected policies up to the selected year.</p>
+    <h2>🏙️ Scenario Dashboard</h2>
+
+    <p class="legend">
+      Illustrative model indicators based on all policies selected
+      from 2026 through the currently selected year.
+    </p>
 
     <div class="grid">
       <div class="box red">
         <h3>CO₂ Pressure Index</h3>
         <h2 id="co2">100</h2>
-        <p>Illustrative index</p>
+        <p>Hypothetical index points</p>
       </div>
 
       <div class="box blue">
         <h3>Flood Exposure Index</h3>
         <h2 id="flood">70</h2>
-        <p>Illustrative index</p>
+        <p>Hypothetical index points</p>
       </div>
 
       <div class="box green">
         <h3>Forest Cover Index</h3>
         <h2 id="forest">18</h2>
-        <p>Illustrative index points</p>
+        <p>Hypothetical index points</p>
       </div>
 
       <div class="box yellow">
         <h3>Well-being Index</h3>
         <h2 id="happy">55</h2>
-        <p>Illustrative index points</p>
+        <p>Hypothetical index points</p>
       </div>
     </div>
   </section>
 
   <section class="card">
     <h2>🌱 Climate Policies</h2>
-    <p>Select policies for <strong id="policyYear">2026</strong>. You can activate any combination.</p>
+
+    <p>
+      Select policies for <strong id="policyYear">2026</strong>.
+      You can activate any combination.
+    </p>
 
     <button class="policy-button" id="solar" type="button" aria-pressed="false">
       ☀️ Build Solar Schools
@@ -346,19 +369,32 @@ footer{
     <button class="action-button reset-button" id="resetBtn" type="button">
       ↻ Reset All Policies
     </button>
+
+    <p class="legend" id="selectionStatus" aria-live="polite">
+      No policies selected for this year.
+    </p>
   </section>
 
   <section class="card">
-    <h2>📈 Climate Progress</h2>
-    <p class="legend">Illustrative CO₂ pressure index by year. Lower values indicate improvement in this model.</p>
+    <h2>📈 Scenario Progress</h2>
+
+    <p class="legend">
+      Illustrative CO₂ pressure index across the five mission years.
+      Lower values indicate a lower index within this hypothetical model.
+    </p>
 
     <div class="chart-wrap">
-      <svg viewBox="0 0 330 190" role="img" aria-label="Line graph showing illustrative CO2 pressure index from 2026 to 2030">
+      <svg viewBox="0 0 330 190" role="img"
+        aria-label="Line graph showing the hypothetical CO2 pressure index from 2026 to 2030">
+
         <line x1="38" y1="15" x2="38" y2="150" stroke="#94A3A0"/>
         <line x1="38" y1="150" x2="315" y2="150" stroke="#94A3A0"/>
 
-        <line x1="38" y1="45" x2="315" y2="45" stroke="#E2E8E5" stroke-dasharray="4 4"/>
-        <line x1="38" y1="95" x2="315" y2="95" stroke="#E2E8E5" stroke-dasharray="4 4"/>
+        <line x1="38" y1="45" x2="315" y2="45"
+          stroke="#E2E8E5" stroke-dasharray="4 4"/>
+
+        <line x1="38" y1="95" x2="315" y2="95"
+          stroke="#E2E8E5" stroke-dasharray="4 4"/>
 
         <text x="5" y="19" class="chart-label">100</text>
         <text x="12" y="49" class="chart-label">75</text>
@@ -383,33 +419,46 @@ footer{
       </svg>
     </div>
 
-    <p class="legend">The graph uses the selected policies for each year. It is a scenario visualization, not measured climate data.</p>
+    <p class="legend" id="graphStatus" aria-live="polite">
+      The graph updates when policies change.
+    </p>
+
+    <p class="legend">
+      This chart visualizes the simulator's own assumptions.
+      It does not represent measured emissions or a real climate projection.
+    </p>
   </section>
 
   <section class="card">
-    <h2>🏆 Final Report</h2>
-    <p class="legend">Results through 2030, including every policy selected in the mission.</p>
+    <h2>🏆 Final Scenario Report</h2>
+
+    <p class="legend">
+      Results through 2030, including all policies selected during the mission.
+    </p>
 
     <div class="grid">
       <div class="box green">
         <h3>CO₂ Index Reduction</h3>
         <h2 id="rco2">0%</h2>
+        <p>Change from initial model value</p>
       </div>
 
       <div class="box blue">
         <h3>Flood Index Reduction</h3>
         <h2 id="rflood">0%</h2>
+        <p>Change from initial model value</p>
       </div>
 
       <div class="box yellow">
-        <h3>Tree-equivalent Units</h3>
-        <h2 id="trees">0</h2>
+        <h3>Wetland Policy Selections</h3>
+        <h2 id="wetlandCount">0</h2>
+        <p>Number of years selected</p>
       </div>
 
       <div class="box green">
-        <h3>SDG Progress Score</h3>
-        <h2 id="score">55</h2>
-        <p>Illustrative score out of 100</p>
+        <h3>Illustrative Scenario Score</h3>
+        <h2 id="score">64</h2>
+        <p>Model score out of 100</p>
       </div>
     </div>
 
@@ -417,14 +466,19 @@ footer{
       <strong>⚠️ Scientific limitation:</strong>
       These results are generated by a simplified educational model.
       They are not real measurements, verified environmental outcomes,
-      or predictions of future climate conditions.
+      estimates of actual emissions reductions, or predictions of future
+      climate conditions.
     </div>
   </section>
 
   <section class="card">
     <h2>🔬 Model Methodology & Assumptions</h2>
 
-    <p>This simulator uses a simplified points-based model to demonstrate how different policy choices may influence environmental indicators.</p>
+    <p>
+      This simulator uses a simplified points-based model to demonstrate
+      how hypothetical policy choices can change a set of illustrative
+      indicators. It is not calibrated against a real city or scientific dataset.
+    </p>
 
     <div class="method">
       <strong>Initial model values</strong>
@@ -440,7 +494,7 @@ footer{
       <strong>Illustrative policy effects per selected year</strong>
       <ul>
         <li>Solar Schools: CO₂ pressure index −10; Well-being index +5.</li>
-        <li>Wetland Restoration: Flood exposure index −8; Forest cover index +7; 1,200 tree-equivalent units.</li>
+        <li>Wetland Restoration: Flood exposure index −8; Forest cover index +7.</li>
         <li>Electric Bus Network: CO₂ pressure index −6; Flood exposure index −3; Well-being index +7.</li>
       </ul>
     </div>
@@ -448,17 +502,23 @@ footer{
     <div class="method">
       <strong>Calculation rules</strong>
       <ul>
-        <li>Only policies selected in the current year and previous years are included in the current dashboard.</li>
-        <li>Each policy selection contributes its illustrative effect once.</li>
+        <li>Only policies selected in the current and previous years affect the current dashboard.</li>
+        <li>Each selected policy contributes its illustrative effect once per selected year.</li>
         <li>CO₂ and flood indices cannot fall below zero.</li>
         <li>Forest cover and well-being indicators are capped at 100.</li>
-        <li>The final score is a simplified combination of well-being and forest indicators.</li>
+        <li>CO₂ index reduction = (100 − final CO₂ index) ÷ 100 × 100.</li>
+        <li>Flood index reduction = (70 − final flood index) ÷ 70 × 100.</li>
+        <li>Final score = minimum of 100 and (final well-being index + half the final forest cover index).</li>
+        <li>Wetland policy selections count the number of years in which that policy is activated.</li>
       </ul>
     </div>
 
-    <p class="notice">
-      These policy-effect values are demonstration assumptions, not values taken from a verified scientific study. Real-world outcomes depend on location, implementation quality, investment, local ecology and many other factors.
-    </p>
+    <div class="notice">
+      These policy-effect values are demonstration assumptions, not values
+      taken from a verified scientific study. Real-world outcomes depend on
+      location, implementation quality, investment, local ecology and many
+      other factors. The model does not calculate actual environmental impact.
+    </div>
   </section>
 
 </main>
@@ -471,143 +531,229 @@ footer{
 <script>
 "use strict";
 
-let yearNow = 2026;
+const FIRST_YEAR = 2026;
+const LAST_YEAR = 2030;
 
-const years = {
-  2026:{solar:false,wetland:false,bus:false},
-  2027:{solar:false,wetland:false,bus:false},
-  2028:{solar:false,wetland:false,bus:false},
-  2029:{solar:false,wetland:false,bus:false},
-  2030:{solar:false,wetland:false,bus:false}
-};
+const INITIAL = Object.freeze({
+  CO2:100,
+  Flood:70,
+  Forest:18,
+  Happy:55
+});
+
+const POLICY_EFFECTS = Object.freeze({
+  solar:{
+    CO2:-10,
+    Happy:5
+  },
+  wetland:{
+    Flood:-8,
+    Forest:7
+  },
+  bus:{
+    CO2:-6,
+    Flood:-3,
+    Happy:7
+  }
+});
+
+let yearNow = FIRST_YEAR;
+
+const years = {};
+
+for(let year=FIRST_YEAR;year<=LAST_YEAR;year++){
+  years[year]={
+    solar:false,
+    wetland:false,
+    bus:false
+  };
+}
 
 const $ = id => document.getElementById(id);
 
 function calculate(untilYear){
-  let CO2 = 100;
-  let Flood = 70;
-  let Forest = 18;
-  let Happy = 55;
-  let Trees = 0;
+  const result={
+    CO2:INITIAL.CO2,
+    Flood:INITIAL.Flood,
+    Forest:INITIAL.Forest,
+    Happy:INITIAL.Happy,
+    WetlandSelections:0
+  };
 
-  for(let y=2026;y<=untilYear;y++){
-    const p = years[y];
+  for(let year=FIRST_YEAR;year<=untilYear;year++){
+    const selected=years[year];
 
-    if(p.solar){
-      CO2 -= 10;
-      Happy += 5;
-    }
+    for(const policyName of Object.keys(POLICY_EFFECTS)){
+      if(!selected[policyName]) continue;
 
-    if(p.wetland){
-      Flood -= 8;
-      Forest += 7;
-      Trees += 1200;
-    }
+      const effects=POLICY_EFFECTS[policyName];
 
-    if(p.bus){
-      CO2 -= 6;
-      Flood -= 3;
-      Happy += 7;
+      for(const indicator of Object.keys(effects)){
+        result[indicator]+=effects[indicator];
+      }
+
+      if(policyName==="wetland"){
+        result.WetlandSelections++;
+      }
     }
   }
 
-  CO2 = Math.max(0,CO2);
-  Flood = Math.max(0,Flood);
-  Forest = Math.min(100,Forest);
-  Happy = Math.min(100,Happy);
+  result.CO2=Math.max(0,result.CO2);
+  result.Flood=Math.max(0,result.Flood);
+  result.Forest=Math.min(100,result.Forest);
+  result.Happy=Math.min(100,result.Happy);
 
-  return {CO2,Flood,Forest,Happy,Trees};
+  return result;
 }
 
 function toggle(name){
-  years[yearNow][name] = !years[yearNow][name];
+  if(!Object.hasOwn(years[yearNow],name)) return;
+
+  years[yearNow][name]=!years[yearNow][name];
+
   update();
 }
 
 function change(step){
-  const nextYear = yearNow + step;
+  const nextYear=yearNow+step;
 
-  if(nextYear < 2026 || nextYear > 2030) return;
+  if(nextYear<FIRST_YEAR || nextYear>LAST_YEAR) return;
 
-  yearNow = nextYear;
+  yearNow=nextYear;
   update();
 }
 
+function formatNumber(value){
+  return Number(value).toLocaleString("en-US",{
+    maximumFractionDigits:0
+  });
+}
+
 function update(){
-  const current = calculate(yearNow);
-  const final = calculate(2030);
+  const current=calculate(yearNow);
+  const final=calculate(LAST_YEAR);
 
-  $("year").textContent = yearNow;
-  $("policyYear").textContent = yearNow;
-  $("yearStatus").textContent =
-    "You are editing the " + yearNow + " policy plan.";
+  $("year").textContent=yearNow;
+  $("policyYear").textContent=yearNow;
 
-  $("previousBtn").disabled = yearNow === 2026;
-  $("nextBtn").disabled = yearNow === 2030;
+  $("yearStatus").textContent=
+    "You are editing the "+yearNow+" policy plan.";
 
-  $("co2").textContent = current.CO2;
-  $("flood").textContent = current.Flood;
-  $("forest").textContent = current.Forest;
-  $("happy").textContent = current.Happy;
+  $("previousBtn").disabled=yearNow===FIRST_YEAR;
+  $("nextBtn").disabled=yearNow===LAST_YEAR;
 
-  $("rco2").textContent =
-    Math.round((100-final.CO2)/100*100) + "%";
+  $("co2").textContent=formatNumber(current.CO2);
+  $("flood").textContent=formatNumber(current.Flood);
+  $("forest").textContent=formatNumber(current.Forest);
+  $("happy").textContent=formatNumber(current.Happy);
 
-  $("rflood").textContent =
-    Math.round((70-final.Flood)/70*100) + "%";
+  const co2Reduction=
+    ((INITIAL.CO2-final.CO2)/INITIAL.CO2)*100;
 
-  $("trees").textContent = final.Trees.toLocaleString("en-US");
+  const floodReduction=
+    ((INITIAL.Flood-final.Flood)/INITIAL.Flood)*100;
 
-  $("score").textContent =
-    Math.min(100,Math.round(final.Happy + final.Forest/2));
+  $("rco2").textContent=Math.round(co2Reduction)+"%";
+  $("rflood").textContent=Math.round(floodReduction)+"%";
+
+  $("wetlandCount").textContent=
+    formatNumber(final.WetlandSelections);
+
+  const score=Math.min(
+    100,
+    Math.round(final.Happy+final.Forest/2)
+  );
+
+  $("score").textContent=score;
+
+  let selectedCount=0;
 
   ["solar","wetland","bus"].forEach(id=>{
-    const active = years[yearNow][id];
-    const button = $(id);
+    const active=years[yearNow][id];
+    const button=$(id);
 
     button.classList.toggle("on",active);
     button.setAttribute("aria-pressed",String(active));
-    $(id+"Status").textContent = active ? "ON — Selected" : "OFF — Not selected";
+
+    $(id+"Status").textContent=
+      active?"ON — Selected":"OFF — Not selected";
+
+    if(active) selectedCount++;
   });
+
+  $("selectionStatus").textContent=
+    selectedCount===0
+      ?"No policies selected for this year."
+      :selectedCount+" of 3 policies selected for "+yearNow+".";
 
   updateGraph();
 }
 
 function updateGraph(){
-  const points = [];
+  const points=[];
 
-  for(let y=2026;y<=2030;y++){
-    const result = calculate(y);
-    const x = 38 + (y-2026)*67;
-    const value = result.CO2;
+  for(let year=FIRST_YEAR;year<=LAST_YEAR;year++){
+    const result=calculate(year);
 
-    const graphY = 150 - (value/100)*135;
+    const x=38+(year-FIRST_YEAR)*67;
+
+    const graphY=150-(result.CO2/100)*135;
 
     points.push({
       x,
       y:Math.max(15,Math.min(150,graphY)),
-      value
+      value:result.CO2,
+      year
     });
   }
 
   $("line").setAttribute(
     "points",
-    points.map(p=>p.x+","+p.y).join(" ")
+    points.map(point=>point.x+","+point.y).join(" ")
   );
 
-  $("chartPoints").innerHTML = points.map(p=>
-    '<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#0A6B49">' +
-    '<title>CO₂ pressure index: '+p.value+'</title></circle>'
-  ).join("");
+  const group=$("chartPoints");
+  group.replaceChildren();
+
+  const svgNS="http://www.w3.org/2000/svg";
+
+  points.forEach(point=>{
+    const circle=document.createElementNS(svgNS,"circle");
+
+    circle.setAttribute("cx",point.x);
+    circle.setAttribute("cy",point.y);
+    circle.setAttribute("r","4");
+    circle.setAttribute("fill","#0A6B49");
+
+    const title=document.createElementNS(svgNS,"title");
+
+    title.textContent=
+      point.year+": hypothetical CO₂ pressure index "+point.value;
+
+    circle.appendChild(title);
+    group.appendChild(circle);
+  });
+
+  $("graphStatus").textContent=
+    "2026 index: "+points[0].value+
+    " | 2030 index: "+points[points.length-1].value+
+    ". Values are generated by the educational model.";
 }
 
 function resetAll(){
-  for(let y=2026;y<=2030;y++){
-    years[y] = {solar:false,wetland:false,bus:false};
+  for(let year=FIRST_YEAR;year<=LAST_YEAR;year++){
+    years[year]={
+      solar:false,
+      wetland:false,
+      bus:false
+    };
   }
 
-  yearNow = 2026;
+  yearNow=FIRST_YEAR;
   update();
+
+  $("yearStatus").textContent=
+    "All policies have been reset. You are editing 2026.";
 }
 
 $("previousBtn").addEventListener("click",()=>change(-1));

@@ -4,15 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F4FBF8">
+<meta name="description" content="Explore EcoDrop's circular economy model, material collection calculator and proposed community impact initiatives.">
 <title>Business & Impact Hub | EcoDrop</title>
 
 <style>
+:root{
+  --green:#0A6B49;
+  --dark:#16352D;
+  --light:#E8F6EF;
+  --muted:#56786C;
+  --border:#D7EBDD;
+  --bg:#F4FBF8;
+}
+
 *{margin:0;padding:0;box-sizing:border-box}
 
 body{
-  font-family:Arial,sans-serif;
-  background:#F4FBF8;
-  color:#16352D;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
   line-height:1.6;
 }
 
@@ -35,7 +45,7 @@ header{
 
 .top a,.tabs a{
   text-decoration:none;
-  color:#0A6B49;
+  color:var(--green);
   font-weight:bold;
   font-size:14px;
 }
@@ -56,8 +66,13 @@ header{
 }
 
 .tabs .active{
-  background:#0A6B49;
+  background:var(--green);
   color:#fff;
+}
+
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:3px solid #F59E0B;
+  outline-offset:3px;
 }
 
 .hero{
@@ -72,7 +87,7 @@ header{
 }
 
 .hero p{
-  font-size:17px;
+  font-size:16px;
   line-height:1.7;
   max-width:760px;
   margin:auto;
@@ -94,7 +109,7 @@ header{
 
 h2{
   font-size:23px;
-  color:#0A6B49;
+  color:var(--green);
   margin-bottom:15px;
 }
 
@@ -140,7 +155,7 @@ label{
   margin-top:16px;
 }
 
-input,select{
+input{
   width:100%;
   padding:14px;
   border:1px solid #D5EBDD;
@@ -148,12 +163,12 @@ input,select{
   font-size:16px;
   margin-top:6px;
   background:#fff;
-  color:#16352D;
+  color:var(--dark);
 }
 
-input:focus,select:focus{
-  outline:2px solid #0A6B49;
-  border-color:#0A6B49;
+input:focus{
+  outline:2px solid var(--green);
+  border-color:var(--green);
 }
 
 button{
@@ -161,7 +176,7 @@ button{
   padding:15px;
   border:none;
   border-radius:14px;
-  background:#0A6B49;
+  background:var(--green);
   color:#fff;
   font-size:16px;
   font-weight:bold;
@@ -169,14 +184,13 @@ button{
   cursor:pointer;
 }
 
-button:focus-visible,a:focus-visible{
-  outline:3px solid #F59E0B;
-  outline-offset:3px;
-}
+button:hover{background:#07583C}
 
 .secondary{
   background:#64748B;
 }
+
+.secondary:hover{background:#475569}
 
 .metric{
   background:#F8FFFB;
@@ -200,7 +214,7 @@ button:focus-visible,a:focus-visible{
 
 .small{
   font-size:13px;
-  color:#56786C;
+  color:var(--muted);
   margin-top:5px;
 }
 
@@ -261,7 +275,7 @@ button:focus-visible,a:focus-visible{
 }
 
 .timeline{
-  border-left:3px solid #0A6B49;
+  border-left:3px solid var(--green);
   padding-left:18px;
   margin-left:8px;
 }
@@ -274,7 +288,7 @@ button:focus-visible,a:focus-visible{
 }
 
 .step h3{
-  color:#0A6B49;
+  color:var(--green);
   margin-bottom:5px;
 }
 
@@ -286,7 +300,7 @@ ul{
 footer{
   text-align:center;
   padding:25px;
-  color:#56786C;
+  color:var(--muted);
   font-size:13px;
 }
 
@@ -300,6 +314,14 @@ footer{
   .top{justify-content:center}
   .metric{padding:12px 6px}
   .metric h2{font-size:21px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
 }
 </style>
 </head>
@@ -325,17 +347,15 @@ footer{
 </header>
 
 <section class="hero">
-  <div>United Nations SDG 13</div>
+  <div>United Nations SDG 13 · SDG 12</div>
   <h1>Business & Impact Hub</h1>
   <p>
-    Transform waste management into community participation,
-    circular economy opportunities and measurable environmental action.
+    Explore how responsible material collection, community participation
+    and circular economy initiatives can support environmental action.
   </p>
 </section>
 
 <main class="wrap">
-
-<!-- HOW TO USE -->
 
 <section class="card">
   <h2>📖 How to Use</h2>
@@ -348,22 +368,20 @@ footer{
 
     <div class="box blue">
       <b>2. Calculate</b><br>
-      Generate an illustrative impact estimate.
+      Calculate total collected material and collection statistics.
     </div>
 
     <div class="box yellow">
       <b>3. Understand</b><br>
-      Explore simulated rewards and estimated material value.
+      Compare material categories and participation figures.
     </div>
 
     <div class="box red">
       <b>4. Plan Growth</b><br>
-      Explore EcoDrop's potential business and expansion model.
+      Explore EcoDrop's proposed business and expansion model.
     </div>
   </div>
 </section>
-
-<!-- CIRCULAR ECONOMY -->
 
 <section class="card">
   <h2>♻ Circular Economy Flow</h2>
@@ -371,20 +389,24 @@ footer{
   <div class="flow">
     <div>📥<br>Collect</div>
     <div>🔍<br>Sort</div>
-    <div>♻️<br>Recycle</div>
-    <div>🪙<br>EcoCoin</div>
+    <div>♻️<br>Process</div>
+    <div>📊<br>Verify</div>
     <div>🎁<br>Rewards</div>
   </div>
 
   <div class="info">
     <b>How it works:</b>
-    Community members submit recyclable materials.
-    Materials are sorted and transferred to suitable recycling partners.
+    Community members collect recyclable materials.
+    Materials should then be sorted, weighed and transferred
+    to suitable recycling or processing partners.
     A future EcoDrop reward system could recognize verified participation.
   </div>
-</section>
 
-<!-- PROBLEMS -->
+  <div class="notice">
+    Collecting a material does not automatically mean that it has been
+    recycled. Processing and recycling must be confirmed separately.
+  </div>
+</section>
 
 <section class="card">
   <h2>🌍 Problems We Address</h2>
@@ -411,52 +433,58 @@ footer{
     <div class="box green">
       <b>Climate Challenge</b><br>
       Better material recovery can reduce demand
-      for some virgin resources and associated emissions.
+      for some virgin resources and associated emissions,
+      depending on the material and processing pathway.
     </div>
   </div>
 </section>
 
-<!-- CALCULATOR -->
+<!-- MATERIAL COLLECTION CALCULATOR -->
 
 <section class="card">
-  <h2>🧮 Interactive Impact Estimator</h2>
+  <h2>🧮 Material Collection Calculator</h2>
 
   <p>
     Enter hypothetical or recorded collection data.
-    The calculator provides educational estimates,
-    not verified environmental measurements.
+    The calculator uses only the numbers you provide to calculate
+    material totals and participation statistics.
   </p>
 
-  <label for="country">Country / Currency</label>
-  <select id="country">
-    <option value="BDT">Bangladesh — BDT</option>
-    <option value="GBP">United Kingdom — GBP</option>
-    <option value="USD">United States — USD</option>
-    <option value="CAD">Canada — CAD</option>
-    <option value="JPY">Japan — JPY</option>
-    <option value="INR">India — INR</option>
-    <option value="AUD">Australia — AUD</option>
-    <option value="EUR">Germany / France — EUR</option>
-    <option value="SGD">Singapore — SGD</option>
-  </select>
-
   <label for="plasticInput">Plastic Collected (kg)</label>
-  <input id="plasticInput" type="number"
-    min="0" max="1000000" step="0.1"
-    placeholder="Example: 25">
+  <input
+    id="plasticInput"
+    type="number"
+    min="0"
+    max="1000000"
+    step="0.1"
+    inputmode="decimal"
+    placeholder="Example: 25"
+  >
 
   <label for="ewasteInput">E-Waste Collected (kg)</label>
-  <input id="ewasteInput" type="number"
-    min="0" max="1000000" step="0.1"
-    placeholder="Example: 8">
+  <input
+    id="ewasteInput"
+    type="number"
+    min="0"
+    max="1000000"
+    step="0.1"
+    inputmode="decimal"
+    placeholder="Example: 8"
+  >
 
   <label for="peopleInput">Community Participants</label>
-  <input id="peopleInput" type="number"
-    min="0" max="1000000" step="1"
-    placeholder="Example: 40">
+  <input
+    id="peopleInput"
+    type="number"
+    min="0"
+    max="1000000"
+    step="1"
+    inputmode="numeric"
+    placeholder="Example: 40"
+  >
 
   <button type="button" id="calculateBtn">
-    Calculate Impact Estimate
+    Calculate Collection Statistics
   </button>
 
   <button type="button" class="secondary" id="clearBtn">
@@ -466,50 +494,79 @@ footer{
   <div id="status" class="status" role="status" aria-live="polite"></div>
 
   <div class="notice">
-    <b>Scientific note:</b>
-    This demonstration uses configurable illustrative assumptions.
-    It does not calculate verified CO₂ reductions or actual market prices.
-    Real results require material-specific data, local market information,
-    transport and processing data, and a documented methodology.
+    <b>Measurement note:</b>
+    The calculator does not estimate CO₂ reductions, financial revenue,
+    recycling rates or environmental benefits. Those calculations require
+    additional verified information, such as material-specific emission
+    factors, local market prices and confirmed processing records.
   </div>
 </section>
 
-<!-- DASHBOARD -->
+<!-- RESULTS -->
 
 <section class="card">
-  <h2>📊 Impact Estimation Dashboard</h2>
+  <h2>📊 Collection Statistics Dashboard</h2>
 
-  <div class="grid">
+  <p class="small">
+    Results are calculated from the submitted collection figures.
+  </p>
+
+  <div class="grid" style="margin-top:16px">
 
     <div class="metric">
-      <h3>Illustrative CO₂ Impact</h3>
-      <h2 id="co2Result">—</h2>
-      <div class="small">kg CO₂-equivalent estimate</div>
+      <h3>Total Material Collected</h3>
+      <h2 id="totalResult">—</h2>
+      <div class="small">Plastic + e-waste</div>
     </div>
 
     <div class="metric">
-      <h3>Simulated EcoCoins</h3>
-      <h2 id="coinResult">—</h2>
-      <div class="small">Non-monetary reward points</div>
+      <h3>Plastic Collected</h3>
+      <h2 id="plasticResult">—</h2>
+      <div class="small">Entered plastic mass</div>
     </div>
 
     <div class="metric">
-      <h3>Estimated Material Value</h3>
-      <h2 id="revenueResult">—</h2>
-      <div class="small">Illustrative value, not actual revenue</div>
+      <h3>E-Waste Collected</h3>
+      <h2 id="ewasteResult">—</h2>
+      <div class="small">Entered e-waste mass</div>
     </div>
 
     <div class="metric">
-      <h3>Participation Level</h3>
-      <h2 id="impactResult">—</h2>
-      <div class="small">Based on entered collection data</div>
+      <h3>Community Participants</h3>
+      <h2 id="peopleResult">—</h2>
+      <div class="small">Entered participant count</div>
+    </div>
+
+    <div class="metric">
+      <h3>Plastic Share</h3>
+      <h2 id="plasticShareResult">—</h2>
+      <div class="small">Percentage of total material</div>
+    </div>
+
+    <div class="metric">
+      <h3>E-Waste Share</h3>
+      <h2 id="ewasteShareResult">—</h2>
+      <div class="small">Percentage of total material</div>
+    </div>
+
+    <div class="metric">
+      <h3>Average per Participant</h3>
+      <h2 id="perPersonResult">—</h2>
+      <div class="small">Total material ÷ participants</div>
     </div>
 
   </div>
 
-  <p id="impactText" style="margin-top:18px;line-height:1.8">
-    Enter your collection data to see an illustrative estimate.
+  <p id="impactText" style="margin-top:18px;line-height:1.8" aria-live="polite">
+    Enter collection data to calculate material statistics.
   </p>
+
+  <div class="info">
+    <b>Interpretation:</b>
+    Material shares describe the composition of the entered collection.
+    Average per participant is a simple arithmetic average, not a measure
+    of individual performance.
+  </div>
 </section>
 
 <!-- BUSINESS MODEL -->
@@ -521,7 +578,8 @@ footer{
 
     <div class="box green">
       <b>Recycling Partners</b><br>
-      Potential income from properly sorted and recovered materials.
+      Potential income from properly sorted and recovered materials,
+      subject to local market prices and processing costs.
     </div>
 
     <div class="box blue">
@@ -546,11 +604,12 @@ footer{
   <div class="notice">
     These are proposed revenue and sustainability pathways.
     EcoDrop does not currently claim to have active commercial
-    partnerships or a functioning payment system through this page.
+    partnerships, verified material buyers or a functioning
+    payment system through this page.
   </div>
 </section>
 
-<!-- COMMUNITY GRAPH -->
+<!-- COMMUNITY GROWTH -->
 
 <section class="card">
   <h2>📈 Community Growth Scenario</h2>
@@ -595,7 +654,8 @@ footer{
     <b>Scenario only:</b>
     The graph illustrates a hypothetical expansion pathway.
     It does not represent measured progress, confirmed targets
-    or guaranteed future growth.
+    or guaranteed future growth. The vertical axis does not
+    represent a specified number of participants.
   </div>
 </section>
 
@@ -729,113 +789,118 @@ footer{
 "use strict";
 
 /*
-  EDUCATIONAL MODEL ONLY
+  MATERIAL COLLECTION CALCULATOR
 
-  These coefficients are illustrative demonstration assumptions.
-  They are NOT verified emission factors or market prices.
+  This calculator performs direct arithmetic using user-entered data.
+
+  It does not estimate:
+  - CO2 or greenhouse gas reductions
+  - Market prices or revenue
+  - Recycling rates
+  - Environmental benefits
+  - Verified material recovery
+
+  No API, database or external service is used.
 */
 
-const MODEL = {
-  plasticCO2: 1.7,
-  ewasteCO2: 2.8,
-
-  plasticValue: 0.35,
-  ewasteValue: 0.90,
-
-  plasticCoins: 5,
-  ewasteCoins: 12,
-  participantCoins: 2,
-
-  maximumInput: 1000000
-};
-
-const currencySymbols = {
-  BDT:"৳",
-  GBP:"£",
-  USD:"$",
-  CAD:"CA$",
-  JPY:"¥",
-  INR:"₹",
-  AUD:"A$",
-  EUR:"€",
-  SGD:"S$"
-};
+const MAXIMUM_INPUT = 1000000;
 
 const $ = id => document.getElementById(id);
 
-function showStatus(message,type){
+const fields = {
+  plastic: $("plasticInput"),
+  ewaste: $("ewasteInput"),
+  people: $("peopleInput")
+};
+
+const outputIds = [
+  "totalResult",
+  "plasticResult",
+  "ewasteResult",
+  "peopleResult",
+  "plasticShareResult",
+  "ewasteShareResult",
+  "perPersonResult"
+];
+
+function showStatus(message, type) {
   const box = $("status");
+
   box.textContent = message;
   box.className = "status " + type;
 }
 
-function validateInput(id,label,integerOnly=false){
-  const field = $(id);
+function validateInput(field, label, integerOnly = false) {
   const raw = field.value.trim();
 
-  if(raw === ""){
-    return {error:label+" is required."};
+  if (raw === "") {
+    return { error: label + " is required." };
   }
 
   const value = Number(raw);
 
-  if(!Number.isFinite(value)){
-    return {error:"Please enter a valid number for "+label+"."};
+  if (!Number.isFinite(value)) {
+    return { error: "Please enter a valid number for " + label + "." };
   }
 
-  if(value < 0){
-    return {error:label+" cannot be negative."};
+  if (value < 0) {
+    return { error: label + " cannot be negative." };
   }
 
-  if(value > MODEL.maximumInput){
-    return {error:label+" exceeds the maximum allowed value."};
+  if (value > MAXIMUM_INPUT) {
+    return {
+      error: label + " cannot exceed " +
+        MAXIMUM_INPUT.toLocaleString("en-US") + "."
+    };
   }
 
-  if(integerOnly && !Number.isInteger(value)){
-    return {error:label+" must be a whole number."};
+  if (integerOnly && !Number.isInteger(value)) {
+    return { error: label + " must be a whole number." };
   }
 
-  return {value};
+  return { value };
 }
 
-function formatMoney(value,currency){
-  try{
-    return new Intl.NumberFormat("en-US",{
-      style:"currency",
-      currency:currency,
-      maximumFractionDigits:2
-    }).format(value);
-  }catch(error){
-    return currencySymbols[currency] + value.toFixed(2);
-  }
+function formatNumber(value, maximumFractionDigits = 2) {
+  return new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits
+  }).format(value);
 }
 
-function calculateImpact(){
+function setOutput(id, value) {
+  $(id).textContent = value;
+}
 
+function calculateImpact() {
   const plasticData = validateInput(
-    "plasticInput","Plastic collected"
+    fields.plastic,
+    "Plastic collected"
   );
 
   const ewasteData = validateInput(
-    "ewasteInput","E-waste collected"
+    fields.ewaste,
+    "E-waste collected"
   );
 
   const peopleData = validateInput(
-    "peopleInput","Community participants",true
+    fields.people,
+    "Community participants",
+    true
   );
 
-  if(plasticData.error){
-    showStatus(plasticData.error,"error");
+  if (plasticData.error) {
+    showStatus(plasticData.error, "error");
     return;
   }
 
-  if(ewasteData.error){
-    showStatus(ewasteData.error,"error");
+  if (ewasteData.error) {
+    showStatus(ewasteData.error, "error");
     return;
   }
 
-  if(peopleData.error){
-    showStatus(peopleData.error,"error");
+  if (peopleData.error) {
+    showStatus(peopleData.error, "error");
     return;
   }
 
@@ -843,7 +908,7 @@ function calculateImpact(){
   const ewaste = ewasteData.value;
   const people = peopleData.value;
 
-  if(plastic===0 && ewaste===0 && people===0){
+  if (plastic === 0 && ewaste === 0 && people === 0) {
     showStatus(
       "Please enter at least one positive value.",
       "error"
@@ -851,76 +916,114 @@ function calculateImpact(){
     return;
   }
 
-  const currency = $("country").value;
+  const total = plastic + ewaste;
 
-  const co2 =
-    plastic*MODEL.plasticCO2 +
-    ewaste*MODEL.ewasteCO2;
+  const plasticShare = total > 0
+    ? (plastic / total) * 100
+    : null;
 
-  const coins = Math.round(
-    plastic*MODEL.plasticCoins +
-    ewaste*MODEL.ewasteCoins +
-    people*MODEL.participantCoins
+  const ewasteShare = total > 0
+    ? (ewaste / total) * 100
+    : null;
+
+  const averagePerParticipant = people > 0
+    ? total / people
+    : null;
+
+  setOutput(
+    "totalResult",
+    formatNumber(total) + " kg"
   );
 
-  const materialValue =
-    plastic*MODEL.plasticValue +
-    ewaste*MODEL.ewasteValue;
+  setOutput(
+    "plasticResult",
+    formatNumber(plastic) + " kg"
+  );
 
-  let level = "Low";
+  setOutput(
+    "ewasteResult",
+    formatNumber(ewaste) + " kg"
+  );
 
-  if(coins>=150) level = "Moderate";
-  if(coins>=300) level = "High";
+  setOutput(
+    "peopleResult",
+    formatNumber(people, 0)
+  );
 
-  $("co2Result").textContent =
-    co2.toFixed(1)+" kg";
+  setOutput(
+    "plasticShareResult",
+    plasticShare === null
+      ? "N/A"
+      : formatNumber(plasticShare) + "%"
+  );
 
-  $("coinResult").textContent =
-    coins.toLocaleString("en-US");
+  setOutput(
+    "ewasteShareResult",
+    ewasteShare === null
+      ? "N/A"
+      : formatNumber(ewasteShare) + "%"
+  );
 
-  $("revenueResult").textContent =
-    formatMoney(materialValue,currency);
+  setOutput(
+    "perPersonResult",
+    averagePerParticipant === null
+      ? "N/A"
+      : formatNumber(averagePerParticipant) + " kg"
+  );
 
-  $("impactResult").textContent = level;
+  let summary =
+    "The entered figures represent " +
+    formatNumber(total) +
+    " kg of combined plastic and e-waste collection data. ";
 
-  $("impactText").textContent =
-    "Based on the demonstration assumptions, your entered data " +
-    "produces an illustrative CO2-equivalent estimate of " +
-    co2.toFixed(1) +
-    " kg, "+coins.toLocaleString("en-US")+
-    " simulated EcoCoins, and an estimated material value of "+
-    formatMoney(materialValue,currency)+
-    ". These are not verified environmental or commercial results.";
+  if (people > 0 && total > 0) {
+    summary +=
+      "The arithmetic average is " +
+      formatNumber(averagePerParticipant) +
+      " kg per entered participant. ";
+  } else if (people === 0 && total > 0) {
+    summary +=
+      "No participants were entered, so a per-participant average cannot be calculated. ";
+  } else {
+    summary +=
+      "No material mass was entered, so material shares cannot be calculated. ";
+  }
+
+  summary +=
+    "These figures describe the submitted data only; they do not confirm recycling or environmental impact.";
+
+  $("impactText").textContent = summary;
 
   showStatus(
-    "Calculation completed. Remember: these results are illustrative estimates, not verified measurements.",
+    "Calculation completed using your entered values.",
     "success"
   );
 }
 
-function clearCalculator(){
-  $("plasticInput").value="";
-  $("ewasteInput").value="";
-  $("peopleInput").value="";
+function clearCalculator() {
+  Object.values(fields).forEach(function(field) {
+    field.value = "";
+  });
 
-  $("co2Result").textContent="—";
-  $("coinResult").textContent="—";
-  $("revenueResult").textContent="—";
-  $("impactResult").textContent="—";
+  outputIds.forEach(function(id) {
+    setOutput(id, "—");
+  });
 
   $("impactText").textContent =
-    "Enter your collection data to see an illustrative estimate.";
+    "Enter collection data to calculate material statistics.";
 
-  $("status").textContent="";
-  $("status").className="status";
+  $("status").textContent = "";
+  $("status").className = "status";
 }
 
 $("calculateBtn").addEventListener(
-  "click",calculateImpact
+  "click",
+  calculateImpact
 );
 
 $("clearBtn").addEventListener(
-  "click",clearCalculator
+  "click",
+  clearCalculator
 );
 
 </script>

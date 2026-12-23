@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b22">
+<meta name="description" content="EcoDrop AI — an environmental intelligence workspace for climate data, research, risk screening and ecosystem observations.">
+<title>EcoDrop AI | Environmental Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<style>
+:root{--bg:#071b22;--panel:#0d2931;--panel2:#102f37;--line:#21434a;--text:#e9f5ef;--muted:#9db8b1;--green:#7be0a2;--green2:#b4f3c7;--blue:#80d8e8;--amber:#f4c66d;--red:#ff8d83;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#16433d55,transparent 32%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:24px 16px;background:#06171d;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 26px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#8ee9ae,#36a987);display:grid;place-items:center;color:#08251d;font-size:21px;font-weight:700}.brand strong{font:700 18px "Space Grotesk"}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:2px}.nav-label{font-size:10px;letter-spacing:1.7px;color:#6f928b;padding:14px 12px 8px}.nav button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;background:transparent;color:#aac3bc;padding:12px;border-radius:11px;margin:2px 0;font-size:13px}.nav button:hover,.nav button.active{background:#173b3c;color:var(--green2)}.nav .ico{width:20px;text-align:center;font-size:16px}.side-note{margin:28px 5px 0;padding:14px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:11px;line-height:1.6}.side-note b{color:var(--green2);display:block;margin-bottom:5px}.main{min-width:0;padding:28px clamp(16px,4vw,54px) 60px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:2px;font-weight:700}.topbar h1{font:600 clamp(24px,3vw,34px) "Space Grotesk";margin:5px 0}.status{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:11px;white-space:nowrap}.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}.view{display:none}.view.active{display:block}.hero{background:linear-gradient(115deg,#123b38,#0c2a32 68%);border:1px solid #2b5c50;border-radius:22px;padding:28px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center;box-shadow:var(--shadow)}.hero h2{font:600 clamp(23px,3vw,35px) "Space Grotesk";line-height:1.16;margin:9px 0 12px}.hero p{color:#b6d0c7;max-width:650px;line-height:1.65;font-size:13px}.hero-orb{width:150px;height:150px;border-radius:50%;margin:auto;background:radial-gradient(circle at 35% 30%,#d3ffcc,#68d69e 25%,#1e8875 58%,#0d3d45 70%);box-shadow:0 0 65px #62db9b55;display:grid;place-items:center;font-size:58px}.btn{border:1px solid #3d7162;background:#1b5948;color:#e9fff0;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700}.btn:hover{filter:brightness(1.15)}.btn.secondary{background:#102f37;border-color:var(--line);color:var(--text)}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px;margin-top:18px}.card{background:linear-gradient(160deg,#102e36,#0b242c);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}.card h3{font:600 15px "Space Grotesk";margin:0 0 8px}.card p{color:var(--muted);font-size:12px;line-height:1.6}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.metric{font:600 26px "Space Grotesk";margin:8px 0 2px}.metric-label{font-size:11px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 12px}.section-head h2{font:600 21px "Space Grotesk";margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.pill{font-size:10px;color:var(--green2);background:#1b493c;padding:5px 9px;border-radius:30px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:11px;color:#b6cec7}.field input,.field select,.field textarea,.chat-input{width:100%;background:#071e25;border:1px solid #31515a;border-radius:9px;color:var(--text);padding:11px 12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.chat-input:focus{border-color:var(--green)}.field textarea{min-height:100px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted)}.small{font-size:10px;color:var(--muted);line-height:1.55}.notice{padding:11px 13px;border:1px solid #705c2d;background:#332d1d;color:#f3d99b;border-radius:10px;font-size:11px;line-height:1.55;margin:12px 0}.success{border-color:#285c48;background:#112f27;color:#aee8c2}.error{border-color:#74413e;background:#351f21;color:#ffc0b8}.chatbox{height:430px;overflow:auto;background:#071e25;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:88%;padding:11px 13px;border-radius:13px;font-size:12px;line-height:1.65;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:#1b5948;color:#f0fff5;border-bottom-right-radius:4px}.bubble.bot{align-self:flex-start;background:#15353d;border:1px solid #28505a;border-bottom-left-radius:4px}.bubble .role{font-size:9px;letter-spacing:1px;color:var(--green);display:block;margin-bottom:4px}.chat-compose{display:flex;gap:8px;margin-top:10px}.chat-compose input{flex:1;min-width:0}.chart-wrap{height:270px;position:relative}.table-wrap{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:11px}th,td{padding:9px 10px;border-bottom:1px solid #214149;text-align:left;white-space:nowrap}th{color:var(--green2);background:#102e35;position:sticky;top:0}td{color:#c5d9d2}.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:4px 7px;font-size:10px;color:var(--muted);margin:2px}.resource{display:block;text-decoration:none;color:var(--green2);padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.resource:hover{color:#fff}.image-preview{width:100%;max-height:320px;object-fit:contain;border-radius:10px;background:#06171d;margin-top:10px}.checkline{display:flex;align-items:center;gap:8px;font-size:12px;color:#c3d9d0;margin:8px 0}.checkline input{accent-color:#62d99b}.footer{margin-top:35px;padding-top:16px;border-top:1px solid var(--line);font-size:10px;color:#76968e;line-height:1.6}.mobile-head{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 8px 10px}.nav{display:flex;overflow-x:auto;gap:4px}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.main{padding:18px 14px 45px}.hero{grid-template-columns:1fr}.hero-orb{display:none}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}}
+@media(max-width:520px){.topbar{align-items:flex-start}.status{font-size:9px}.chatbox{height:390px}.card{padding:14px}.hero{padding:20px}.chat-compose{flex-wrap:wrap}.chat-compose .btn{flex:0 0 auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">✦</div><div><strong>EcoDrop AI</strong><small>ENVIRONMENTAL INTELLIGENCE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-view="overview"><span class="ico">⌂</span>Overview</button>
+    <button data-view="chat"><span class="ico">✧</span>AI Chat</button>
+    <button data-view="data"><span class="ico">▤</span>Data Analyzer</button>
+    <button data-view="climate"><span class="ico">☼</span>Climate Intelligence</button>
+    <button data-view="risk"><span class="ico">◈</span>Risk Assessment</button>
+    <button data-view="research"><span class="ico">⌕</span>Research Assistant</button>
+    <button data-view="ecosystem"><span class="ico">❋</span>Ecosystem Lab</button>
+  </nav>
+  <div class="side-note"><b>Evidence before conclusions.</b>EcoDrop AI separates measured data, calculated indicators and AI-generated explanations. Always check sources before making decisions.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">ECODROP ENVIRONMENTAL SYSTEMS</div><h1 id="pageTitle">Environmental overview</h1></div><div class="status"><i></i>Workspace ready</div></header>
+
+<section class="view active" id="overview">
+  <div class="hero"><div><div class="eyebrow">THE ENVIRONMENT, UNDERSTOOD</div><h2>Turn environmental data into meaningful insight.</h2><p>Explore climate conditions, analyze datasets, screen environmental risks, organize research and document ecosystem observations — in one workspace.</p><button class="btn" data-go="climate">Open Climate Intelligence ↗</button></div><div class="hero-orb">🌍</div></div>
+  <div class="section-head"><div><h2>Intelligence modules</h2><p>Choose a workspace to begin an investigation.</p></div><span class="pill">6 MODULES</span></div>
+  <div class="grid">
+    <div class="card span-4"><h3>✧ Environmental AI Chat</h3><p>Ask environmental questions using an optional pretrained model running in your browser.</p><button class="btn secondary" data-go="chat">Open chat →</button></div>
+    <div class="card span-4"><h3>▤ Data Analyzer</h3><p>Upload CSV files, inspect columns, calculate statistics and visualize real dataset values.</p><button class="btn secondary" data-go="data">Analyze data →</button></div>
+    <div class="card span-4"><h3>☼ Climate Intelligence</h3><p>Retrieve current forecast information and NASA POWER historical climate/solar observations.</p><button class="btn secondary" data-go="climate">Explore climate →</button></div>
+    <div class="card span-4"><h3>◈ Risk Assessment</h3><p>Calculate transparent weather-based screening indicators. Not an official warning system.</p><button class="btn secondary" data-go="risk">Screen risks →</button></div>
+    <div class="card span-4"><h3>⌕ Research Assistant</h3><p>Build research questions, maintain investigation notes and access scientific data sources.</p><button class="btn secondary" data-go="research">Start research →</button></div>
+    <div class="card span-4"><h3>❋ Ecosystem Lab</h3><p>Upload field images, record observations and create structured ecosystem assessment notes.</p><button class="btn secondary" data-go="ecosystem">Open lab →</button></div>
+  </div>
+  <div class="notice">Data access requires an internet connection. The AI chat uses a hosted model and does not download model files to the visitor's device. No AI inference API key is used.</div>
+</section>
+
+<section class="view" id="chat">
+  <div class="section-head"><div><h2>Environmental AI Chat</h2><p>Environmental topics only · Hosted AI · No model download in the judge’s browser.</p></div><span class="pill">NO DOWNLOAD</span></div>
+  <div class="card">
+    <div class="row"><div><b style="font-size:12px">Cloudflare Workers AI · GLM-4.7-Flash</b><div class="small">Hosted inference · Model runs on Cloudflare infrastructure</div></div><span class="pill">HOSTED MODEL</span></div>
+    <div class="notice" id="modelStatus">Hosted AI connection is not configured yet. Deploy the chat Worker, then set CHAT_API_URL in this file to your Worker endpoint. No model download is required in the browser.</div>
+    <div class="chatbox" id="chatMessages"><div class="bubble bot"><span class="role">ECODROP AI</span>Hello! I can help with environmental science, climate, biodiversity, pollution, conservation, sustainability and environmental data. What would you like to investigate?</div></div>
+    <div class="chat-compose"><input class="chat-input" id="chatInput" placeholder="Ask an environmental question…" maxlength="1200"><button class="btn" id="sendChat">Send</button><button class="btn ghost" id="clearChat">Clear</button></div>
+    <p class="small">AI answers are generated by a hosted provider. Topic filtering is not perfect; verify scientific claims using primary sources. Do not use this chat for emergency decisions.</p>
+  </div>
+</section>
+
+<section class="view" id="data">
+  <div class="section-head"><div><h2>Environmental Data Analyzer</h2><p>Analyze your own CSV data locally in this browser tab.</p></div><span class="pill">CLIENT-SIDE ANALYSIS</span></div>
+  <div class="card">
+    <div class="field"><label for="csvFile">Upload a CSV dataset</label><input type="file" id="csvFile" accept=".csv,text/csv"></div>
+    <div class="small">Your CSV is parsed in this browser; it is not uploaded to an EcoDrop server. Include column headers in the first row.</div>
+    <div id="dataStatus" class="small" style="margin-top:12px">No dataset loaded.</div>
+  </div>
+  <div class="grid" id="dataMetrics"></div>
+  <div class="grid">
+    <div class="card span-7"><h3>Dataset visualization</h3><div class="field"><label for="xColumn">Category / X column</label><select id="xColumn" disabled></select></div><div class="field"><label for="yColumn">Numeric / Y column</label><select id="yColumn" disabled></select></div><button class="btn secondary" id="plotData" disabled>Generate chart</button><div class="chart-wrap"><canvas id="dataChart"></canvas></div></div>
+    <div class="card span-5"><h3>Numeric summary</h3><div class="table-wrap" id="statsTable"><p class="small" style="padding:12px">Upload a CSV to calculate summary statistics.</p></div></div>
+    <div class="card span-12"><h3>Data preview</h3><div class="table-wrap" id="dataPreview"><p class="small" style="padding:12px">Your first rows will appear here.</p></div></div>
+  </div>
+</section>
+
+<section class="view" id="climate">
+  <div class="section-head"><div><h2>Climate Intelligence</h2><p>Live forecast data and NASA POWER historical observations.</p></div><span class="pill">REAL DATA SOURCES</span></div>
+  <div class="card">
+    <div class="row"><div class="field"><label for="place">Place / city</label><input id="place" value="Dhaka" placeholder="e.g. Dhaka"></div><div class="field"><label for="lat">Latitude</label><input id="lat" type="number" step="any" value="23.8103"></div><div class="field"><label for="lon">Longitude</label><input id="lon" type="number" step="any" value="90.4125"></div></div>
+    <div class="row"><button class="btn" id="getClimate">Fetch forecast</button><button class="btn secondary" id="getPower">Fetch NASA POWER history</button></div>
+    <div class="small" style="margin-top:9px">You can enter coordinates directly. City lookup is not required. Forecast: Open-Meteo. Historical daily data: NASA POWER.</div>
+    <div id="climateStatus" class="small" style="margin-top:10px">No climate data loaded yet.</div>
+  </div>
+  <div class="grid" id="climateMetrics"></div>
+  <div class="grid"><div class="card span-7"><h3>Forecast temperature & precipitation</h3><div class="chart-wrap"><canvas id="climateChart"></canvas></div></div><div class="card span-5"><h3>NASA POWER historical summary</h3><div id="powerSummary" class="small">Fetch NASA POWER data to view the latest returned daily values and period summary.</div></div></div>
+</section>
+
+<section class="view" id="risk">
+  <div class="section-head"><div><h2>Environmental Risk Assessment</h2><p>Transparent screening indicators based on observed forecast variables.</p></div><span class="pill">SCREENING, NOT WARNING</span></div>
+  <div class="notice">This module does not predict disasters or replace government alerts. It uses simple, visible thresholds on forecast rainfall, temperature and wind. Local geography, drainage, river levels, exposure and official warnings are not included.</div>
+  <div class="card"><h3>Assessment location</h3><div class="row"><div class="field"><label for="riskLat">Latitude</label><input id="riskLat" type="number" step="any" value="23.8103"></div><div class="field"><label for="riskLon">Longitude</label><input id="riskLon" type="number" step="any" value="90.4125"></div></div><button class="btn" id="runRisk">Run weather screening</button><div id="riskStatus" class="small" style="margin-top:10px">Fetch data to calculate indicators.</div></div>
+  <div class="grid" id="riskResults"></div>
+  <div class="card" style="margin-top:15px"><h3>How to interpret</h3><p>Rainfall and heat indicators are threshold-based signals, not calibrated probabilities. Wind speed is shown as a context indicator. Review official meteorological and disaster-management sources before taking action.</p><a class="resource" href="https://www.bmd.gov.bd/" target="_blank" rel="noopener">Bangladesh Meteorological Department ↗</a><a class="resource" href="https://www.bwdb.gov.bd/" target="_blank" rel="noopener">Bangladesh Water Development Board ↗</a></div>
+</section>
+
+<section class="view" id="research">
+  <div class="section-head"><div><h2>Environmental Research Assistant</h2><p>Organize a research investigation and find primary scientific sources.</p></div><span class="pill">RESEARCH WORKSPACE</span></div>
+  <div class="grid">
+    <div class="card span-7"><h3>Research question builder</h3><div class="field"><label for="researchTopic">Environmental topic</label><input id="researchTopic" placeholder="e.g. Urban heat in Dhaka"></div><div class="field"><label for="researchQuestion">Research question</label><textarea id="researchQuestion" placeholder="What measurable environmental question do you want to investigate?"></textarea></div><div class="field"><label for="researchHypothesis">Hypothesis / expected relationship</label><textarea id="researchHypothesis" placeholder="What relationship do you expect, and why?"></textarea></div><div class="field"><label for="researchMethod">Data and method</label><textarea id="researchMethod" placeholder="What dataset, variables and analysis could answer the question?"></textarea></div><button class="btn" id="saveResearch">Save research note in this browser</button><button class="btn secondary" id="exportResearch">Export note</button><div id="researchStatus" class="small" style="margin-top:10px">Notes are stored in this browser's local storage.</div></div>
+    <div class="card span-5"><h3>Scientific source directory</h3>
+      <a class="resource" href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER — meteorology & solar data ↗</a>
+      <a class="resource" href="https://climate.nasa.gov/" target="_blank" rel="noopener">NASA Climate Change ↗</a>
+      <a class="resource" href="https://www.ipcc.ch/reports/" target="_blank" rel="noopener">IPCC Assessment Reports ↗</a>
+      <a class="resource" href="https://www.unep.org/resources" target="_blank" rel="noopener">UN Environment Programme ↗</a>
+      <a class="resource" href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF — biodiversity occurrence data ↗</a>
+      <a class="resource" href="https://www.globalforestwatch.org/" target="_blank" rel="noopener">Global Forest Watch ↗</a>
+      <a class="resource" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo — weather API ↗</a>
+      <a class="resource" href="https://earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Earthdata ↗</a>
+    </div>
+    <div class="card span-12"><h3>Saved investigation note</h3><div id="savedResearch" class="small">No saved research note yet.</div></div>
+  </div>
+</section>
+
+<section class="view" id="ecosystem">
+  <div class="section-head"><div><h2>Image & Ecosystem Lab</h2><p>Document field observations and create a traceable ecosystem assessment.</p></div><span class="pill">OBSERVATION WORKSPACE</span></div>
+  <div class="notice">This version provides image documentation and structured human-led observation. It does not claim to automatically identify species, measure pollution or diagnose ecosystem health from a photo.</div>
+  <div class="grid">
+    <div class="card span-6"><h3>Field image</h3><div class="field"><label for="ecoImage">Choose an image</label><input type="file" id="ecoImage" accept="image/*"></div><img id="ecoPreview" class="image-preview" alt="Uploaded ecosystem observation preview" hidden><div class="small" id="imageInfo">Image preview stays in your browser tab.</div></div>
+    <div class="card span-6"><h3>Observation record</h3><div class="field"><label for="ecoLocation">Location / site name</label><input id="ecoLocation" placeholder="Site name or coordinates"></div><div class="field"><label for="ecoHabitat">Habitat type</label><select id="ecoHabitat"><option>Urban green space</option><option>River / freshwater</option><option>Coastal / marine</option><option>Forest</option><option>Wetland</option><option>Agricultural land</option><option>Other / unknown</option></select></div><div class="field"><label for="ecoDate">Observation date</label><input id="ecoDate" type="date"></div><div class="field"><label for="ecoNotes">Visible observations (describe only what can be seen)</label><textarea id="ecoNotes" placeholder="Describe vegetation, water appearance, visible litter, habitat features, organisms, and uncertainty."></textarea></div></div>
+    <div class="card span-12"><h3>Structured field checklist</h3><div class="grid">
+      <div class="span-4"><label class="checkline"><input type="checkbox" value="Vegetation visible" class="ecoCheck"> Vegetation visible</label><label class="checkline"><input type="checkbox" value="Water body visible" class="ecoCheck"> Water body visible</label></div>
+      <div class="span-4"><label class="checkline"><input type="checkbox" value="Wildlife visible" class="ecoCheck"> Wildlife visible</label><label class="checkline"><input type="checkbox" value="Human activity visible" class="ecoCheck"> Human activity visible</label></div>
+      <div class="span-4"><label class="checkline"><input type="checkbox" value="Visible litter" class="ecoCheck"> Visible litter</label><label class="checkline"><input type="checkbox" value="Erosion / exposed soil" class="ecoCheck"> Erosion / exposed soil</label></div>
+    </div><button class="btn" id="createEcoReport">Generate observation report</button><button class="btn secondary" id="downloadEcoReport">Download report</button><div id="ecoReport" class="small" style="margin-top:12px">Your report will appear here. Reports are based on the observations you enter.</div></div>
+  </div>
+</section>
+
+<div class="footer">EcoDrop AI · Environmental Intelligence Platform · Data sources are credited within each module. This tool is for educational research and preliminary analysis, not emergency response or professional environmental certification.</div>
+</main></div>
+<script>
+const $ = id => document.getElementById(id);
+const views = ["overview","chat","data","climate","risk","research","ecosystem"];
+const titles = {overview:"Environmental overview",chat:"Environmental AI Chat",data:"Environmental Data Analyzer",climate:"Climate Intelligence",risk:"Risk Assessment",research:"Research Assistant",ecosystem:"Image & Ecosystem Lab"};
+function showView(name){if(!views.includes(name))return;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("pageTitle").textContent=titles[name];window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));
+function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setNotice(el,msg,kind=""){el.className="notice "+kind;el.textContent=msg;}
+function addBubble(role,text){const d=document.createElement("div");d.className="bubble "+(role==="user"?"user":"bot");const label=document.createElement("span");label.className="role";label.textContent=role==="user"?"YOU":"ECODROP AI";d.append(label,document.createTextNode(text));$("chatMessages").append(d);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;return d;}
+
+// Set this to the deployed chat Worker URL, including /api/chat.
+const CHAT_API_URL = "https://YOUR-CHAT-WORKER.workers.dev/api/chat";
+let chatHistory=[];
+const envTerms=/environment|climate|weather|global warming|warming|carbon|co2|emission|pollution|air quality|water quality|river|ocean|marine|plastic|waste|recycl|biodivers|ecosystem|forest|deforest|wildlife|species|habitat|conservation|sustainab|renewable|solar|wind energy|flood|drought|heatwave|rainfall|temperature|precipitation|soil|agriculture|crop|wetland|coral|ozone|greenhouse|sdg|নদী|পরিবেশ|জলবায়ু|দূষণ|বায়ু|পানি|বন|বন্যপ্রাণী|জীববৈচিত্র্য|প্লাস্টিক|বর্জ্য|তাপমাত্রা|বৃষ্টি|বন্যা|খরা|সৌর|পরিষ্কার শক্তি/i;
+function renderChatConnection(){
+  const configured=!CHAT_API_URL.includes("YOUR-CHAT-WORKER");
+  $("modelStatus").textContent=configured
+    ?"Hosted AI endpoint configured. No model download is required in this browser."
+    :"Hosted AI is ready to connect. Deploy the chat Worker, then replace CHAT_API_URL with its /api/chat address.";
+}
+async function sendChat(){
+  const input=$("chatInput"),q=input.value.trim();if(!q)return;
+  addBubble("user",q);input.value="";
+  if(!envTerms.test(q)){
+    addBubble("bot","I’m EcoDrop AI, focused on environmental topics. Try climate science, biodiversity, pollution, conservation, sustainability or environmental data.");
+    return;
+  }
+  if(CHAT_API_URL.includes("YOUR-CHAT-WORKER")){
+    addBubble("bot","The hosted AI service is not connected yet. Deploy the backend Worker and set its URL in CHAT_API_URL.");
+    return;
+  }
+  $("sendChat").disabled=true;
+  const pending=addBubble("bot","Connecting to EcoDrop AI…");
+  try{
+    const messages=[...chatHistory,{role:"user",content:q}].slice(-8);
+    const response=await fetch(CHAT_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages})});
+    const payload=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(payload.error||`AI service returned HTTP ${response.status}.`);
+    const answer=String(payload.response||"").trim();
+    if(!answer)throw new Error("The AI service returned an empty response.");
+    pending.textContent=answer;
+    chatHistory.push({role:"user",content:q},{role:"assistant",content:answer});
+    chatHistory=chatHistory.slice(-10);
+  }catch(error){
+    pending.textContent="I couldn't reach the hosted AI service. "+(error?.message||"Please try again.");
+  }finally{$("sendChat").disabled=false;$("chatInput").focus();$("chatMessages").scrollTop=$("chatMessages").scrollHeight;}
+}
+$("sendChat").addEventListener("click",sendChat);
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat();}});
+$("clearChat").addEventListener("click",()=>{chatHistory=[];$("chatMessages").innerHTML='<div class="bubble bot"><span class="role">ECODROP AI</span>New environmental conversation. What would you like to investigate?</div>';});
+renderChatConnection();
+
+// CSV analysis
+let csvRows=[],csvHeaders=[],dataChart=null;
+$("csvFile").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;if(!window.Papa){$("dataStatus").textContent="CSV parser library failed to load. Refresh and try again.";return;}
+$("dataStatus").textContent="Reading "+file.name+"…";
+Papa.parse(file,{header:true,dynamicTyping:true,skipEmptyLines:true,complete:r=>{csvRows=r.data.filter(row=>Object.keys(row).length);csvHeaders=r.meta.fields||[];if(!csvRows.length||!csvHeaders.length){$("dataStatus").textContent="No usable rows or headers found.";return;}renderData();},error:err=>$("dataStatus").textContent="CSV error: "+err.message});});
+function numericValues(key){return csvRows.map(r=>Number(r[key])).filter(v=>Number.isFinite(v));}
+function stats(arr){const s=[...arr].sort((a,b)=>a-b),n=s.length;if(!n)return null;const mean=arr.reduce((a,b)=>a+b,0)/n;return{n,min:s[0],max:s[n-1],mean,median:n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};}
+function renderData(){
+$("dataStatus").textContent=`Loaded ${csvRows.length.toLocaleString()} rows and ${csvHeaders.length} columns. Values are analyzed in this browser.`;
+$("xColumn").innerHTML=csvHeaders.map(h=>`<option value="${safeText(h)}">${safeText(h)}</option>`).join("");
+const numeric=csvHeaders.filter(h=>numericValues(h).length>0);$("yColumn").innerHTML=numeric.map(h=>`<option value="${safeText(h)}">${safeText(h)}</option>`).join("");$("xColumn").disabled=false;$("yColumn").disabled=!numeric.length;$("plotData").disabled=!numeric.length;
+$("dataMetrics").innerHTML=`<div class="card span-4"><div class="metric">${csvRows.length.toLocaleString()}</div><div class="metric-label">Rows</div></div><div class="card span-4"><div class="metric">${csvHeaders.length}</div><div class="metric-label">Columns</div></div><div class="card span-4"><div class="metric">${numeric.length}</div><div class="metric-label">Numeric columns</div></div>`;
+let html="<table><thead><tr><th>Column</th><th>Count</th><th>Mean</th><th>Median</th><th>Min</th><th>Max</th></tr></thead><tbody>";
+numeric.forEach(h=>{const s=stats(numericValues(h));html+=`<tr><td>${safeText(h)}</td><td>${s.n}</td><td>${s.mean.toFixed(3)}</td><td>${s.median.toFixed(3)}</td><td>${s.min}</td><td>${s.max}</td></tr>`;});html+="</tbody></table>";
+$("statsTable").innerHTML=numeric.length?html:"<p class='small' style='padding:12px'>No numeric columns were detected.</p>";
+const preview=csvRows.slice(0,12);$("dataPreview").innerHTML="<table><thead><tr>"+csvHeaders.map(h=>`<th>${safeText(h)}</th>`).join("")+"</tr></thead><tbody>"+preview.map(r=>"<tr>"+csvHeaders.map(h=>`<td>${safeText(r[h])}</td>`).join("")+"</tr>").join("")+"</tbody></table>";
+if(numeric.length)plotData();
+}
+function plotData(){if(!csvRows.length)return;const x=$("xColumn").value,y=$("yColumn").value;if(!y)return;const labels=csvRows.slice(0,250).map((r,i)=>String(r[x]??i));const values=csvRows.slice(0,250).map(r=>Number(r[y])).map(v=>Number.isFinite(v)?v:null);if(dataChart)dataChart.destroy();dataChart=new Chart($("dataChart"),{type:"line",data:{labels,datasets:[{label:y,data:values,borderColor:"#7be0a2",backgroundColor:"#7be0a222",pointRadius:2,tension:.2,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#cde4da"}}},scales:{x:{ticks:{color:"#9db8b1",maxTicksLimit:8},grid:{color:"#21434a"}},y:{ticks:{color:"#9db8b1"},grid:{color:"#21434a"}}}}});}
+$("plotData").addEventListener("click",plotData);
+
+// Climate data: Open-Meteo forecast and NASA POWER daily history
+let climatePayload=null,powerPayload=null,climateChart=null;
+function coords(){const lat=Number($("lat").value),lon=Number($("lon").value);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw new Error("Enter valid latitude (−90 to 90) and longitude (−180 to 180).");return{lat,lon};}
+async function fetchForecast(lat,lon){const u=new URL("https://api.open-meteo.com/v1/forecast");u.search=new URLSearchParams({latitude:lat,longitude:lon,current:"temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m",hourly:"temperature_2m,precipitation_probability,precipitation",daily:"temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max",forecast_days:"7",timezone:"auto"});const r=await fetch(u);if(!r.ok)throw new Error("Open-Meteo request failed ("+r.status+").");return r.json();}
+function renderClimate(d){climatePayload=d;const c=d.current||{};const cards=[["Temperature",c.temperature_2m, "°C"],["Humidity",c.relative_humidity_2m,"%"],["Precipitation",c.precipitation,"mm"],["Wind speed",c.wind_speed_10m,"km/h"]];$("climateMetrics").innerHTML=cards.map(([k,v,u])=>`<div class="card span-3"><div class="metric">${v??"—"}${v===undefined?"":u}</div><div class="metric-label">${k} · current</div></div>`).join("");
+const h=d.hourly||{},times=h.time||[];const n=Math.min(48,times.length);if(climateChart)climateChart.destroy();climateChart=new Chart($("climateChart"),{type:"line",data:{labels:times.slice(0,n).map(t=>t.slice(5,16)),datasets:[{label:"Temperature °C",data:(h.temperature_2m||[]).slice(0,n),borderColor:"#7be0a2",yAxisID:"y",tension:.25},{label:"Precipitation mm",data:(h.precipitation||[]).slice(0,n),borderColor:"#80d8e8",yAxisID:"y1",tension:.2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#cde4da"}}},scales:{x:{ticks:{color:"#9db8b1",maxTicksLimit:8},grid:{color:"#21434a"}},y:{position:"left",ticks:{color:"#9db8b1"},grid:{color:"#21434a"}},y1:{position:"right",ticks:{color:"#9db8b1"},grid:{drawOnChartArea:false}}}}});}
+$("getClimate").addEventListener("click",async()=>{try{$("climateStatus").textContent="Fetching forecast…";const {lat,lon}=coords();const d=await fetchForecast(lat,lon);renderClimate(d);$("climateStatus").textContent=`Forecast retrieved from Open-Meteo for ${$("place").value||"selected coordinates"} · timezone ${d.timezone||"not supplied"}.`; }catch(e){$("climateStatus").textContent=e.message;}});
+$("getPower").addEventListener("click",async()=>{try{const {lat,lon}=coords();$("climateStatus").textContent="Requesting NASA POWER daily data…";const end=new Date(Date.now()-86400000),start=new Date(end);start.setDate(start.getDate()-29);const fmt=d=>d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0");const u=new URL("https://power.larc.nasa.gov/api/temporal/daily/point");u.search=new URLSearchParams({parameters:"T2M,PRECTOTCORR,ALLSKY_SFC_SW_DWN",community:"RE",longitude:lon,latitude:lat,start:fmt(start),end:fmt(end),format:"JSON"});const r=await fetch(u);if(!r.ok)throw new Error("NASA POWER request failed ("+r.status+").");const d=await r.json();powerPayload=d;const p=d.properties?.parameter||{};function latest(obj){const entries=Object.entries(obj||{}).filter(([k,v])=>k!=="-999"&&Number.isFinite(Number(v)));return entries.length?entries[entries.length-1][1]:null;}const t=latest(p.T2M),rain=latest(p.PRECTOTCORR),solar=latest(p.ALLSKY_SFC_SW_DWN);$("powerSummary").innerHTML=`<div class="metric">${t??"—"} °C</div><div class="metric-label">Latest returned daily mean temperature</div><p>Precipitation: <b>${rain??"—"} mm/day</b><br>Solar radiation: <b>${solar??"—"} kWh/m²/day</b></p><p>Period: ${fmt(start)} – ${fmt(end)}. Missing-value codes are excluded from latest-value lookup.</p><p class="small">Source: NASA POWER Daily API. Values are gridded estimates, not on-site sensor readings.</p>`;$("climateStatus").textContent="NASA POWER historical daily data retrieved.";}catch(e){$("climateStatus").textContent=e.message;}});
+$("getClimate").click();
+
+// Risk indicators use Open-Meteo daily forecast values with explicit heuristic thresholds.
+$("runRisk").addEventListener("click",async()=>{try{$("riskStatus").textContent="Fetching forecast variables…";$("riskResults").innerHTML="";const lat=Number($("riskLat").value),lon=Number($("riskLon").value);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw new Error("Enter valid coordinates.");const u=new URL("https://api.open-meteo.com/v1/forecast");u.search=new URLSearchParams({latitude:lat,longitude:lon,daily:"precipitation_sum,temperature_2m_max,wind_speed_10m_max",forecast_days:"7",timezone:"auto"});const r=await fetch(u);if(!r.ok)throw new Error("Forecast request failed.");const d=await r.json(),p=d.daily||{};const maxRain=Math.max(...(p.precipitation_sum||[0]).map(Number)),maxTemp=Math.max(...(p.temperature_2m_max||[0]).map(Number)),maxWind=Math.max(...(p.wind_speed_10m_max||[0]).map(Number));
+const level=(v,mid,high)=>v>=high?["Elevated screening signal","red"]:v>=mid?["Watch-level signal","amber"]:["No threshold signal","green"];
+const items=[["Heavy-rain screening",maxRain,"mm / day",level(maxRain,30,60),"Based on maximum daily forecast precipitation; not a flood forecast."],["High-temperature screening",maxTemp,"°C",level(maxTemp,35,40),"Based on maximum forecast daily temperature; not a heat-health warning."],["Strong-wind context",maxWind,"km/h",level(maxWind,35,55),"Wind-speed context only; not a storm warning."]];
+$("riskResults").innerHTML=items.map(([name,v,unit,l,desc])=>`<div class="card span-4"><div class="metric">${Number.isFinite(v)?v.toFixed(1):"—"} ${unit}</div><h3>${name}</h3><span class="tag">${l[0]}</span><p>${desc}</p></div>`).join("");$("riskStatus").textContent="Screening calculated from a 7-day Open-Meteo forecast. Thresholds are simple heuristics, not locally calibrated risk probabilities.";}catch(e){$("riskStatus").textContent=e.message;}});
+
+// Research notes
+function researchData(){return{topic:$("researchTopic").value,question:$("researchQuestion").value,hypothesis:$("researchHypothesis").value,method:$("researchMethod").value,updated:new Date().toISOString()};}
+function showSavedResearch(){const raw=localStorage.getItem("ecodrop_research_note");if(!raw){$("savedResearch").textContent="No saved research note yet.";return;}try{const d=JSON.parse(raw);$("savedResearch").innerHTML=`<b>${safeText(d.topic||"Untitled investigation")}</b><p><b>Question:</b> ${safeText(d.question)}</p><p><b>Hypothesis:</b> ${safeText(d.hypothesis)}</p><p><b>Method:</b> ${safeText(d.method)}</p><p class="small">Saved ${safeText(d.updated)}</p>`;}catch{$("savedResearch").textContent="Saved note could not be read.";}}
+$("saveResearch").addEventListener("click",()=>{const d=researchData();if(!d.topic&&!d.question){$("researchStatus").textContent="Add a topic or research question first.";return;}localStorage.setItem("ecodrop_research_note",JSON.stringify(d));$("researchStatus").textContent="Research note saved in this browser.";showSavedResearch();});
+$("exportResearch").addEventListener("click",()=>{const d=researchData();const blob=new Blob([JSON.stringify(d,null,2)],{type:"application/json"});downloadBlob(blob,"ecodrop-research-note.json");});
+showSavedResearch();
+
+// Ecosystem observation workspace
+let ecoReportText="";
+$("ecoDate").value=new Date().toISOString().slice(0,10);
+$("ecoImage").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/"))return;const url=URL.createObjectURL(f);$("ecoPreview").src=url;$("ecoPreview").hidden=false;$("imageInfo").textContent=`Selected image: ${f.name} · ${(f.size/1024/1024).toFixed(2)} MB. It is previewed locally.`;});
+$("createEcoReport").addEventListener("click",()=>{const checks=[...document.querySelectorAll(".ecoCheck:checked")].map(x=>x.value);ecoReportText=["ECODROP AI — ECOSYSTEM FIELD OBSERVATION","",`Site: ${$("ecoLocation").value||"Not supplied"}`,`Habitat: ${$("ecoHabitat").value}`,`Date: ${$("ecoDate").value||"Not supplied"}`,`Image: ${$("ecoImage").files[0]?.name||"No image attached"}`,"", "Checklist:",...(checks.length?checks.map(x=>"- "+x):["- No checklist items selected"]),"","Field notes:",$("ecoNotes").value||"No notes supplied.","","Interpretation note: This report records user-entered visual observations only. It does not automatically identify species, quantify pollution, or certify ecosystem condition.","","Generated: "+new Date().toISOString()].join("\n");$("ecoReport").textContent=ecoReportText;});
+$("downloadEcoReport").addEventListener("click",()=>{if(!ecoReportText){$("ecoReport").textContent="Generate the report first.";return;}downloadBlob(new Blob([ecoReportText],{type:"text/plain"}),"ecodrop-ecosystem-observation.txt");});
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+</script>
+</body>
+</html>

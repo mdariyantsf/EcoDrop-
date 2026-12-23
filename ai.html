@@ -1,312 +1,452 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>AI Climate Intelligence | EcoDrop</title>
+<meta name="theme-color" content="#f5faf6">
+<meta name="description" content="Explore weather conditions and NASA POWER environmental datasets with EcoDrop Climate Intelligence.">
+<title>Climate Intelligence Lab | EcoDrop</title>
 
 <style>
 :root {
-  --bg:#ffffff;
-  --panel:#ffffff;
-  --panel2:#f7faf8;
-  --green:#159b60;
-  --green2:#167b4d;
-  --text:#183326;
-  --muted:#64776b;
-  --border:#e1eae4;
-  --red:#d94343;
-  --yellow:#a87516;
+  --bg:#f5f9f6;
+  --surface:#ffffff;
+  --surface-soft:#f0f7f2;
+  --green:#168653;
+  --green-dark:#106b40;
+  --green-light:#e5f5eb;
+  --text:#173b29;
+  --muted:#687b70;
+  --border:#dce9df;
+  --red:#c83f3f;
+  --amber:#956414;
+  --shadow:0 12px 35px rgba(25,75,45,.07);
 }
 
 * {box-sizing:border-box}
 
 body {
   margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:#ffffff;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  background:var(--bg);
   color:var(--text);
   min-height:100vh;
 }
 
-/* HEADER */
+button,select {font:inherit}
 
 header {
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:20px;
   padding:17px 6%;
+  background:rgba(255,255,255,.96);
   border-bottom:1px solid var(--border);
-  background:#ffffff;
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:20;
+  backdrop-filter:blur(12px);
 }
 
 .logo {
-  font-size:23px;
-  font-weight:800;
+  font-size:24px;
+  font-weight:850;
+  letter-spacing:-1px;
   color:var(--green);
 }
 
 nav {
   display:flex;
-  gap:20px;
+  align-items:center;
+  gap:23px;
   flex-wrap:wrap;
 }
 
 nav a {
-  color:#53685b;
+  color:var(--muted);
   text-decoration:none;
   font-size:14px;
+  font-weight:600;
+  transition:color .2s;
 }
 
-nav a:hover {
-  color:var(--green);
-}
-
-/* MAIN NAVIGATION */
+nav a:hover {color:var(--green)}
 
 .container {
-  width:min(1100px,92%);
-  margin:35px auto;
+  width:min(1120px,92%);
+  margin:32px auto 55px;
 }
-
-/* PAGE TABS */
 
 .tabs {
   display:flex;
-  gap:10px;
+  gap:9px;
   overflow-x:auto;
-  padding:12px 0 22px;
+  padding:8px 0 23px;
   scrollbar-width:thin;
 }
 
 .tabs a {
-  white-space:nowrap;
-  color:#52675a;
-  text-decoration:none;
-  border:1px solid #dce8e0;
-  background:#f7faf8;
-  padding:10px 15px;
+  flex-shrink:0;
+  padding:10px 16px;
+  border:1px solid var(--border);
   border-radius:30px;
+  background:var(--surface);
+  color:var(--muted);
+  text-decoration:none;
   font-size:13px;
+  font-weight:650;
   transition:.2s;
 }
 
-.tabs a.active,
-.tabs a:hover {
-  color:#ffffff;
+.tabs a:hover,.tabs a.active {
   background:var(--green);
+  color:white;
   border-color:var(--green);
 }
 
-/* HERO */
-
 .hero {
-  margin-bottom:28px;
+  position:relative;
+  overflow:hidden;
+  padding:38px;
+  margin:8px 0 25px;
+  border:1px solid #d9ebdf;
+  border-radius:24px;
+  background:linear-gradient(120deg,#eaf7ee,#f9fcfa 70%);
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  right:-65px;
+  top:-85px;
+  border-radius:50%;
+  background:rgba(22,134,83,.07);
 }
 
 .eyebrow {
   color:var(--green);
-  font-size:12px;
+  font-size:11px;
   letter-spacing:2px;
-  font-weight:bold;
+  font-weight:800;
 }
 
 h1 {
-  font-size:clamp(30px,5vw,48px);
-  margin:10px 0;
-  color:#173c29;
+  font-size:clamp(32px,5vw,49px);
+  letter-spacing:-1.7px;
+  line-height:1.12;
+  margin:13px 0;
+  color:#173b29;
 }
 
 .hero p {
+  max-width:730px;
   color:var(--muted);
-  line-height:1.7;
-  max-width:750px;
+  line-height:1.8;
+  font-size:15px;
+  margin-bottom:0;
 }
 
-/* GRID */
+.section-heading {
+  margin:30px 0 15px;
+}
+
+.section-heading h2 {
+  margin:0 0 6px;
+  font-size:21px;
+}
+
+.section-heading p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
 
 .grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:20px;
+  align-items:start;
 }
 
-/* CARDS */
-
 .card {
-  background:linear-gradient(145deg,#ffffff,#f8fbf9);
+  min-width:0;
+  background:var(--surface);
   border:1px solid var(--border);
-  border-radius:18px;
-  padding:23px;
+  border-radius:19px;
+  padding:24px;
   margin-bottom:20px;
-  box-shadow:0 8px 25px rgba(20,60,35,.055);
+  box-shadow:var(--shadow);
 }
 
 .card h2 {
-  font-size:20px;
-  margin:0 0 10px;
-  color:#183d2a;
+  margin:0 0 9px;
+  font-size:19px;
+  letter-spacing:-.3px;
 }
 
-.card p {
+.card-description {
   color:var(--muted);
-  line-height:1.65;
-  font-size:14px;
+  font-size:13px;
+  line-height:1.7;
+  margin:0 0 19px;
 }
 
-/* INPUTS */
-
-label {
+.label {
   display:block;
+  color:var(--green-dark);
   font-size:13px;
-  color:var(--green2);
+  font-weight:700;
   margin:17px 0 8px;
 }
 
-input,select {
+select {
   width:100%;
-  padding:13px;
-  border-radius:10px;
-  background:#ffffff;
+  padding:13px 14px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#fff;
   color:var(--text);
-  border:1px solid #dce8e0;
   outline:none;
 }
 
-input:focus,
 select:focus {
   border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(22,134,83,.1);
 }
 
-/* BUTTONS */
-
-button {
-  background:var(--green);
-  color:#ffffff;
-  border:0;
-  padding:13px 18px;
-  border-radius:10px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:17px;
+.button {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
   width:100%;
-}
-
-button:hover {
-  filter:brightness(1.08);
-}
-
-button:disabled {
-  opacity:.55;
-  cursor:wait;
-}
-
-/* RESULTS */
-
-.result {
+  padding:13px 17px;
   margin-top:17px;
-  padding:15px;
+  border:0;
   border-radius:11px;
-  background:#f4f9f6;
-  border:1px solid var(--border);
-  color:var(--muted);
-  line-height:1.7;
-  font-size:14px;
-  overflow-wrap:anywhere;
+  background:var(--green);
+  color:white;
+  font-weight:750;
+  cursor:pointer;
+  transition:background .2s,transform .2s;
 }
 
-.result strong {
-  color:var(--green2);
+.button:hover:not(:disabled) {
+  background:var(--green-dark);
+  transform:translateY(-1px);
 }
 
-/* STATS */
+.button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.button.secondary {
+  background:var(--green-light);
+  color:var(--green-dark);
+  border:1px solid #cce7d5;
+}
+
+.button.secondary:hover:not(:disabled) {
+  background:#d8efdf;
+}
 
 .stats {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:10px;
-  margin-top:17px;
+  margin-top:19px;
 }
 
 .stat {
-  background:#f5f9f6;
+  padding:15px 12px;
+  background:var(--surface-soft);
   border:1px solid var(--border);
-  border-radius:12px;
-  padding:14px;
+  border-radius:13px;
+  min-width:0;
 }
 
 .stat small {
-  color:var(--muted);
   display:block;
-  margin-bottom:8px;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:9px;
 }
 
 .stat strong {
-  font-size:21px;
-  color:var(--green2);
+  display:block;
+  color:var(--green-dark);
+  font-size:clamp(16px,2vw,21px);
+  overflow-wrap:anywhere;
 }
 
-/* NOTICE */
-
-.notice {
-  background:#fffaf0;
-  border:1px solid #f0dfb7;
-  color:#806020;
-  padding:13px;
-  border-radius:10px;
-  font-size:13px;
-  line-height:1.6;
-  margin-top:15px;
-}
-
-.error {
-  color:var(--red);
-}
-
-.success {
-  color:var(--green2);
-}
-
-/* FOOTER */
-
-footer {
-  border-top:1px solid var(--border);
-  text-align:center;
-  padding:28px 15px;
+.result {
+  margin-top:17px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#f7faf8;
   color:var(--muted);
   font-size:13px;
-  margin-top:40px;
-  background:#fafcfb;
+  line-height:1.8;
+  overflow-wrap:anywhere;
 }
 
-/* RESPONSIVE */
+.result strong {color:var(--text)}
 
-@media(max-width:700px) {
+.success {color:var(--green-dark);font-weight:700}
+.error {color:var(--red);font-weight:700}
+
+.notice {
+  margin-top:16px;
+  padding:14px;
+  border:1px solid #f0dfb7;
+  border-radius:11px;
+  background:#fffaf0;
+  color:#806020;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.info-note {
+  margin-top:15px;
+  padding:13px;
+  border:1px solid #d9e8f5;
+  border-radius:11px;
+  background:#f3f8fc;
+  color:#49677e;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.data-meta {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:14px;
+}
+
+.meta-item {
+  padding:12px;
+  background:#f7faf8;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+.meta-item small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:5px;
+}
+
+.meta-item strong {
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.chart-wrap {
+  width:100%;
+  overflow:hidden;
+  margin-top:20px;
+  padding:12px 8px 5px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:#fff;
+}
+
+.chart-wrap svg {
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+.chart-caption {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.download-row {
+  display:flex;
+  gap:10px;
+}
+
+.download-row .button {flex:1}
+
+.transparency-list {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:18px;
+}
+
+.transparency-item {
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:#f8fbf9;
+}
+
+.transparency-item strong {
+  display:block;
+  margin-bottom:7px;
+  font-size:13px;
+}
+
+.transparency-item p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin:0;
+}
+
+footer {
+  margin-top:45px;
+  padding:30px 15px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  background:#fff;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer p {margin:6px}
+
+@media(max-width:760px) {
   header {
     align-items:flex-start;
-    gap:12px;
     flex-direction:column;
+    padding:16px 5%;
   }
 
-  nav {
-    gap:14px;
-  }
+  nav {gap:15px}
 
-  .grid {
-    grid-template-columns:1fr;
-  }
+  .container {margin-top:20px}
 
-  .stats {
-    grid-template-columns:1fr;
-  }
+  .grid {grid-template-columns:1fr}
 
-  .container {
-    margin-top:24px;
-  }
+  .hero {padding:27px 22px}
+
+  .card {padding:20px}
+
+  .transparency-list {grid-template-columns:1fr}
+}
+
+@media(max-width:420px) {
+  .stats {grid-template-columns:1fr}
+  .data-meta {grid-template-columns:1fr}
+  .download-row {flex-direction:column}
 }
 </style>
 </head>
@@ -315,7 +455,6 @@ footer {
 
 <header>
   <div class="logo">EcoDrop</div>
-
   <nav>
     <a href="index.html">Home</a>
     <a href="explore.html">Explore</a>
@@ -325,180 +464,213 @@ footer {
 
 <main class="container">
 
-<!-- PAGE NAVIGATION -->
+  <div class="tabs">
+    <a href="climate.html">Climate</a>
+    <a href="ai.html" class="active">AI Lab</a>
+    <a href="map.html">Map</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="simulator.html">Simulator</a>
+    <a href="game.html">Game</a>
+    <a href="business.html">Business</a>
+  </div>
 
-<div class="tabs">
-  <a href="climate.html">Climate</a>
-  <a href="ai.html" class="active">AI Lab</a>
-  <a href="map.html">Map</a>
-  <a href="calculator.html">Calculator</a>
-  <a href="simulator.html">Simulator</a>
-  <a href="game.html">Game</a>
-  <a href="business.html">Business</a>
-</div>
+  <section class="hero">
+    <div class="eyebrow">ECODROP · ENVIRONMENTAL TECHNOLOGY</div>
+    <h1>Climate Intelligence Lab</h1>
+    <p>
+      Explore current weather conditions and historical environmental
+      datasets through transparent, location-based analysis.
+      Access Open-Meteo weather information and NASA POWER daily data
+      in one accessible research workspace.
+    </p>
+  </section>
 
-<!-- HERO SECTION -->
-
-<section class="hero">
-  <div class="eyebrow">ECODROP • ENVIRONMENTAL TECHNOLOGY</div>
-
-  <h1>AI Climate Intelligence</h1>
-
-  <p>
-    Explore current weather conditions, NASA POWER climate datasets
-    and experimental environmental indicators through one platform.
-    EcoDrop combines accessible environmental information with
-    transparent data interpretation.
-  </p>
-</section>
-
-<section class="card">
-  <h2>How to Use the Climate Intelligence Lab</h2>
-
-  <p>
-    1. Select a country and city.<br>
-    2. Retrieve current weather information.<br>
-    3. Explore NASA POWER historical daily data.<br>
-    4. Generate an experimental climate indicator.
-  </p>
-</section>
-
-<div class="grid">
-
-<!-- WEATHER AND RISK INDICATOR -->
-
-<section class="card">
-  <h2>Real Climate Risk Indicator</h2>
-
-  <p>
-    Retrieve current weather conditions using the Open-Meteo
-    weather service. The resulting indicator is an educational
-    prototype, not an official climate-risk forecast.
-  </p>
-
-  <label for="country">Select Country</label>
-
-  <select id="country">
-    <option value="BD">Bangladesh</option>
-    <option value="UK">United Kingdom</option>
-    <option value="US">United States</option>
-    <option value="JP">Japan</option>
-    <option value="IN">India</option>
-  </select>
-
-  <label for="city">Select City</label>
-  <select id="city"></select>
-
-  <button id="weatherBtn">Get Current Weather</button>
-
-  <div class="stats">
-
-    <div class="stat">
-      <small>Temperature</small>
-      <strong id="temperature">-- °C</strong>
+  <section class="card">
+    <h2>How to use this laboratory</h2>
+    <p class="card-description">
+      Choose a location, retrieve its weather conditions, and explore
+      historical NASA POWER observations. You can visualize and export
+      the retrieved dataset for further analysis.
+    </p>
+    <div class="data-meta">
+      <div class="meta-item">
+        <small>Weather data</small>
+        <strong>Open-Meteo API</strong>
+      </div>
+      <div class="meta-item">
+        <small>Historical environmental data</small>
+        <strong>NASA POWER API</strong>
+      </div>
     </div>
+  </section>
 
-    <div class="stat">
-      <small>Wind Speed</small>
-      <strong id="wind">-- km/h</strong>
+  <div class="section-heading">
+    <h2>Environmental Data Workspace</h2>
+    <p>Retrieve and examine location-specific environmental information.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- WEATHER WORKSPACE -->
+
+    <section class="card">
+      <h2>Current Weather Conditions</h2>
+      <p class="card-description">
+        Retrieve the latest available current weather information
+        from Open-Meteo for your selected location.
+      </p>
+
+      <label class="label" for="country">Select Country</label>
+      <select id="country">
+        <option value="BD">Bangladesh</option>
+        <option value="UK">United Kingdom</option>
+        <option value="US">United States</option>
+        <option value="JP">Japan</option>
+        <option value="IN">India</option>
+      </select>
+
+      <label class="label" for="city">Select City</label>
+      <select id="city"></select>
+
+      <button class="button" id="weatherBtn" type="button">
+        Retrieve Current Weather
+      </button>
+
+      <div class="stats">
+        <div class="stat">
+          <small>Temperature</small>
+          <strong id="temperature">-- °C</strong>
+        </div>
+        <div class="stat">
+          <small>Wind Speed</small>
+          <strong id="wind">-- km/h</strong>
+        </div>
+        <div class="stat">
+          <small>Precipitation</small>
+          <strong id="rain">-- mm</strong>
+        </div>
+      </div>
+
+      <div id="weatherStatus" class="result" aria-live="polite">
+        Select a location and retrieve its weather information.
+      </div>
+
+      <label class="label" for="vulnerability">
+        Local Context (Optional)
+      </label>
+      <select id="vulnerability">
+        <option value="none">No additional context selected</option>
+        <option value="flood">Seasonal flooding context</option>
+        <option value="urban">High urban exposure context</option>
+        <option value="multiple">Multiple local vulnerability factors</option>
+      </select>
+
+      <div id="contextResult" class="result" aria-live="polite">
+        Retrieve weather information to create a location context summary.
+      </div>
+
+      <div class="notice">
+        Scientific limitation: current weather observations alone cannot
+        establish flood probability, climate vulnerability or disaster risk.
+        The selected local context is user-provided information, not a
+        verified vulnerability assessment. This workspace does not issue
+        emergency warnings or replace official forecasts.
+      </div>
+    </section>
+
+    <!-- NASA POWER WORKSPACE -->
+
+    <section class="card">
+      <h2>NASA POWER Climate Data</h2>
+      <p class="card-description">
+        Retrieve approximately 30 days of daily environmental data
+        for the selected location using NASA's POWER API.
+      </p>
+
+      <label class="label" for="parameter">Select Data Parameter</label>
+      <select id="parameter">
+        <option value="T2M">Air Temperature (T2M)</option>
+        <option value="ALLSKY_SFC_SW_DWN">Solar Radiation</option>
+        <option value="PRECTOTCORR">Corrected Precipitation</option>
+      </select>
+
+      <button class="button" id="nasaBtn" type="button">
+        Retrieve NASA POWER Data
+      </button>
+
+      <div id="nasaResult" class="result" aria-live="polite">
+        Select a parameter and retrieve NASA POWER daily data.
+      </div>
+
+      <div id="dataQuality" class="data-meta" hidden></div>
+
+      <div id="chartSection" hidden>
+        <div class="section-heading">
+          <h2 id="chartTitle">Daily Data Visualization</h2>
+          <p>Daily values returned by NASA POWER.</p>
+        </div>
+        <div class="chart-wrap" id="chartContainer"></div>
+        <div class="chart-caption">
+          <span id="chartMin">Minimum: --</span>
+          <span id="chartMax">Maximum: --</span>
+        </div>
+
+        <div class="download-row">
+          <button class="button secondary" id="downloadBtn" type="button">
+            Download CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="info-note">
+        NASA POWER provides analysis-ready environmental datasets.
+        These are not necessarily real-time satellite observations.
+        Daily data availability can have a reporting delay, and missing
+        values may occur.
+      </div>
+    </section>
+
+  </div>
+
+  <!-- TRANSPARENCY -->
+
+  <section class="card">
+    <h2>Data Sources & Scientific Transparency</h2>
+    <p class="card-description">
+      EcoDrop presents source information and distinguishes retrieved
+      environmental observations from user-selected context.
+    </p>
+
+    <div class="transparency-list">
+      <div class="transparency-item">
+        <strong>Open-Meteo</strong>
+        <p>
+          Current weather information based on weather model data.
+          Availability and update timing depend on the provider.
+        </p>
+      </div>
+      <div class="transparency-item">
+        <strong>NASA POWER</strong>
+        <p>
+          Daily meteorological and solar-related datasets for
+          environmental research and analysis.
+        </p>
+      </div>
+      <div class="transparency-item">
+        <strong>EcoDrop Analysis</strong>
+        <p>
+          Displays, summarizes and visualizes retrieved data.
+          It does not claim that experimental calculations are
+          scientifically validated forecasts.
+        </p>
+      </div>
     </div>
-
-    <div class="stat">
-      <small>Precipitation</small>
-      <strong id="rain">-- mm</strong>
-    </div>
-
-  </div>
-
-  <div id="weatherStatus" class="result" aria-live="polite">
-    Weather data has not been requested yet.
-  </div>
-
-  <label for="vulnerability">Local Vulnerability Context</label>
-
-  <select id="vulnerability">
-    <option value="0">No additional vulnerability selected</option>
-    <option value="10">Seasonal flooding context</option>
-    <option value="20">High urban exposure context</option>
-    <option value="25">Multiple local vulnerability factors</option>
-  </select>
-
-  <button id="riskBtn">Calculate Experimental Indicator</button>
-
-  <div id="riskResult" class="result" aria-live="polite">
-    Waiting for weather data.
-  </div>
-
-  <div class="notice">
-    Important: This prototype does not measure actual flood probability,
-    predict disasters or replace official meteorological warnings.
-    Its indicator uses simplified assumptions for educational purposes.
-  </div>
-</section>
-
-<!-- NASA POWER -->
-
-<section class="card">
-  <h2>NASA POWER Climate Data</h2>
-
-  <p>
-    Retrieve daily meteorological and solar-related datasets
-    from NASA's POWER API for the selected city.
-  </p>
-
-  <label for="parameter">Select NASA Parameter</label>
-
-  <select id="parameter">
-    <option value="T2M">Air Temperature (T2M)</option>
-    <option value="ALLSKY_SFC_SW_DWN">Solar Radiation</option>
-    <option value="PRECTOTCORR">Corrected Precipitation</option>
-  </select>
-
-  <button id="nasaBtn">Retrieve NASA POWER Data</button>
-
-  <div id="nasaResult" class="result" aria-live="polite">
-    NASA POWER data has not been requested yet.
-  </div>
-
-  <div class="notice">
-    NASA POWER provides analysis-ready environmental datasets.
-    These are not necessarily real-time satellite observations.
-    Recent daily data may have a reporting delay.
-  </div>
-</section>
-
-</div>
-
-<!-- TRANSPARENCY -->
-
-<section class="card">
-  <h2>Data Sources & Scientific Transparency</h2>
-
-  <p>
-    <strong>Open-Meteo:</strong> Current weather information based
-    on weather model data.
-  </p>
-
-  <p>
-    <strong>NASA POWER:</strong> Daily meteorological and solar
-    datasets for environmental analysis.
-  </p>
-
-  <p>
-    <strong>EcoDrop:</strong> Experimental calculations created
-    for environmental awareness and educational exploration.
-  </p>
-
-  <p>
-    The experimental indicator is not a scientifically validated
-    risk model. It should not be used for emergency decisions.
-  </p>
-</section>
+  </section>
 
 </main>
 
 <footer>
-  <p>EcoDrop Environmental Intelligence</p>
+  <p><strong>EcoDrop Environmental Intelligence</strong></p>
   <p>Created by Ariyan Tausif</p>
   <p>Environmental awareness through accessible technology.</p>
 </footer>
@@ -506,32 +678,38 @@ footer {
 <script>
 "use strict";
 
-/* CITY COORDINATES */
+/* ---------------------------------
+   LOCATION DATA
+---------------------------------- */
 
 const cities = {
   BD: {
-    "Dhaka": [23.8103,90.4125],
-    "Chattogram": [22.3569,91.7832],
-    "Rajshahi": [24.3745,88.6042],
-    "Khulna": [22.8456,89.5403]
+    "Dhaka": [23.8103, 90.4125],
+    "Chattogram": [22.3569, 91.7832],
+    "Rajshahi": [24.3745, 88.6042],
+    "Khulna": [22.8456, 89.5403]
   },
   UK: {
-    "London": [51.5072,-0.1276],
-    "Manchester": [53.4808,-2.2426]
+    "London": [51.5072, -0.1276],
+    "Manchester": [53.4808, -2.2426]
   },
   US: {
-    "New York": [40.7128,-74.0060],
-    "Chicago": [41.8781,-87.6298]
+    "New York": [40.7128, -74.0060],
+    "Chicago": [41.8781, -87.6298]
   },
   JP: {
-    "Tokyo": [35.6762,139.6503],
-    "Osaka": [34.6937,135.5023]
+    "Tokyo": [35.6762, 139.6503],
+    "Osaka": [34.6937, 135.5023]
   },
   IN: {
-    "Delhi": [28.6139,77.2090],
-    "Mumbai": [19.0760,72.8777]
+    "Delhi": [28.6139, 77.2090],
+    "Mumbai": [19.0760, 72.8777]
   }
 };
+
+/* ---------------------------------
+   DOM REFERENCES
+---------------------------------- */
 
 const country = document.getElementById("country");
 const city = document.getElementById("city");
@@ -541,332 +719,32 @@ const windEl = document.getElementById("wind");
 const rainEl = document.getElementById("rain");
 
 const weatherStatus = document.getElementById("weatherStatus");
-const riskResult = document.getElementById("riskResult");
+const contextResult = document.getElementById("contextResult");
 const nasaResult = document.getElementById("nasaResult");
 
 const weatherBtn = document.getElementById("weatherBtn");
-const riskBtn = document.getElementById("riskBtn");
 const nasaBtn = document.getElementById("nasaBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+
+const parameterSelect = document.getElementById("parameter");
+const vulnerabilitySelect = document.getElementById("vulnerability");
+
+const dataQuality = document.getElementById("dataQuality");
+const chartSection = document.getElementById("chartSection");
+const chartContainer = document.getElementById("chartContainer");
 
 let currentWeather = null;
+let currentNASAData = null;
 
-/* CITY SELECTOR */
+let weatherController = null;
+let nasaController = null;
 
-function updateCities() {
-  const selectedCities = cities[country.value];
+let weatherRequestId = 0;
+let nasaRequestId = 0;
 
-  city.innerHTML = "";
-
-  Object.keys(selectedCities).forEach(name => {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
-    city.appendChild(option);
-  });
-
-  currentWeather = null;
-
-  temperatureEl.textContent = "-- °C";
-  windEl.textContent = "-- km/h";
-  rainEl.textContent = "-- mm";
-
-  weatherStatus.textContent =
-    "Select a city and retrieve current weather data.";
-
-  riskResult.textContent =
-    "Weather data must be retrieved before calculating the indicator.";
-
-  nasaResult.textContent =
-    "NASA POWER data has not been requested yet.";
-}
-
-function getCoordinates() {
-  const coords = cities[country.value][city.value];
-
-  if (!coords) {
-    throw new Error("Please select a valid city.");
-  }
-
-  return {
-    latitude: coords[0],
-    longitude: coords[1]
-  };
-}
-
-country.addEventListener("change", updateCities);
-updateCities();
-
-/* OPEN-METEO CURRENT WEATHER */
-
-async function getLiveWeather() {
-  weatherBtn.disabled = true;
-  weatherBtn.textContent = "Retrieving Weather...";
-
-  weatherStatus.textContent = "Connecting to Open-Meteo...";
-
-  try {
-    const coords = getCoordinates();
-
-    const params = new URLSearchParams({
-      latitude: coords.latitude,
-      longitude: coords.longitude,
-      current: "temperature_2m,wind_speed_10m,precipitation",
-      timezone: "auto"
-    });
-
-    const url =
-      "https://api.open-meteo.com/v1/forecast?" + params.toString();
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error("Weather service returned HTTP " + response.status);
-    }
-
-    const data = await response.json();
-
-    if (!data.current) {
-      throw new Error("Weather data is missing from the response.");
-    }
-
-    const t = data.current.temperature_2m;
-    const w = data.current.wind_speed_10m;
-    const p = data.current.precipitation;
-
-    if (![t,w,p].every(Number.isFinite)) {
-      throw new Error("The returned weather values are incomplete.");
-    }
-
-    currentWeather = {
-      temperature: t,
-      wind: w,
-      precipitation: p,
-      time: data.current.time,
-      timezone: data.timezone || "Local timezone"
-    };
-
-    temperatureEl.textContent = t.toFixed(1) + " °C";
-    windEl.textContent = w.toFixed(1) + " km/h";
-    rainEl.textContent = p.toFixed(1) + " mm";
-
-    weatherStatus.innerHTML =
-      '<span class="success">Weather data retrieved successfully.</span><br>' +
-      '<strong>Location:</strong> ' + city.value + '<br>' +
-      '<strong>Observation time:</strong> ' + currentWeather.time +
-      '<br><strong>Timezone:</strong> ' + currentWeather.timezone +
-      '<br><strong>Source:</strong> Open-Meteo';
-
-    riskResult.textContent =
-      "Weather data is ready. You can now calculate the experimental indicator.";
-
-  } catch (error) {
-    currentWeather = null;
-
-    weatherStatus.innerHTML =
-      '<span class="error">Unable to retrieve current weather.</span><br>' +
-      escapeHTML(error.message) +
-      '<br>Please check your internet connection and try again.';
-
-    riskResult.textContent =
-      "Indicator unavailable because current weather data could not be retrieved.";
-
-  } finally {
-    weatherBtn.disabled = false;
-    weatherBtn.textContent = "Get Current Weather";
-  }
-}
-
-weatherBtn.addEventListener("click", getLiveWeather);
-
-/* EXPERIMENTAL INDICATOR */
-
-function calculateRisk() {
-  if (!currentWeather) {
-    riskResult.innerHTML =
-      '<span class="error">Please retrieve current weather data first.</span>';
-    return;
-  }
-
-  const t = currentWeather.temperature;
-  const p = currentWeather.precipitation;
-
-  const vulnerability =
-    Number(document.getElementById("vulnerability").value);
-
-  const heatIndicator = Math.min(
-    100,
-    Math.max(0, ((t - 25) / 20) * 100)
-  );
-
-  const rainfallIndicator = Math.min(
-    100,
-    Math.max(0, (p / 100) * 100)
-  );
-
-  const combined = Math.min(
-    100,
-    Math.round(
-      (heatIndicator * 0.5) +
-      (rainfallIndicator * 0.5) +
-      vulnerability
-    )
-  );
-
-  let category;
-
-  if (combined >= 70) {
-    category = "Higher prototype indicator";
-  } else if (combined >= 40) {
-    category = "Moderate prototype indicator";
-  } else {
-    category = "Lower prototype indicator";
-  }
-
-  riskResult.innerHTML =
-    '<strong>Experimental Indicator: ' + combined + '/100</strong><br>' +
-    '<strong>Category:</strong> ' + category + '<br>' +
-    '<strong>Temperature component:</strong> ' +
-    Math.round(heatIndicator) + '/100<br>' +
-    '<strong>Current precipitation component:</strong> ' +
-    Math.round(rainfallIndicator) + '/100<br>' +
-    '<strong>User-selected vulnerability adjustment:</strong> ' +
-    vulnerability + ' points<br><br>' +
-    '<span class="success">This is a simplified educational indicator, ' +
-    'not a measured probability or official warning.</span><br>' +
-    'Wind speed is displayed separately and is not used as a flood predictor.';
-}
-
-riskBtn.addEventListener("click", calculateRisk);
-
-/* NASA POWER DAILY API */
-
-function formatDate(date) {
-  const y = date.getUTCFullYear();
-  const m = String(date.getUTCMonth() + 1).padStart(2,"0");
-  const d = String(date.getUTCDate()).padStart(2,"0");
-
-  return "" + y + m + d;
-}
-
-function getNASAUnit(parameter) {
-  const units = {
-    T2M: "°C",
-    ALLSKY_SFC_SW_DWN: "kWh/m²/day",
-    PRECTOTCORR: "mm/day"
-  };
-
-  return units[parameter] || "";
-}
-
-async function fetchNasaData() {
-  nasaBtn.disabled = true;
-  nasaBtn.textContent = "Retrieving NASA Data...";
-
-  nasaResult.textContent =
-    "Connecting to the NASA POWER daily data service...";
-
-  try {
-    const coords = getCoordinates();
-
-    const parameter =
-      document.getElementById("parameter").value;
-
-    const endDate = new Date();
-    endDate.setUTCDate(endDate.getUTCDate() - 5);
-
-    const startDate = new Date(endDate);
-    startDate.setUTCDate(startDate.getUTCDate() - 19);
-
-    const start = formatDate(startDate);
-    const end = formatDate(endDate);
-
-    const params = new URLSearchParams({
-      parameters: parameter,
-      community: "RE",
-      longitude: coords.longitude,
-      latitude: coords.latitude,
-      start: start,
-      end: end,
-      format: "JSON"
-    });
-
-    const url =
-      "https://power.larc.nasa.gov/api/temporal/daily/point?" +
-      params.toString();
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error("NASA POWER returned HTTP " + response.status);
-    }
-
-    const data = await response.json();
-
-    const values =
-      data.properties &&
-      data.properties.parameter &&
-      data.properties.parameter[parameter];
-
-    if (!values || typeof values !== "object") {
-      throw new Error("The selected parameter was not returned.");
-    }
-
-    const entries = Object.entries(values)
-      .filter(([date,value]) =>
-        /^\d{8}$/.test(date) &&
-        Number.isFinite(Number(value)) &&
-        Number(value) > -900
-      )
-      .sort((a,b) => a[0].localeCompare(b[0]));
-
-    if (entries.length === 0) {
-      throw new Error(
-        "No valid daily values were returned for this period."
-      );
-    }
-
-    const latest = entries[entries.length - 1];
-
-    const latestDate =
-      latest[0].slice(0,4) + "-" +
-      latest[0].slice(4,6) + "-" +
-      latest[0].slice(6,8);
-
-    const average =
-      entries.reduce((sum,item) => sum + Number(item[1]),0) /
-      entries.length;
-
-    const unit = getNASAUnit(parameter);
-
-    nasaResult.innerHTML =
-      '<span class="success">NASA POWER data retrieved successfully.</span><br><br>' +
-      '<strong>Location:</strong> ' + escapeHTML(city.value) + '<br>' +
-      '<strong>Parameter:</strong> ' + escapeHTML(parameter) + '<br>' +
-      '<strong>Latest available date:</strong> ' + latestDate + '<br>' +
-      '<strong>Latest available value:</strong> ' +
-      Number(latest[1]).toFixed(2) + ' ' + unit + '<br>' +
-      '<strong>Average of returned daily values:</strong> ' +
-      average.toFixed(2) + ' ' + unit + '<br>' +
-      '<strong>Valid daily records:</strong> ' + entries.length + '<br>' +
-      '<strong>Requested period:</strong> ' +
-      start + ' to ' + end + '<br>' +
-      '<strong>Source:</strong> NASA POWER Daily API';
-
-  } catch (error) {
-    nasaResult.innerHTML =
-      '<span class="error">NASA POWER data could not be retrieved.</span><br>' +
-      escapeHTML(error.message) +
-      '<br>Please try again later or check your connection.';
-
-  } finally {
-    nasaBtn.disabled = false;
-    nasaBtn.textContent = "Retrieve NASA POWER Data";
-  }
-}
-
-nasaBtn.addEventListener("click", fetchNasaData);
-
-/* SAFE TEXT DISPLAY */
+/* ---------------------------------
+   GENERAL HELPERS
+---------------------------------- */
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => {
@@ -881,6 +759,689 @@ function escapeHTML(value) {
     return entities[character];
   });
 }
+
+function getCoordinates() {
+  const selectedCities = cities[country.value];
+  const coords = selectedCities && selectedCities[city.value];
+
+  if (!Array.isArray(coords) || coords.length !== 2) {
+    throw new Error("Please select a valid location.");
+  }
+
+  return {
+    latitude: coords[0],
+    longitude: coords[1]
+  };
+}
+
+function formatDate(date) {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
+
+  return `${year}${month}${day}`;
+}
+
+function formatDisplayDate(dateString) {
+  if (!/^\d{8}$/.test(dateString)) return dateString;
+
+  return `${dateString.slice(0, 4)}-${dateString.slice(4, 6)}-${dateString.slice(6, 8)}`;
+}
+
+function getSelectedLocation() {
+  return {
+    country: country.value,
+    city: city.value,
+    coordinates: getCoordinates()
+  };
+}
+
+function sameLocation(a, b) {
+  return Boolean(
+    a &&
+    b &&
+    a.country === b.country &&
+    a.city === b.city
+  );
+}
+
+/* ---------------------------------
+   REQUEST RESET
+---------------------------------- */
+
+function abortPendingRequests() {
+  weatherRequestId++;
+  nasaRequestId++;
+
+  if (weatherController) {
+    weatherController.abort();
+    weatherController = null;
+  }
+
+  if (nasaController) {
+    nasaController.abort();
+    nasaController = null;
+  }
+
+  weatherBtn.disabled = false;
+  weatherBtn.textContent = "Retrieve Current Weather";
+
+  nasaBtn.disabled = false;
+  nasaBtn.textContent = "Retrieve NASA POWER Data";
+}
+
+/* ---------------------------------
+   CITY SELECTOR
+---------------------------------- */
+
+function updateCities() {
+  abortPendingRequests();
+
+  const selectedCities = cities[country.value];
+
+  city.replaceChildren();
+
+  Object.keys(selectedCities).forEach(name => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    city.appendChild(option);
+  });
+
+  currentWeather = null;
+  currentNASAData = null;
+
+  temperatureEl.textContent = "-- °C";
+  windEl.textContent = "-- km/h";
+  rainEl.textContent = "-- mm";
+
+  weatherStatus.textContent =
+    "Select a location and retrieve its weather information.";
+
+  contextResult.textContent =
+    "Retrieve weather information to create a location context summary.";
+
+  nasaResult.textContent =
+    "Select a parameter and retrieve NASA POWER daily data.";
+
+  dataQuality.hidden = true;
+  chartSection.hidden = true;
+  chartContainer.replaceChildren();
+}
+
+country.addEventListener("change", updateCities);
+city.addEventListener("change", updateCities);
+
+updateCities();
+
+/* ---------------------------------
+   WEATHER API
+---------------------------------- */
+
+async function getLiveWeather() {
+  const requestId = ++weatherRequestId;
+
+  if (weatherController) weatherController.abort();
+
+  weatherController = new AbortController();
+
+  weatherBtn.disabled = true;
+  weatherBtn.textContent = "Retrieving Weather...";
+
+  weatherStatus.textContent = "Connecting to Open-Meteo...";
+
+  currentWeather = null;
+  contextResult.textContent =
+    "Waiting for current weather information.";
+
+  try {
+    const location = getSelectedLocation();
+    const coords = location.coordinates;
+
+    const params = new URLSearchParams({
+      latitude: coords.latitude,
+      longitude: coords.longitude,
+      current: "temperature_2m,wind_speed_10m,precipitation",
+      timezone: "auto"
+    });
+
+    const url =
+      "https://api.open-meteo.com/v1/forecast?" + params.toString();
+
+    const response = await fetch(url, {
+      signal: weatherController.signal
+    });
+
+    if (!response.ok) {
+      throw new Error(`Open-Meteo returned HTTP ${response.status}.`);
+    }
+
+    const data = await response.json();
+
+    if (
+      requestId !== weatherRequestId ||
+      !sameLocation(location, getSelectedLocation())
+    ) {
+      return;
+    }
+
+    if (!data || !data.current) {
+      throw new Error("Current weather information is missing.");
+    }
+
+    const t = data.current.temperature_2m;
+    const w = data.current.wind_speed_10m;
+    const p = data.current.precipitation;
+
+    if (![t, w, p].every(value =>
+      typeof value === "number" && Number.isFinite(value)
+    )) {
+      throw new Error("The API returned incomplete or invalid weather values.");
+    }
+
+    currentWeather = {
+      temperature: t,
+      wind: w,
+      precipitation: p,
+      time: data.current.time || "Not provided",
+      timezone: data.timezone || "Not provided",
+      location
+    };
+
+    const units = data.current_units || {};
+
+    temperatureEl.textContent =
+      `${t.toFixed(1)} ${units.temperature_2m || "°C"}`;
+
+    windEl.textContent =
+      `${w.toFixed(1)} ${units.wind_speed_10m || "km/h"}`;
+
+    rainEl.textContent =
+      `${p.toFixed(1)} ${units.precipitation || "mm"}`;
+
+    weatherStatus.innerHTML =
+      '<span class="success">Weather data retrieved successfully.</span><br>' +
+      `<strong>Location:</strong> ${escapeHTML(location.city)}<br>` +
+      `<strong>Coordinates:</strong> ${coords.latitude}, ${coords.longitude}<br>` +
+      `<strong>Data time:</strong> ${escapeHTML(currentWeather.time)}<br>` +
+      `<strong>Timezone:</strong> ${escapeHTML(currentWeather.timezone)}<br>` +
+      '<strong>Source:</strong> Open-Meteo';
+
+    updateContextSummary();
+
+  } catch (error) {
+    if (error.name === "AbortError") return;
+
+    if (requestId === weatherRequestId) {
+      currentWeather = null;
+
+      weatherStatus.innerHTML =
+        '<span class="error">Unable to retrieve current weather.</span><br>' +
+        `${escapeHTML(error.message)}<br>` +
+        'Please check your connection and try again.';
+
+      contextResult.textContent =
+        "Context summary is unavailable because weather data could not be retrieved.";
+    }
+
+  } finally {
+    if (requestId === weatherRequestId) {
+      weatherBtn.disabled = false;
+      weatherBtn.textContent = "Retrieve Current Weather";
+      weatherController = null;
+    }
+  }
+}
+
+weatherBtn.addEventListener("click", getLiveWeather);
+
+/* ---------------------------------
+   WEATHER CONTEXT SUMMARY
+---------------------------------- */
+
+function updateContextSummary() {
+  if (!currentWeather) {
+    contextResult.textContent =
+      "Retrieve weather information before creating a context summary.";
+    return;
+  }
+
+  const selectedContext = vulnerabilitySelect.value;
+
+  const contextLabels = {
+    none: "No additional local context selected",
+    flood: "User-selected seasonal flooding context",
+    urban: "User-selected high urban exposure context",
+    multiple: "User-selected multiple vulnerability factors"
+  };
+
+  const weather = currentWeather;
+
+  contextResult.innerHTML =
+    '<strong>Weather Snapshot</strong><br>' +
+    `<strong>Temperature:</strong> ${weather.temperature.toFixed(1)} °C<br>` +
+    `<strong>Wind speed:</strong> ${weather.wind.toFixed(1)} km/h<br>` +
+    `<strong>Current precipitation:</strong> ${weather.precipitation.toFixed(1)} mm<br><br>` +
+    `<strong>Selected local context:</strong> ${escapeHTML(contextLabels[selectedContext])}<br>` +
+    '<span class="success">Weather information successfully retrieved.</span><br>' +
+    'These observations and the selected context are presented separately. ' +
+    'They do not establish a measured climate or disaster risk level.';
+}
+
+vulnerabilitySelect.addEventListener("change", updateContextSummary);
+
+/* ---------------------------------
+   NASA POWER CONFIGURATION
+---------------------------------- */
+
+const nasaParameters = {
+  T2M: {
+    label: "Air Temperature (T2M)",
+    unit: "°C",
+    community: "AG"
+  },
+  ALLSKY_SFC_SW_DWN: {
+    label: "Solar Radiation",
+    unit: "kWh/m²/day",
+    community: "RE"
+  },
+  PRECTOTCORR: {
+    label: "Corrected Precipitation",
+    unit: "mm/day",
+    community: "AG"
+  }
+};
+
+/* ---------------------------------
+   NASA POWER DATA RETRIEVAL
+---------------------------------- */
+
+async function fetchNasaData() {
+  const requestId = ++nasaRequestId;
+
+  if (nasaController) nasaController.abort();
+
+  nasaController = new AbortController();
+
+  nasaBtn.disabled = true;
+  nasaBtn.textContent = "Retrieving NASA Data...";
+
+  nasaResult.textContent =
+    "Connecting to the NASA POWER daily data service...";
+
+  dataQuality.hidden = true;
+  chartSection.hidden = true;
+  currentNASAData = null;
+
+  try {
+    const location = getSelectedLocation();
+    const coords = location.coordinates;
+
+    const parameter = parameterSelect.value;
+    const config = nasaParameters[parameter];
+
+    if (!config) {
+      throw new Error("Please select a supported NASA parameter.");
+    }
+
+    /*
+      A short reporting delay is applied because recent
+      NASA POWER daily records may not yet be available.
+    */
+
+    const endDate = new Date();
+    endDate.setUTCDate(endDate.getUTCDate() - 5);
+
+    const startDate = new Date(endDate);
+    startDate.setUTCDate(startDate.getUTCDate() - 29);
+
+    const start = formatDate(startDate);
+    const end = formatDate(endDate);
+
+    const params = new URLSearchParams({
+      parameters: parameter,
+      community: config.community,
+      longitude: coords.longitude,
+      latitude: coords.latitude,
+      start,
+      end,
+      format: "JSON"
+    });
+
+    const url =
+      "https://power.larc.nasa.gov/api/temporal/daily/point?" +
+      params.toString();
+
+    const response = await fetch(url, {
+      signal: nasaController.signal
+    });
+
+    if (!response.ok) {
+      throw new Error(`NASA POWER returned HTTP ${response.status}.`);
+    }
+
+    const data = await response.json();
+
+    if (
+      requestId !== nasaRequestId ||
+      !sameLocation(location, getSelectedLocation())
+    ) {
+      return;
+    }
+
+    if (data && data.messages && data.messages.length) {
+      throw new Error(data.messages.join(" "));
+    }
+
+    const values =
+      data &&
+      data.properties &&
+      data.properties.parameter &&
+      data.properties.parameter[parameter];
+
+    if (!values || typeof values !== "object" || Array.isArray(values)) {
+      throw new Error("The selected parameter was not returned by NASA POWER.");
+    }
+
+    /*
+      Do not convert null or empty values into zero.
+      NASA POWER missing-value codes are excluded.
+    */
+
+    const entries = Object.entries(values)
+      .filter(([date, value]) => {
+        if (!/^\d{8}$/.test(date)) return false;
+        if (value === null || value === undefined || value === "") return false;
+
+        const numericValue = Number(value);
+
+        return Number.isFinite(numericValue) && numericValue > -900;
+      })
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([date, value]) => ({
+        date,
+        value: Number(value)
+      }));
+
+    if (entries.length === 0) {
+      throw new Error(
+        "No valid daily records were returned for the requested period."
+      );
+    }
+
+    const latest = entries[entries.length - 1];
+    const first = entries[0];
+
+    const average =
+      entries.reduce((sum, item) => sum + item.value, 0) /
+      entries.length;
+
+    const min = Math.min(...entries.map(item => item.value));
+    const max = Math.max(...entries.map(item => item.value));
+
+    const requestedDays = 30;
+    const missingRecords = Math.max(0, requestedDays - entries.length);
+
+    currentNASAData = {
+      parameter,
+      label: config.label,
+      unit: config.unit,
+      community: config.community,
+      location,
+      coordinates: coords,
+      start,
+      end,
+      entries,
+      average,
+      min,
+      max,
+      missingRecords
+    };
+
+    nasaResult.innerHTML =
+      '<span class="success">NASA POWER data retrieved successfully.</span><br><br>' +
+      `<strong>Location:</strong> ${escapeHTML(location.city)}<br>` +
+      `<strong>Parameter:</strong> ${escapeHTML(config.label)}<br>` +
+      `<strong>Latest available date:</strong> ${formatDisplayDate(latest.date)}<br>` +
+      `<strong>Latest available value:</strong> ${latest.value.toFixed(2)} ${config.unit}<br>` +
+      `<strong>Average:</strong> ${average.toFixed(2)} ${config.unit}<br>` +
+      `<strong>First valid record:</strong> ${formatDisplayDate(first.date)}<br>` +
+      `<strong>Last valid record:</strong> ${formatDisplayDate(latest.date)}<br>` +
+      '<strong>Source:</strong> NASA POWER Daily API';
+
+    renderDataQuality(currentNASAData);
+    renderChart(currentNASAData);
+
+  } catch (error) {
+    if (error.name === "AbortError") return;
+
+    if (requestId === nasaRequestId) {
+      currentNASAData = null;
+
+      nasaResult.innerHTML =
+        '<span class="error">NASA POWER data could not be retrieved.</span><br>' +
+        `${escapeHTML(error.message)}<br>` +
+        'Please try again later or check your connection.';
+
+      dataQuality.hidden = true;
+      chartSection.hidden = true;
+    }
+
+  } finally {
+    if (requestId === nasaRequestId) {
+      nasaBtn.disabled = false;
+      nasaBtn.textContent = "Retrieve NASA POWER Data";
+      nasaController = null;
+    }
+  }
+}
+
+nasaBtn.addEventListener("click", fetchNasaData);
+
+/* ---------------------------------
+   DATA QUALITY SUMMARY
+---------------------------------- */
+
+function renderDataQuality(dataset) {
+  const items = [
+    ["Valid daily records", dataset.entries.length],
+    ["Missing or unavailable records", dataset.missingRecords],
+    ["Requested period", `${formatDisplayDate(dataset.start)} to ${formatDisplayDate(dataset.end)}`],
+    ["Coordinates", `${dataset.coordinates.latitude}, ${dataset.coordinates.longitude}`]
+  ];
+
+  dataQuality.replaceChildren();
+
+  items.forEach(([label, value]) => {
+    const item = document.createElement("div");
+    item.className = "meta-item";
+
+    const small = document.createElement("small");
+    small.textContent = label;
+
+    const strong = document.createElement("strong");
+    strong.textContent = value;
+
+    item.append(small, strong);
+    dataQuality.appendChild(item);
+  });
+
+  dataQuality.hidden = false;
+}
+
+/* ---------------------------------
+   SIMPLE SVG CHART
+---------------------------------- */
+
+function renderChart(dataset) {
+  const entries = dataset.entries;
+
+  const width = 600;
+  const height = 250;
+  const left = 55;
+  const right = 18;
+  const top = 20;
+  const bottom = 43;
+
+  const plotWidth = width - left - right;
+  const plotHeight = height - top - bottom;
+
+  const values = entries.map(item => item.value);
+
+  let min = Math.min(...values);
+  let max = Math.max(...values);
+
+  if (min === max) {
+    min -= 1;
+    max += 1;
+  }
+
+  const range = max - min;
+
+  const points = entries.map((item, index) => {
+    const x = entries.length === 1
+      ? left + plotWidth / 2
+      : left + (index / (entries.length - 1)) * plotWidth;
+
+    const y = top + ((max - item.value) / range) * plotHeight;
+
+    return {
+      x,
+      y,
+      value: item.value,
+      date: formatDisplayDate(item.date)
+    };
+  });
+
+  const linePoints = points
+    .map(point => `${point.x},${point.y}`)
+    .join(" ");
+
+  const areaPoints =
+    `${left},${top + plotHeight} ${linePoints} ${left + plotWidth},${top + plotHeight}`;
+
+  const gridLines = [0, 1, 2, 3].map(index => {
+    const y = top + (index / 3) * plotHeight;
+    const value = max - (index / 3) * range;
+
+    return `
+      <line x1="${left}" y1="${y}" x2="${left + plotWidth}" y2="${y}"
+        stroke="#e7eee9" stroke-width="1"/>
+      <text x="${left - 9}" y="${y + 4}" text-anchor="end"
+        font-size="10" fill="#718278">${value.toFixed(1)}</text>
+    `;
+  }).join("");
+
+  const firstDate = points[0].date;
+  const lastDate = points[points.length - 1].date;
+
+  const svg = `
+    <svg viewBox="0 0 ${width} ${height}"
+      role="img"
+      aria-label="${escapeHTML(dataset.label)} daily data chart">
+
+      <defs>
+        <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#168653" stop-opacity=".22"/>
+          <stop offset="100%" stop-color="#168653" stop-opacity=".01"/>
+        </linearGradient>
+      </defs>
+
+      ${gridLines}
+
+      <polygon points="${areaPoints}"
+        fill="url(#chartFill)"/>
+
+      <polyline points="${linePoints}"
+        fill="none"
+        stroke="#168653"
+        stroke-width="2.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+      ${points.map(point => `
+        <circle cx="${point.x}" cy="${point.y}" r="3.2"
+          fill="#168653" stroke="#ffffff" stroke-width="1.5">
+          <title>${escapeHTML(point.date)}: ${point.value.toFixed(2)} ${escapeHTML(dataset.unit)}</title>
+        </circle>
+      `).join("")}
+
+      <text x="${left}" y="${height - 13}"
+        font-size="10" fill="#718278">${escapeHTML(firstDate)}</text>
+
+      <text x="${left + plotWidth}" y="${height - 13}"
+        text-anchor="end" font-size="10" fill="#718278">
+        ${escapeHTML(lastDate)}
+      </text>
+    </svg>
+  `;
+
+  chartContainer.innerHTML = svg;
+
+  document.getElementById("chartTitle").textContent =
+    `${dataset.label} — Daily Trend`;
+
+  document.getElementById("chartMin").textContent =
+    `Minimum: ${dataset.min.toFixed(2)} ${dataset.unit}`;
+
+  document.getElementById("chartMax").textContent =
+    `Maximum: ${dataset.max.toFixed(2)} ${dataset.unit}`;
+
+  chartSection.hidden = false;
+}
+
+/* ---------------------------------
+   CSV DOWNLOAD
+---------------------------------- */
+
+function downloadCSV() {
+  if (!currentNASAData || !currentNASAData.entries.length) {
+    return;
+  }
+
+  const dataset = currentNASAData;
+
+  const rows = [
+    ["Date", dataset.label, "Unit", "Location", "Latitude", "Longitude"],
+    ...dataset.entries.map(item => [
+      formatDisplayDate(item.date),
+      item.value,
+      dataset.unit,
+      dataset.location.city,
+      dataset.coordinates.latitude,
+      dataset.coordinates.longitude
+    ])
+  ];
+
+  const csv = rows.map(row =>
+    row.map(value => {
+      const text = String(value);
+      return `"${text.replace(/"/g, '""')}"`;
+    }).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob(
+    ["\uFEFF" + csv],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const objectURL = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  const safeParameter = dataset.parameter.toLowerCase();
+
+  link.href = objectURL;
+  link.download = `ecodrop-${safeParameter}-${dataset.location.city.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.csv`;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(objectURL), 1000);
+}
+
+downloadBtn.addEventListener("click", downloadCSV);
+
 </script>
 
 </body>

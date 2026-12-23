@@ -4,154 +4,575 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#061923">
+<meta name="description" content="BlueConnect is an ocean-focused workspace for marine discussions, observations, project drafts and research outlines.">
 <title>BlueConnect | BluePulse — EcoDrop</title>
 
 <style>
 :root{
---bg:#061923;--panel:#0d2d3a;--panel2:#103746;
---line:rgba(123,218,235,.16);--text:#e9fbff;
---muted:#9bbbc5;--cyan:#55d9ef;--blue:#4f9dff;
---green:#61e0b0;--danger:#ff8585;
+--bg:#061923;
+--panel:#0d2d3a;
+--panel2:#103746;
+--line:rgba(123,218,235,.16);
+--text:#e9fbff;
+--muted:#9bbbc5;
+--cyan:#55d9ef;
+--blue:#4f9dff;
+--green:#61e0b0;
+--danger:#ff8585;
 }
 *{box-sizing:border-box}
 body{
-margin:0;background:
+margin:0;
+background:
 radial-gradient(circle at 12% 0%,#104052 0,transparent 32%),
 radial-gradient(circle at 100% 30%,#0b3544 0,transparent 28%),var(--bg);
-color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.55
+color:var(--text);
+font-family:Inter,system-ui,Arial,sans-serif;
+line-height:1.55
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit}
 .shell{max-width:1180px;margin:auto;padding:0 22px}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(5,22,31,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.topinner{height:72px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-weight:800}
-.brandmark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#38d9eb,#2679c9);color:#03212a;font-size:21px}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.7px}
-.menu-wrap{position:relative}
-.menu-btn{width:44px;height:42px;border:1px solid var(--line);border-radius:13px;background:#0d2d3a;color:var(--text);font-size:21px}
-.menu{display:none;position:absolute;right:0;top:51px;width:190px;padding:8px;background:#0b2935;border:1px solid var(--line);border-radius:15px}
-.menu.open{display:block}
-.menu a{display:block;padding:11px 12px;text-decoration:none;border-radius:9px}
-.menu a:hover{background:#164353}
-.modulebar{border-top:1px solid rgba(255,255,255,.035);overflow-x:auto}
-.modulelinks{display:flex;gap:8px;min-width:max-content;padding:11px 0}
-.modulelinks a{padding:9px 17px;border:1px solid var(--line);border-radius:999px;color:#b9d5dd;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
-.modulelinks a.active{background:linear-gradient(110deg,#48d8e9,#5cafff);color:#04222c;border-color:transparent}
-.hero{padding:48px 0 24px;text-align:center}
-.eyebrow{display:inline-flex;padding:7px 12px;border:1px solid #4bcde54a;border-radius:99px;color:#83e8f4;background:#0b3442;font-size:11px;font-weight:800;letter-spacing:1.5px}
-.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-2px;margin:18px 0 13px}
-.gradient{background:linear-gradient(90deg,#5be2ee,#72b9ff,#75edc2);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:720px;margin:auto;color:var(--muted);font-size:15px}
-.content{padding:20px 0 70px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 15px}
-.section-head h2{font-size:23px;margin:0}
-.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.card{background:linear-gradient(145deg,rgba(17,55,69,.95),rgba(10,39,51,.95));border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 18px 55px rgba(0,0,0,.22);min-width:0}
-.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
-.card h3{margin:0 0 7px;font-size:17px}
-.muted{color:var(--muted)}.small{font-size:12px}
-.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}
-.field label{font-size:12px;color:#b8d2da;font-weight:700}
-.field input,.field textarea,.field select,.search{
-width:100%;background:#061f2a;border:1px solid #34708466;border-radius:11px;padding:11px 12px;color:var(--text);outline:none
+.topbar{
+position:sticky;
+top:0;
+z-index:20;
+background:rgba(5,22,31,.94);
+backdrop-filter:blur(16px);
+border-bottom:1px solid var(--line)
 }
-.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:var(--cyan)}
+.topinner{
+height:72px;
+display:flex;
+align-items:center;
+justify-content:space-between
+}
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+color:var(--text);
+text-decoration:none;
+font-weight:800
+}
+.brandmark{
+width:39px;
+height:39px;
+border-radius:13px;
+display:grid;
+place-items:center;
+background:linear-gradient(140deg,#38d9eb,#2679c9);
+color:#03212a;
+font-size:21px
+}
+.brand small{
+display:block;
+color:var(--muted);
+font-size:10px;
+letter-spacing:1.7px
+}
+.menu-wrap{position:relative}
+.menu-btn{
+width:44px;
+height:42px;
+border:1px solid var(--line);
+border-radius:13px;
+background:#0d2d3a;
+color:var(--text);
+font-size:21px
+}
+.menu{
+display:none;
+position:absolute;
+right:0;
+top:51px;
+width:190px;
+padding:8px;
+background:#0b2935;
+border:1px solid var(--line);
+border-radius:15px
+}
+.menu.open{display:block}
+.menu a{
+display:block;
+padding:11px 12px;
+text-decoration:none;
+border-radius:9px
+}
+.menu a:hover{background:#164353}
+.modulebar{
+border-top:1px solid rgba(255,255,255,.035);
+overflow-x:auto
+}
+.modulelinks{
+display:flex;
+gap:8px;
+min-width:max-content;
+padding:11px 0
+}
+.modulelinks a{
+padding:9px 17px;
+border:1px solid var(--line);
+border-radius:999px;
+color:#b9d5dd;
+text-decoration:none;
+font-size:13px;
+font-weight:700;
+white-space:nowrap
+}
+.modulelinks a.active{
+background:linear-gradient(110deg,#48d8e9,#5cafff);
+color:#04222c;
+border-color:transparent
+}
+.hero{padding:48px 0 24px;text-align:center}
+.eyebrow{
+display:inline-flex;
+padding:7px 12px;
+border:1px solid #4bcde54a;
+border-radius:99px;
+color:#83e8f4;
+background:#0b3442;
+font-size:11px;
+font-weight:800;
+letter-spacing:1.5px
+}
+.hero h1{
+font-size:clamp(34px,6vw,58px);
+line-height:1.06;
+letter-spacing:-2px;
+margin:18px 0 13px
+}
+.gradient{
+background:linear-gradient(90deg,#5be2ee,#72b9ff,#75edc2);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent
+}
+.hero p{
+max-width:720px;
+margin:auto;
+color:var(--muted);
+font-size:15px
+}
+.content{padding:20px 0 70px}
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:15px;
+margin:24px 0 15px
+}
+.section-head h2{font-size:23px;margin:0}
+.section-head p{
+margin:4px 0 0;
+color:var(--muted);
+font-size:13px
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(12,1fr);
+gap:16px
+}
+.card{
+background:linear-gradient(145deg,rgba(17,55,69,.95),rgba(10,39,51,.95));
+border:1px solid var(--line);
+border-radius:19px;
+padding:19px;
+box-shadow:0 18px 55px rgba(0,0,0,.22);
+min-width:0
+}
+.span4{grid-column:span 4}
+.span6{grid-column:span 6}
+.span8{grid-column:span 8}
+.span12{grid-column:span 12}
+.card h3{margin:0 0 7px;font-size:17px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.field{
+display:flex;
+flex-direction:column;
+gap:6px;
+margin:11px 0
+}
+.field label{
+font-size:12px;
+color:#b8d2da;
+font-weight:700
+}
+.field input,
+.field textarea,
+.field select,
+.search{
+width:100%;
+background:#061f2a;
+border:1px solid #34708466;
+border-radius:11px;
+padding:11px 12px;
+color:var(--text);
+outline:none
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus,
+.search:focus{border-color:var(--cyan)}
 .field textarea{min-height:95px;resize:vertical}
-.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:800;font-size:13px;color:#03222b;background:linear-gradient(110deg,#55d9ef,#72baff)}
-.btn.secondary{background:#164454;color:#d9f8ff;border:1px solid #4aa5bb44}
-.btn.danger{background:#542d36;color:#ffdfe2;border:1px solid #ff858555}
-.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.pill{display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:#9fe9f2;font-size:10px;font-weight:800;letter-spacing:.5px}
-.post{padding:15px 0;border-top:1px solid var(--line)}
+.btn{
+border:0;
+border-radius:11px;
+padding:10px 15px;
+font-weight:800;
+font-size:13px;
+color:#03222b;
+background:linear-gradient(110deg,#55d9ef,#72baff)
+}
+.btn.secondary{
+background:#164454;
+color:#d9f8ff;
+border:1px solid #4aa5bb44
+}
+.btn.danger{
+background:#542d36;
+color:#ffdfe2;
+border:1px solid #ff858555
+}
+.btn:disabled{
+opacity:.55;
+cursor:not-allowed
+}
+.btn:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+outline:2px solid var(--cyan);
+outline-offset:3px
+}
+.row{
+display:flex;
+align-items:center;
+gap:9px;
+flex-wrap:wrap
+}
+.between{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap
+}
+.pill{
+display:inline-flex;
+padding:5px 9px;
+border:1px solid var(--line);
+border-radius:99px;
+color:#9fe9f2;
+font-size:10px;
+font-weight:800;
+letter-spacing:.5px
+}
+.post{
+padding:15px 0;
+border-top:1px solid var(--line)
+}
 .post h4{margin:8px 0 5px;font-size:15px}
-.post p{margin:5px 0;color:#c1d8df;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post p{
+margin:5px 0;
+color:#c1d8df;
+font-size:13px;
+white-space:pre-wrap;
+overflow-wrap:anywhere
+}
 .post-meta{font-size:11px;color:#8eafb9}
-.post-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.post-actions button{border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:#0a2935;color:#b9e9f1;font-size:11px}
-.empty{padding:23px;text-align:center;border:1px dashed #43809466;border-radius:13px;color:var(--muted);font-size:13px}
-.result{padding:12px;border-radius:12px;background:#082a35;border:1px solid var(--line);margin-top:10px;font-size:13px;color:#cce8ee;white-space:pre-wrap}
-.tabbar{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}
-.tabbar button{border:1px solid var(--line);background:#0a2935;color:#b9d5dd;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700}
-.tabbar button.active{background:#164c5c;color:#8deafa;border-color:#4acde566}
-.module-panel{display:none}.module-panel.active{display:block}
+.post-actions{
+display:flex;
+gap:8px;
+margin-top:10px;
+flex-wrap:wrap
+}
+.post-actions button{
+border:1px solid var(--line);
+border-radius:9px;
+padding:6px 10px;
+background:#0a2935;
+color:#b9e9f1;
+font-size:11px
+}
+.empty{
+padding:23px;
+text-align:center;
+border:1px dashed #43809466;
+border-radius:13px;
+color:var(--muted);
+font-size:13px
+}
+.result{
+padding:12px;
+border-radius:12px;
+background:#082a35;
+border:1px solid var(--line);
+margin-top:10px;
+font-size:13px;
+color:#cce8ee;
+white-space:pre-wrap
+}
+.tabbar{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin:0 0 15px
+}
+.tabbar button{
+border:1px solid var(--line);
+background:#0a2935;
+color:#b9d5dd;
+border-radius:10px;
+padding:8px 12px;
+font-size:12px;
+font-weight:700
+}
+.tabbar button.active{
+background:#164c5c;
+color:#8deafa;
+border-color:#4acde566
+}
+.module-panel{display:none}
+.module-panel.active{display:block}
 
-/* REAL MARINE PHOTO GALLERY */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:17px}
-.gallery-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#082632;cursor:pointer;transition:.25s}
-.gallery-card:hover{transform:translateY(-4px);border-color:#55d9ef88}
-.gallery-card img{width:100%;height:190px;object-fit:cover;display:block;background:#123b4a}
+/* MARINE PHOTO GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:17px
+}
+.gallery-card{
+overflow:hidden;
+border:1px solid var(--line);
+border-radius:16px;
+background:#082632;
+cursor:pointer;
+transition:.25s
+}
+.gallery-card:hover{
+transform:translateY(-4px);
+border-color:#55d9ef88
+}
+.gallery-card img{
+width:100%;
+height:190px;
+object-fit:cover;
+display:block;
+background:#123b4a
+}
 .gallery-info{padding:13px}
 .gallery-info h4{margin:0 0 5px;font-size:14px}
-.gallery-info p{margin:0;color:var(--muted);font-size:12px}
-.image-credit{display:block;margin-top:9px;font-size:11px;color:#75d9e8;text-decoration:underline}
+.gallery-info p{
+margin:0;
+color:var(--muted);
+font-size:12px
+}
+.image-credit{
+display:block;
+margin-top:9px;
+font-size:11px;
+color:#75d9e8;
+text-decoration:underline
+}
 .image-credit:hover{color:#fff}
-.gallery-card .image-unavailable{height:190px;display:grid;place-items:center;padding:15px;text-align:center;color:var(--muted);font-size:12px;background:#0b3542}
-.upload-box{border:1px dashed #55d9ef66;border-radius:15px;padding:20px;background:#082632;margin-top:17px}
-.upload-box input{max-width:100%;color:var(--muted)}
-.upload-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
-.upload-preview img{width:100%;height:130px;object-fit:cover;border-radius:12px}
-.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,8,14,.92);padding:20px;align-items:center;justify-content:center}
+.gallery-card .image-unavailable{
+height:190px;
+display:grid;
+place-items:center;
+padding:15px;
+text-align:center;
+color:var(--muted);
+font-size:12px;
+background:#0b3542
+}
+.upload-box{
+border:1px dashed #55d9ef66;
+border-radius:15px;
+padding:20px;
+background:#082632;
+margin-top:17px
+}
+.upload-box input{
+display:block;
+width:100%;
+max-width:100%;
+margin-top:12px;
+color:var(--muted);
+font-size:13px
+}
+.upload-preview{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-top:15px
+}
+.upload-preview img{
+width:100%;
+height:130px;
+object-fit:cover;
+border-radius:12px;
+cursor:pointer;
+background:#123b4a;
+border:1px solid var(--line)
+}
+.upload-preview img:focus-visible{
+outline:2px solid var(--cyan);
+outline-offset:3px
+}
+.upload-status{
+margin-top:12px;
+color:var(--muted);
+font-size:12px;
+min-height:18px
+}
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:100;
+background:rgba(0,8,14,.92);
+padding:20px;
+align-items:center;
+justify-content:center
+}
 .modal.open{display:flex}
-.modal-content{width:min(760px,100%);max-height:90vh;overflow:auto;background:#0b2935;border:1px solid var(--line);border-radius:18px;padding:16px}
-.modal-content img{width:100%;max-height:55vh;object-fit:contain;border-radius:12px;background:#041821}
-.modal-close{float:right;background:#164454;border:1px solid var(--line);color:white;padding:7px 12px;border-radius:9px}
-.footer{border-top:1px solid var(--line);padding:22px 0;color:#789aa5;text-align:center;font-size:11px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d8fbff;color:#04232c;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:800;z-index:150;display:none;max-width:90%;text-align:center}
-.storage-note{padding:13px;border:1px solid #55d9ef44;border-radius:13px;background:#082a35;color:#cce8ee;font-size:12px;margin:12px 0}
+.modal-content{
+width:min(760px,100%);
+max-height:90vh;
+overflow:auto;
+background:#0b2935;
+border:1px solid var(--line);
+border-radius:18px;
+padding:16px
+}
+.modal-content img{
+width:100%;
+max-height:55vh;
+object-fit:contain;
+border-radius:12px;
+background:#041821
+}
+.modal-close{
+float:right;
+background:#164454;
+border:1px solid var(--line);
+color:white;
+padding:7px 12px;
+border-radius:9px
+}
+.footer{
+border-top:1px solid var(--line);
+padding:22px 0;
+color:#789aa5;
+text-align:center;
+font-size:11px
+}
+.toast{
+position:fixed;
+bottom:18px;
+left:50%;
+transform:translateX(-50%);
+background:#d8fbff;
+color:#04232c;
+padding:11px 16px;
+border-radius:12px;
+font-size:13px;
+font-weight:800;
+z-index:150;
+display:none;
+max-width:90%;
+text-align:center
+}
+.storage-note{
+padding:13px;
+border:1px solid #55d9ef44;
+border-radius:13px;
+background:#082a35;
+color:#cce8ee;
+font-size:12px;
+margin:12px 0
+}
 @media(max-width:760px){
-.shell{padding:0 15px}.hero{padding-top:35px}
+.shell{padding:0 15px}
+.hero{padding-top:35px}
 .span4,.span6,.span8{grid-column:span 12}
 .section-head{align-items:start;flex-direction:column}
-.topinner{height:64px}.modulelinks a{padding:8px 13px}
+.topinner{height:64px}
+.modulelinks a{padding:8px 13px}
 .gallery{grid-template-columns:repeat(2,1fr)}
-.gallery-card img,.gallery-card .image-unavailable{height:145px}
+.gallery-card img,
+.gallery-card .image-unavailable{height:145px}
 .upload-preview{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:420px){
 .gallery{grid-template-columns:1fr}
-.gallery-card img,.gallery-card .image-unavailable{height:190px}
+.gallery-card img,
+.gallery-card .image-unavailable{height:190px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+scroll-behavior:auto!important;
+animation-duration:.01ms!important;
+transition-duration:.01ms!important
+}
 }
 </style>
 </head>
 
 <body>
+
 <header class="topbar">
 <div class="shell topinner">
 <a class="brand" href="ocean.html">
-<span class="brandmark">≋</span>
+<span class="brandmark" aria-hidden="true">≋</span>
 <span>BLUEPULSE<small>AN ECODROP MODULE</small></span>
 </a>
+
 <div class="menu-wrap">
-<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">☰</button>
-<nav class="menu" id="menu">
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu" type="button">☰</button>
+<nav class="menu" id="menu" aria-label="Main navigation">
 <a href="index.html">Home</a>
 <a href="explore.html">Explore</a>
 <a href="founder.html">Meet the Founder</a>
 </nav>
 </div>
 </div>
-<div class="modulebar"><nav class="shell modulelinks">
+
+<div class="modulebar">
+<nav class="shell modulelinks" aria-label="BluePulse modules">
 <a href="ocean.html">BluePulse</a>
 <a href="bluelab.html">BlueLab</a>
 <a href="bluewatch.html">BlueWatch</a>
 <a class="active" href="blueconnect.html" aria-current="page">BlueConnect</a>
 <a href="blueimpact.html">BlueImpact</a>
-</nav></div>
+</nav>
+</div>
 </header>
 
 <main class="shell">
+
 <section class="hero">
 <span class="eyebrow">🌊 SDG 14 · LIFE BELOW WATER</span>
-<h1>Protect Our Oceans.<br><span class="gradient">Connect for a Blue Future.</span></h1>
-<p>BlueConnect brings together ocean enthusiasts, marine researchers, students and environmental communities to share marine knowledge, document aquatic challenges and support the protection of life below water.</p>
+<h1>
+Protect Our Oceans.<br>
+<span class="gradient">Connect for a Blue Future.</span>
+</h1>
+<p>
+BlueConnect brings together ocean enthusiasts, marine researchers,
+students and environmental communities to share marine knowledge,
+document aquatic challenges and support the protection of life below water.
+</p>
 </section>
 
 <section class="content">
+
 <div class="section-head">
 <div>
 <h2>BlueConnect Workspace</h2>
@@ -162,10 +583,13 @@ width:100%;background:#061f2a;border:1px solid #34708466;border-radius:11px;padd
 
 <div class="storage-note">
 <strong>Your data, your choice.</strong><br>
-Workspace records are kept temporarily in this browser tab's session. They are not uploaded to a server. Download records you want to keep. You can import a backup to replace the current workspace or delete records whenever you choose.
+Records are stored temporarily in this browser tab using session storage.
+They normally remain available after refreshing this tab, but are cleared
+when the tab's browsing session ends. They are not uploaded to a server.
+Download records you want to keep. Importing a backup replaces the current
+workspace, and clearing the workspace deletes its current records.
 </div>
 
-<!-- DATA MANAGEMENT -->
 <article class="card" style="margin-bottom:18px">
 <div class="between">
 <div>
@@ -174,64 +598,96 @@ Workspace records are kept temporarily in this browser tab's session. They are n
 </div>
 <span class="pill">USER CONTROL</span>
 </div>
+
 <div class="row" style="margin-top:12px">
-<button class="btn" id="downloadAll">Download All Records</button>
-<button class="btn secondary" id="importBtn">Import & Replace Workspace</button>
-<button class="btn danger" id="clearAll">Clear Entire Workspace</button>
+<button class="btn" id="downloadAll" type="button">Download All Records</button>
+<button class="btn secondary" id="importBtn" type="button">Import & Replace Workspace</button>
+<button class="btn danger" id="clearAll" type="button">Clear Entire Workspace</button>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 </div>
-<p class="muted small">Import replaces all current records. It does not merge them. Keep a downloaded backup if you may need the current records later.</p>
+
+<p class="muted small">
+Import replaces all current records. It does not merge them.
+Keep a downloaded backup if you may need the current records later.
+Only valid BlueConnect workspace backup files can be imported.
+</p>
 </article>
 
 <div class="tabbar" id="mainTabs" role="tablist" aria-label="BlueConnect sections">
-<button class="active" data-panel="community" role="tab" aria-selected="true" aria-controls="community">Ocean Community</button>
-<button data-panel="reports" role="tab" aria-selected="false" aria-controls="reports">Marine Reports</button>
-<button data-panel="projects" role="tab" aria-selected="false" aria-controls="projects">Ocean Projects</button>
-<button data-panel="research" role="tab" aria-selected="false" aria-controls="research">Marine Research</button>
-<button data-panel="gallery" role="tab" aria-selected="false" aria-controls="gallery">Ocean Discovery</button>
-<button data-panel="learn" role="tab" aria-selected="false" aria-controls="learn">Ocean Learning</button>
+<button class="active" data-panel="community" role="tab" aria-selected="true" aria-controls="community" type="button">Ocean Community</button>
+<button data-panel="reports" role="tab" aria-selected="false" aria-controls="reports" type="button">Marine Reports</button>
+<button data-panel="projects" role="tab" aria-selected="false" aria-controls="projects" type="button">Ocean Projects</button>
+<button data-panel="research" role="tab" aria-selected="false" aria-controls="research" type="button">Marine Research</button>
+<button data-panel="gallery" role="tab" aria-selected="false" aria-controls="gallery" type="button">Ocean Discovery</button>
+<button data-panel="learn" role="tab" aria-selected="false" aria-controls="learn" type="button">Ocean Learning</button>
 </div>
 
 <!-- COMMUNITY -->
-<section class="module-panel active" id="community" role="tabpanel">
+<section class="module-panel active" id="community" role="tabpanel" aria-labelledby="communityTab">
 <div class="grid">
 <article class="card span8">
 <h3>Ocean Community</h3>
 <p class="muted small">Share marine conservation ideas, ocean questions, water pollution observations and project updates.</p>
+
 <div class="field">
 <label for="postTitle">Post title</label>
 <input id="postTitle" maxlength="100" placeholder="e.g. Reducing plastic pollution in coastal areas">
 </div>
+
 <div class="field">
 <label for="postBody">Your message</label>
 <textarea id="postBody" maxlength="1200" placeholder="Share your ocean-related idea..."></textarea>
 </div>
-<button class="btn" id="publishPost">Publish</button>
-<p class="muted small">Posts are local session drafts, not public posts. Download a post to keep a copy.</p>
+
+<button class="btn" id="publishPost" type="button">Publish</button>
+
+<p class="muted small">
+Posts are local session records, not public posts.
+The Helpful counter is also local and does not represent public engagement.
+Download a post to keep a copy.
+</p>
+
 <div class="section-head">
-<div><h3>Community Feed</h3><p>Only records in this browser session are shown.</p></div>
+<div>
+<h3>Community Feed</h3>
+<p>Only records in this browser session are shown.</p>
 </div>
+</div>
+
 <input class="search" id="postSearch" aria-label="Search ocean discussions" placeholder="Search ocean discussions...">
 <div id="postFeed" aria-live="polite"></div>
 </article>
 
 <aside class="card span4">
 <h3>Community Guidelines</h3>
-<div class="post"><span class="pill">MARINE FOCUS</span><p>Keep discussions related to oceans, seas, marine biodiversity and aquatic ecosystems.</p></div>
-<div class="post"><span class="pill">SCIENTIFIC ACCURACY</span><p>Separate personal observations from verified scientific information.</p></div>
-<div class="post"><span class="pill">RESPECT</span><p>Respect other community members and their research.</p></div>
-<div class="post"><span class="pill">PRIVACY</span><p>Do not publish private addresses, phone numbers or personal information.</p></div>
+<div class="post">
+<span class="pill">MARINE FOCUS</span>
+<p>Keep discussions related to oceans, seas, marine biodiversity and aquatic ecosystems.</p>
+</div>
+<div class="post">
+<span class="pill">SCIENTIFIC ACCURACY</span>
+<p>Separate personal observations from verified scientific information.</p>
+</div>
+<div class="post">
+<span class="pill">RESPECT</span>
+<p>Respect other community members and their research.</p>
+</div>
+<div class="post">
+<span class="pill">PRIVACY</span>
+<p>Do not publish private addresses, phone numbers or personal information.</p>
+</div>
 </aside>
 </div>
 </section>
 
 <!-- REPORTS -->
-<section class="module-panel" id="reports" role="tabpanel">
+<section class="module-panel" id="reports" role="tabpanel" aria-labelledby="reportsTab">
 <div class="grid">
 <article class="card span6">
 <span class="pill">MARINE OBSERVATION</span>
 <h3 style="margin-top:12px">Create a Marine Environmental Report</h3>
 <p class="muted small">Document observations related to marine pollution, aquatic habitats and water ecosystems.</p>
+
 <form id="reportForm">
 <div class="field">
 <label for="reportType">Report category</label>
@@ -260,12 +716,13 @@ Workspace records are kept temporarily in this browser tab's session. They are n
 </div>
 <button class="btn" type="submit">Add Local Report</button>
 </form>
+
 <p class="muted small">This is a local record only. It is not sent to an environmental authority or reviewed by a scientist.</p>
 </article>
 
 <article class="card span6">
 <h3>Marine Observation Records</h3>
-<p class="muted small">Every record is marked unverified until an actual review takes place outside this demo.</p>
+<p class="muted small">Every record is marked unverified until an actual review takes place outside this workspace.</p>
 <div id="reportList" aria-live="polite"></div>
 <div class="result">
 <strong>STATUS DEFINITIONS</strong><br>
@@ -281,14 +738,23 @@ This prototype does not perform those reviews.
 </section>
 
 <!-- PROJECTS -->
-<section class="module-panel" id="projects" role="tabpanel">
+<section class="module-panel" id="projects" role="tabpanel" aria-labelledby="projectsTab">
 <div class="grid">
 <article class="card span4">
 <span class="pill">OCEAN ACTION</span>
 <h3 style="margin-top:12px">Marine Conservation Ideas</h3>
-<div class="post"><h4>Marine Plastic Reduction</h4><p>Ideas to reduce plastic entering oceans and waterways.</p></div>
-<div class="post"><h4>Marine Biodiversity Awareness</h4><p>Educational activities about aquatic species and habitats.</p></div>
-<div class="post"><h4>Coastal Ecosystem Protection</h4><p>Community awareness and habitat conservation planning.</p></div>
+<div class="post">
+<h4>Marine Plastic Reduction</h4>
+<p>Ideas to reduce plastic entering oceans and waterways.</p>
+</div>
+<div class="post">
+<h4>Marine Biodiversity Awareness</h4>
+<p>Educational activities about aquatic species and habitats.</p>
+</div>
+<div class="post">
+<h4>Coastal Ecosystem Protection</h4>
+<p>Community awareness and habitat conservation planning.</p>
+</div>
 </article>
 
 <article class="card span8">
@@ -314,12 +780,13 @@ This prototype does not perform those reviews.
 </section>
 
 <!-- RESEARCH -->
-<section class="module-panel" id="research" role="tabpanel">
+<section class="module-panel" id="research" role="tabpanel" aria-labelledby="researchTab">
 <div class="grid">
 <article class="card span6">
 <span class="pill">MARINE SCIENCE</span>
 <h3 style="margin-top:12px">Marine Research Notebook</h3>
 <p class="muted small">Create research outlines about marine biodiversity, ocean pollution, coral reefs and aquatic ecosystems.</p>
+
 <form id="researchForm">
 <div class="field">
 <label for="researchTitle">Research topic</label>
@@ -335,6 +802,7 @@ This prototype does not perform those reviews.
 </div>
 <button class="btn" type="submit">Save Research Outline</button>
 </form>
+
 <p class="muted small">Research outlines are local session records. They are not uploaded.</p>
 </article>
 
@@ -343,28 +811,28 @@ This prototype does not perform those reviews.
 <div id="researchList" aria-live="polite"></div>
 <div class="result">
 <strong>RESEARCH REMINDER</strong><br>
-Use credible scientific sources. Record dates and methods. Identify limitations. Do not present unverified observations as established scientific conclusions.
+Use credible scientific sources. Record dates and methods.
+Identify limitations. Do not present unverified observations
+as established scientific conclusions.
 </div>
 </article>
 </div>
 </section>
 
 <!-- OCEAN DISCOVERY GALLERY -->
-<section class="module-panel" id="gallery" role="tabpanel">
+<section class="module-panel" id="gallery" role="tabpanel" aria-labelledby="galleryTab">
 <div class="card">
 <span class="pill">VISUAL MARINE EXPLORATION</span>
 <h3 style="margin-top:12px">Ocean Discovery Gallery</h3>
-<p class="muted small">Explore real marine wildlife and underwater habitats. Select an image to open its larger view. Use the image-source link to visit the original provider.</p>
+<p class="muted small">
+Explore marine wildlife and underwater habitats. Select an image to open
+its larger view. Use the image-source link to visit the original provider.
+</p>
 
 <div class="gallery" id="oceanGallery">
 
-<!-- SEA TURTLE -->
-<div class="gallery-card" tabindex="0" role="button"
-data-title="Sea Turtles"
-data-description="Sea turtles are marine reptiles that depend on healthy ocean habitats. Plastic pollution, habitat degradation and accidental capture in fishing gear are among the threats affecting many populations.">
-<img loading="lazy"
-src="https://delivery-cqucontenthub.stylelabs.cloud/api/public/content/turtle-swimming-2023-appeal-cmerc-full-page.jpg?t=w1920Compressed&v=0aa54bd8"
-alt="A real sea turtle swimming underwater">
+<div class="gallery-card" tabindex="0" role="button" aria-label="Open Sea Turtles image" data-title="Sea Turtles" data-description="Sea turtles are marine reptiles that depend on healthy ocean habitats. Plastic pollution, habitat degradation and accidental capture in fishing gear are among the threats affecting many populations.">
+<img loading="lazy" src="https://delivery-cqucontenthub.stylelabs.cloud/api/public/content/turtle-swimming-2023-appeal-cmerc-full-page.jpg?t=w1920Compressed&v=0aa54bd8" alt="A sea turtle swimming underwater">
 <div class="gallery-info">
 <h4>Sea Turtles</h4>
 <p>Marine reptiles and ocean conservation</p>
@@ -372,13 +840,8 @@ alt="A real sea turtle swimming underwater">
 </div>
 </div>
 
-<!-- CORAL REEF -->
-<div class="gallery-card" tabindex="0" role="button"
-data-title="Coral Reefs"
-data-description="Coral reefs are complex marine ecosystems that support a wide range of species. Warming oceans, pollution and ocean acidification threaten reef health.">
-<img loading="lazy"
-src="https://cff2.earth.com/uploads/2025/06/01041755/World-Reef-Day-1400x850.jpg"
-alt="A coral reef ecosystem underwater">
+<div class="gallery-card" tabindex="0" role="button" aria-label="Open Coral Reefs image" data-title="Coral Reefs" data-description="Coral reefs are complex marine ecosystems that support a wide range of species. Warming oceans, pollution and ocean acidification threaten reef health.">
+<img loading="lazy" src="https://cff2.earth.com/uploads/2025/06/01041755/World-Reef-Day-1400x850.jpg" alt="A coral reef ecosystem underwater">
 <div class="gallery-info">
 <h4>Coral Reefs</h4>
 <p>Important underwater ecosystems</p>
@@ -386,13 +849,8 @@ alt="A coral reef ecosystem underwater">
 </div>
 </div>
 
-<!-- DOLPHINS -->
-<div class="gallery-card" tabindex="0" role="button"
-data-title="Dolphins"
-data-description="Dolphins are marine mammals that live in social groups. Healthy marine habitats and responsible fishing practices help reduce threats to many dolphin populations.">
-<img loading="lazy"
-src="https://www.worldanimalprotection.us/cdn-cgi/image/fit%3Dcover%2Cwidth%3D1280/siteassets/article/1014804_3.jpg"
-alt="Dolphins swimming in the ocean">
+<div class="gallery-card" tabindex="0" role="button" aria-label="Open Dolphins image" data-title="Dolphins" data-description="Dolphins are marine mammals that live in social groups. Healthy marine habitats and responsible fishing practices help reduce threats to many dolphin populations.">
+<img loading="lazy" src="https://www.worldanimalprotection.us/cdn-cgi/image/fit%3Dcover%2Cwidth%3D1280/siteassets/article/1014804_3.jpg" alt="Dolphins swimming in the ocean">
 <div class="gallery-info">
 <h4>Dolphins</h4>
 <p>Marine mammals and biodiversity</p>
@@ -400,13 +858,8 @@ alt="Dolphins swimming in the ocean">
 </div>
 </div>
 
-<!-- MARINE FISH -->
-<div class="gallery-card" tabindex="0" role="button"
-data-title="Marine Fish"
-data-description="Marine fish occupy many different ocean habitats. Healthy populations depend on balanced ecosystems and sustainable fishing practices.">
-<img loading="lazy"
-src="https://images.unsplash.com/photo-1644913054797-6fd09344940f?auto=format&fit=crop&fm=jpg&q=85&w=1200"
-alt="A group of marine fish swimming above a coral reef">
+<div class="gallery-card" tabindex="0" role="button" aria-label="Open Marine Fish image" data-title="Marine Fish" data-description="Marine fish occupy many different ocean habitats. Healthy populations depend on balanced ecosystems and sustainable fishing practices.">
+<img loading="lazy" src="https://images.unsplash.com/photo-1644913054797-6fd09344940f?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="A group of marine fish swimming above a coral reef">
 <div class="gallery-info">
 <h4>Marine Fish</h4>
 <p>Ocean biodiversity and reef fish</p>
@@ -414,13 +867,8 @@ alt="A group of marine fish swimming above a coral reef">
 </div>
 </div>
 
-<!-- JELLYFISH -->
-<div class="gallery-card" tabindex="0" role="button"
-data-title="Jellyfish"
-data-description="Jellyfish are important members of marine food webs. Their abundance can vary with environmental conditions, and they are found in many ocean regions.">
-<img loading="lazy"
-src="https://api.ndla.no/image-api/raw/WsBgQjOQ.jpg?width=1024"
-alt="A jellyfish floating in the water">
+<div class="gallery-card" tabindex="0" role="button" aria-label="Open Jellyfish image" data-title="Jellyfish" data-description="Jellyfish are important members of marine food webs. Their abundance can vary with environmental conditions, and they are found in many ocean regions.">
+<img loading="lazy" src="https://api.ndla.no/image-api/raw/WsBgQjOQ.jpg?width=1024" alt="A jellyfish floating in the water">
 <div class="gallery-info">
 <h4>Jellyfish</h4>
 <p>Marine ecosystem inhabitants</p>
@@ -428,13 +876,8 @@ alt="A jellyfish floating in the water">
 </div>
 </div>
 
-<!-- OCEAN ECOSYSTEM -->
-<div class="gallery-card" tabindex="0" role="button"
-data-title="Ocean Ecosystems"
-data-description="Ocean ecosystems include open water, coastal environments, seagrass beds, mangroves, coral reefs and deep-sea habitats. Protecting these habitats supports life below water.">
-<img loading="lazy"
-src="https://greenhouse.agency/wp-content/uploads/2024/01/2.webp"
-alt="An underwater coastal marine habitat">
+<div class="gallery-card" tabindex="0" role="button" aria-label="Open Ocean Ecosystems image" data-title="Ocean Ecosystems" data-description="Ocean ecosystems include open water, coastal environments, seagrass beds, mangroves, coral reefs and deep-sea habitats. Protecting these habitats supports life below water.">
+<img loading="lazy" src="https://greenhouse.agency/wp-content/uploads/2024/01/2.webp" alt="An underwater coastal marine habitat">
 <div class="gallery-info">
 <h4>Ocean Ecosystems</h4>
 <p>Underwater habitats and marine life</p>
@@ -445,20 +888,38 @@ alt="An underwater coastal marine habitat">
 </div>
 
 <p class="muted small">
-Photographs are loaded from external providers. Their availability depends on those providers and your internet connection. Image credits link to the respective source websites. Check each provider's specific image licence and attribution requirements before formal publication or competition use.
+Photographs are loaded from external providers. Their availability depends
+on those providers and your internet connection. Image credits link to the
+respective source websites. Check each provider's specific image licence
+and attribution requirements before formal publication or competition use.
 </p>
 
 <div class="upload-box">
 <h3>My Marine Discovery</h3>
-<p class="muted small">Choose an image from your device to preview it. The image is not uploaded or saved by this page.</p>
-<input type="file" id="imageUpload" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+<p class="muted small">
+Choose images from your device to preview them.
+The images are not uploaded or saved by this page.
+</p>
+
+<label class="muted small" for="imageUpload">Select one or more image files from your device:</label>
+<input
+type="file"
+id="imageUpload"
+accept="image/*,.jpg,.jpeg,.png,.webp,.gif"
+multiple>
+
+<div class="upload-status" id="uploadStatus" aria-live="polite">
+No personal images selected yet.
+</div>
+
 <div class="upload-preview" id="uploadPreview"></div>
 </div>
+
 </div>
 </section>
 
 <!-- LEARNING -->
-<section class="module-panel" id="learn" role="tabpanel">
+<section class="module-panel" id="learn" role="tabpanel" aria-labelledby="learnTab">
 <div class="grid">
 <article class="card span6">
 <span class="pill">MARINE EDUCATION</span>
@@ -507,9 +968,9 @@ Created by Ariyan Tausif
 </div>
 </footer>
 
-<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
 <div class="modal-content">
-<button class="modal-close" id="closeModal">Close ✕</button>
+<button class="modal-close" id="closeModal" type="button">Close ✕</button>
 <h3 id="modalTitle" style="margin-top:18px"></h3>
 <img id="modalImage" src="" alt="Selected marine discovery">
 <p id="modalDescription" class="muted"></p>
@@ -522,602 +983,1081 @@ Created by Ariyan Tausif
 (() => {
 'use strict';
 
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
 const $ = id => document.getElementById(id);
+
 const STORAGE_KEY = 'blueconnect_workspace_v2';
+const MAX_RECORDS_PER_TYPE = 500;
+const MAX_IMPORT_SIZE = 2 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+const ALLOWED_RECORD_TYPES = [
+'posts',
+'reports',
+'projects',
+'research'
+];
 
 const emptyData = () => ({
-version:2,
-posts:[],
-reports:[],
-projects:[],
-research:[]
+version: 2,
+posts: [],
+reports: [],
+projects: [],
+research: []
 });
 
 let data = emptyData();
 let toastTimer = null;
-const temporaryImageURLs = [];
+let modalPreviousFocus = null;
+
+const temporaryImageURLs = new Set();
+
+/* =========================================================
+   GENERAL UTILITIES
+========================================================= */
 
 function toast(message){
-const el=$('toast');
-el.textContent=message;
-el.style.display='block';
+const el = $('toast');
+el.textContent = message;
+el.style.display = 'block';
+
 clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>{el.style.display='none'},2800);
+
+toastTimer = setTimeout(() => {
+el.style.display = 'none';
+}, 3000);
 }
 
 function safe(value){
-return String(value ?? '').replace(/[&<>"']/g,char=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+return String(value ?? '').replace(/[&<>"']/g, char => ({
+'&': '&amp;',
+'<': '&lt;',
+'>': '&gt;',
+'"': '&quot;',
+"'": '&#39;'
 }[char]));
 }
 
 function makeId(){
-return 'bc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
+if(window.crypto && typeof window.crypto.randomUUID === 'function'){
+return 'bc_' + window.crypto.randomUUID();
+}
+
+return 'bc_' +
+Date.now().toString(36) + '_' +
+Math.random().toString(36).slice(2, 12);
 }
 
 function localDate(){
-const d=new Date();
-const offset=d.getTimezoneOffset()*60000;
-return new Date(d.getTime()-offset).toISOString().slice(0,10);
+const date = new Date();
+const offset = date.getTimezoneOffset() * 60000;
+
+return new Date(date.getTime() - offset)
+.toISOString()
+.slice(0, 10);
 }
 
-function saveSession(){
-try{
-sessionStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-}catch(error){
-toast('Browser session storage is unavailable. Download a backup to keep your records.');
-}
-}
+function isValidDateString(value){
+if(typeof value !== 'string')return false;
+if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
 
-function loadSession(){
-try{
-const raw=sessionStorage.getItem(STORAGE_KEY);
-if(!raw)return;
-const parsed=JSON.parse(raw);
-const checked=validateData(parsed);
-if(checked)data=checked;
-}catch(error){
-data=emptyData();
-toast('Previous session data could not be read.');
-}
-}
+const date = new Date(value + 'T00:00:00');
 
-function validateData(input){
-if(!input || typeof input!=='object')return null;
-const keys=['posts','reports','projects','research'];
-if(!keys.every(k=>Array.isArray(input[k])))return null;
-if(keys.some(k=>input[k].length>500))return null;
-
-const clean={
-version:2,
-posts:input.posts.map(p=>({
-id:String(p.id||makeId()),
-title:String(p.title||'').slice(0,100),
-body:String(p.body||'').slice(0,1200),
-date:String(p.date||''),
-likes:Math.max(0,Math.min(100000,Number(p.likes)||0))
-})),
-reports:input.reports.map(r=>({
-id:String(r.id||makeId()),
-type:String(r.type||'').slice(0,100),
-area:String(r.area||'').slice(0,100),
-date:String(r.date||''),
-desc:String(r.desc||'').slice(0,1000),
-status:'UNVERIFIED · LOCAL RECORD'
-})),
-projects:input.projects.map(p=>({
-id:String(p.id||makeId()),
-name:String(p.name||'').slice(0,100),
-goal:String(p.goal||'').slice(0,1000),
-area:String(p.area||'').slice(0,100)
-})),
-research:input.research.map(r=>({
-id:String(r.id||makeId()),
-title:String(r.title||'').slice(0,120),
-question:String(r.question||'').slice(0,1000),
-source:validHttpUrl(r.source||'')?r.source:''
-}))
-};
-return clean;
+return !Number.isNaN(date.getTime()) &&
+date.toISOString().slice(0, 10) === value;
 }
 
 function validHttpUrl(value){
-if(!value)return true;
+if(typeof value !== 'string' || !value.trim())return false;
+
 try{
-const url=new URL(value);
-return url.protocol==='https:' || url.protocol==='http:';
+const url = new URL(value);
+return url.protocol === 'https:' || url.protocol === 'http:';
 }catch{
 return false;
 }
 }
 
-function downloadJSON(filename,content){
-const blob=new Blob([JSON.stringify(content,null,2)],{type:'application/json'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download=filename;
-document.body.appendChild(a);
-a.click();
-a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+function isPlainObject(value){
+return value !== null &&
+typeof value === 'object' &&
+!Array.isArray(value);
 }
 
-function downloadRecord(type,id){
-const record=data[type].find(item=>item.id===id);
-if(!record)return;
-downloadJSON('blueconnect-'+type+'-'+id+'.json',{
-format:'BlueConnect record',
-version:2,
-recordType:type,
-record
+function totalRecords(){
+return data.posts.length +
+data.reports.length +
+data.projects.length +
+data.research.length;
+}
+
+function hasRecordCapacity(type){
+if(data[type].length >= MAX_RECORDS_PER_TYPE){
+toast('This section has reached its record limit. Download or delete older records.');
+return false;
+}
+return true;
+}
+
+/* =========================================================
+   SESSION STORAGE
+========================================================= */
+
+function saveSession(){
+try{
+sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+return true;
+}catch(error){
+toast('Could not save to browser session storage. Download a backup to keep your records.');
+return false;
+}
+}
+
+function loadSession(){
+try{
+const raw = sessionStorage.getItem(STORAGE_KEY);
+if(!raw)return;
+
+const parsed = JSON.parse(raw);
+const checked = validateData(parsed);
+
+if(checked){
+data = checked;
+}else{
+data = emptyData();
+toast('Stored workspace data was invalid and could not be loaded.');
+}
+}catch(error){
+data = emptyData();
+toast('Previous session data could not be read.');
+}
+}
+
+/* =========================================================
+   IMPORT VALIDATION
+========================================================= */
+
+function cleanText(value, maxLength){
+if(typeof value !== 'string')return '';
+return value.slice(0, maxLength);
+}
+
+function cleanId(value){
+if(typeof value !== 'string')return makeId();
+const cleaned = value.slice(0, 100).trim();
+return cleaned || makeId();
+}
+
+function validateData(input){
+if(!isPlainObject(input))return null;
+
+const keys = ['posts','reports','projects','research'];
+
+if(!keys.every(key => Array.isArray(input[key])))return null;
+if(keys.some(key => input[key].length > MAX_RECORDS_PER_TYPE))return null;
+
+const clean = emptyData();
+
+for(const post of input.posts){
+if(!isPlainObject(post))return null;
+
+const title = cleanText(post.title, 100);
+const body = cleanText(post.body, 1200);
+
+if(!title.trim() || !body.trim())return null;
+
+const likes = Number(post.likes);
+
+clean.posts.push({
+id: cleanId(post.id),
+title,
+body,
+date: cleanText(post.date, 100),
+likes: Number.isFinite(likes)
+? Math.max(0, Math.min(100000, Math.floor(likes)))
+: 0
 });
+}
+
+for(const report of input.reports){
+if(!isPlainObject(report))return null;
+
+const type = cleanText(report.type, 100);
+const area = cleanText(report.area, 100);
+const date = cleanText(report.date, 10);
+const desc = cleanText(report.desc, 1000);
+
+if(!type.trim() || !area.trim() ||
+!desc.trim() || !isValidDateString(date)){
+return null;
+}
+
+clean.reports.push({
+id: cleanId(report.id),
+type,
+area,
+date,
+desc,
+status: 'UNVERIFIED · LOCAL RECORD'
+});
+}
+
+for(const project of input.projects){
+if(!isPlainObject(project))return null;
+
+const name = cleanText(project.name, 100);
+const goal = cleanText(project.goal, 1000);
+const area = cleanText(project.area, 100);
+
+if(!name.trim() || !goal.trim())return null;
+
+clean.projects.push({
+id: cleanId(project.id),
+name,
+goal,
+area
+});
+}
+
+for(const research of input.research){
+if(!isPlainObject(research))return null;
+
+const title = cleanText(research.title, 120);
+const question = cleanText(research.question, 1000);
+const source = cleanText(research.source, 500);
+
+if(!title.trim() || !question.trim())return null;
+if(source && !validHttpUrl(source))return null;
+
+clean.research.push({
+id: cleanId(research.id),
+title,
+question,
+source
+});
+}
+
+return clean;
+}
+
+/* =========================================================
+   DOWNLOAD UTILITIES
+========================================================= */
+
+function downloadJSON(filename, content){
+const blob = new Blob(
+[JSON.stringify(content, null, 2)],
+{type: 'application/json'}
+);
+
+const url = URL.createObjectURL(blob);
+const anchor = document.createElement('a');
+
+anchor.href = url;
+anchor.download = filename;
+
+document.body.appendChild(anchor);
+anchor.click();
+anchor.remove();
+
+setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function downloadRecord(type, id){
+if(!ALLOWED_RECORD_TYPES.includes(type))return;
+
+const record = data[type].find(item => item.id === id);
+if(!record)return;
+
+downloadJSON(
+'blueconnect-' + type + '-' + id + '.json',
+{
+app: 'EcoDrop BlueConnect',
+format: 'BlueConnect individual record',
+version: 2,
+recordType: type,
+record
+}
+);
+
 toast('Record download started.');
 }
 
-function deleteRecord(type,id){
-const record=data[type].find(item=>item.id===id);
+/* =========================================================
+   DELETE RECORD
+========================================================= */
+
+function deleteRecord(type, id){
+if(!ALLOWED_RECORD_TYPES.includes(type))return;
+
+const record = data[type].find(item => item.id === id);
 if(!record)return;
+
 if(!confirm('Delete this record from the current workspace?'))return;
-data[type]=data[type].filter(item=>item.id!==id);
+
+data[type] = data[type].filter(item => item.id !== id);
+
 saveSession();
 renderAll();
 toast('Record deleted from this workspace.');
 }
 
-function actionButtons(type,id){
-return `<div class="post-actions">
+function actionButtons(type, id){
+return `
+<div class="post-actions">
 <button type="button" data-download="${safe(type)}" data-id="${safe(id)}">Download</button>
 <button type="button" data-delete="${safe(type)}" data-id="${safe(id)}">Delete</button>
-</div>`;
-}
-
-/* MENU */
-$('menuBtn').addEventListener('click',()=>{
-const open=$('menu').classList.toggle('open');
-$('menuBtn').setAttribute('aria-expanded',String(open));
-});
-
-document.addEventListener('click',e=>{
-if(!e.target.closest('.menu-wrap')){
-$('menu').classList.remove('open');
-$('menuBtn').setAttribute('aria-expanded','false');
-}
-});
-
-/* TABS */
-$('mainTabs').addEventListener('click',e=>{
-const btn=e.target.closest('button[data-panel]');
-if(!btn)return;
-
-document.querySelectorAll('#mainTabs button').forEach(b=>{
-const active=b===btn;
-b.classList.toggle('active',active);
-b.setAttribute('aria-selected',String(active));
-});
-
-document.querySelectorAll('.module-panel').forEach(panel=>{
-panel.classList.toggle('active',panel.id===btn.dataset.panel);
-});
-});
-
-/* COMMUNITY */
-function renderPosts(){
-const query=$('postSearch').value.trim().toLowerCase();
-const items=data.posts.filter(p=>(p.title+' '+p.body).toLowerCase().includes(query));
-
-$('postFeed').innerHTML=items.length
-?items.slice().reverse().map(p=>`
-<div class="post">
-<div class="post-meta">Local session post · ${safe(p.date)}</div>
-<h4>${safe(p.title)}</h4>
-<p>${safe(p.body)}</p>
-<div class="post-actions">
-<button type="button" data-like="${safe(p.id)}">♡ Helpful (${p.likes})</button>
 </div>
-${actionButtons('posts',p.id)}
-</div>`).join('')
-:'<div class="empty">No ocean discussions found.</div>';
+`;
 }
 
-$('publishPost').addEventListener('click',()=>{
-const title=$('postTitle').value.trim();
-const body=$('postBody').value.trim();
+/* =========================================================
+   MENU
+========================================================= */
 
-if(!title||!body){
+$('menuBtn').addEventListener('click', () => {
+const open = $('menu').classList.toggle('open');
+$('menuBtn').setAttribute('aria-expanded', String(open));
+});
+
+document.addEventListener('click', event => {
+if(!event.target.closest('.menu-wrap')){
+$('menu').classList.remove('open');
+$('menuBtn').setAttribute('aria-expanded', 'false');
+}
+});
+
+/* =========================================================
+   TABS
+========================================================= */
+
+const tabButtons = Array.from(
+document.querySelectorAll('#mainTabs button[data-panel]')
+);
+
+tabButtons.forEach(button => {
+const panelId = button.dataset.panel;
+const panel = $(panelId);
+
+if(panel){
+panel.setAttribute('aria-labelledby', panelId + 'Tab');
+button.id = panelId + 'Tab';
+}
+});
+
+function activateTab(button){
+const panelId = button.dataset.panel;
+if(!$(panelId))return;
+
+tabButtons.forEach(tab => {
+const active = tab === button;
+tab.classList.toggle('active', active);
+tab.setAttribute('aria-selected', String(active));
+tab.tabIndex = active ? 0 : -1;
+});
+
+document.querySelectorAll('.module-panel').forEach(panel => {
+panel.classList.toggle('active', panel.id === panelId);
+});
+}
+
+$('mainTabs').addEventListener('click', event => {
+const button = event.target.closest('button[data-panel]');
+if(button)activateTab(button);
+});
+
+$('mainTabs').addEventListener('keydown', event => {
+const currentIndex = tabButtons.indexOf(
+event.target.closest('button[data-panel]')
+);
+
+if(currentIndex < 0)return;
+
+let nextIndex = currentIndex;
+
+if(event.key === 'ArrowRight'){
+nextIndex = (currentIndex + 1) % tabButtons.length;
+}else if(event.key === 'ArrowLeft'){
+nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+}else if(event.key === 'Home'){
+nextIndex = 0;
+}else if(event.key === 'End'){
+nextIndex = tabButtons.length - 1;
+}else{
+return;
+}
+
+event.preventDefault();
+
+const nextButton = tabButtons[nextIndex];
+activateTab(nextButton);
+nextButton.focus();
+});
+
+/* =========================================================
+   COMMUNITY POSTS
+========================================================= */
+
+function renderPosts(){
+const query = $('postSearch').value.trim().toLowerCase();
+
+const items = data.posts.filter(post => {
+return (post.title + ' ' + post.body).toLowerCase().includes(query);
+});
+
+if(!items.length){
+$('postFeed').innerHTML = '<div class="empty">No ocean discussions found.</div>';
+return;
+}
+
+$('postFeed').innerHTML = items.slice().reverse().map(post => `
+<div class="post">
+<div class="post-meta">Local session post · ${safe(post.date)}</div>
+<h4>${safe(post.title)}</h4>
+<p>${safe(post.body)}</p>
+<div class="post-actions">
+<button type="button" data-like="${safe(post.id)}">♡ Helpful (${post.likes})</button>
+</div>
+${actionButtons('posts', post.id)}
+</div>
+`).join('');
+}
+
+$('publishPost').addEventListener('click', () => {
+const title = $('postTitle').value.trim();
+const body = $('postBody').value.trim();
+
+if(!title || !body){
 toast('Please complete both fields.');
 return;
 }
 
-if(title.length>100||body.length>1200){
+if(title.length > 100 || body.length > 1200){
 toast('The text is longer than the allowed limit.');
 return;
 }
 
-if(data.posts.length>=500){
-toast('Workspace limit reached. Download or delete older records.');
-return;
-}
+if(!hasRecordCapacity('posts'))return;
 
 data.posts.push({
-id:makeId(),
+id: makeId(),
 title,
 body,
-date:new Date().toLocaleString(),
-likes:0
+date: new Date().toLocaleString(),
+likes: 0
 });
 
-$('postTitle').value='';
-$('postBody').value='';
+$('postTitle').value = '';
+$('postBody').value = '';
+
 saveSession();
 renderPosts();
 toast('Post added to this session.');
 });
 
-$('postSearch').addEventListener('input',renderPosts);
+$('postSearch').addEventListener('input', renderPosts);
 
-$('postFeed').addEventListener('click',e=>{
-const like=e.target.closest('[data-like]');
-if(like){
-const post=data.posts.find(p=>p.id===like.dataset.like);
-if(post){
-post.likes++;
+$('postFeed').addEventListener('click', event => {
+const likeButton = event.target.closest('[data-like]');
+if(!likeButton)return;
+
+const post = data.posts.find(item => item.id === likeButton.dataset.like);
+if(!post)return;
+
+post.likes = Math.min(100000, post.likes + 1);
 saveSession();
 renderPosts();
-}
-}
 });
 
-/* REPORTS */
+/* =========================================================
+   MARINE REPORTS
+========================================================= */
+
 function renderReports(){
-$('reportList').innerHTML=data.reports.length
-?data.reports.slice().reverse().map(r=>`
-<div class="post">
-<span class="pill">${safe(r.status)}</span>
-<h4>${safe(r.type)}</h4>
-<p><strong>Area:</strong> ${safe(r.area)}</p>
-<p>${safe(r.desc)}</p>
-<div class="post-meta">Observation date: ${safe(r.date)}</div>
-${actionButtons('reports',r.id)}
-</div>`).join('')
-:'<div class="empty">No marine reports yet.</div>';
+if(!data.reports.length){
+$('reportList').innerHTML = '<div class="empty">No marine reports yet.</div>';
+return;
 }
 
-$('reportDate').value=localDate();
+$('reportList').innerHTML = data.reports.slice().reverse().map(report => `
+<div class="post">
+<span class="pill">${safe(report.status)}</span>
+<h4>${safe(report.type)}</h4>
+<p><strong>Area:</strong> ${safe(report.area)}</p>
+<p>${safe(report.desc)}</p>
+<div class="post-meta">Observation date: ${safe(report.date)}</div>
+${actionButtons('reports', report.id)}
+</div>
+`).join('');
+}
 
-$('reportForm').addEventListener('submit',e=>{
-e.preventDefault();
+$('reportDate').value = localDate();
+$('reportDate').max = localDate();
 
-const type=$('reportType').value;
-const area=$('reportArea').value.trim();
-const date=$('reportDate').value;
-const desc=$('reportDesc').value.trim();
+$('reportForm').addEventListener('submit', event => {
+event.preventDefault();
 
-if(!type||!area||!date||!desc){
+const type = $('reportType').value;
+const area = $('reportArea').value.trim();
+const date = $('reportDate').value;
+const desc = $('reportDesc').value.trim();
+
+if(!type || !area || !date || !desc){
 toast('Complete all required report fields.');
 return;
 }
 
-if(new Date(date+'T00:00:00')>new Date(localDate()+'T23:59:59')){
+if(!isValidDateString(date)){
+toast('Enter a valid observation date.');
+return;
+}
+
+if(date > localDate()){
 toast('Observation date cannot be in the future.');
 return;
 }
 
-if(data.reports.length>=500){
-toast('Workspace limit reached.');
-return;
-}
+if(!hasRecordCapacity('reports'))return;
 
 data.reports.push({
-id:makeId(),
+id: makeId(),
 type,
 area,
 date,
 desc,
-status:'UNVERIFIED · LOCAL RECORD'
+status: 'UNVERIFIED · LOCAL RECORD'
 });
 
-e.target.reset();
-$('reportDate').value=localDate();
+event.target.reset();
+$('reportDate').value = localDate();
+$('reportDate').max = localDate();
+
 saveSession();
 renderReports();
 toast('Local report created. It has not been verified or submitted.');
 });
 
-/* PROJECTS */
+/* =========================================================
+   OCEAN PROJECTS
+========================================================= */
+
 function renderProjects(){
-$('projectList').innerHTML=data.projects.length
-?data.projects.slice().reverse().map(p=>`
-<div class="post">
-<span class="pill">LOCAL PROJECT DRAFT</span>
-<h4>${safe(p.name)}</h4>
-<p>${safe(p.goal)}</p>
-<p class="post-meta">${safe(p.area||'Location not specified')}</p>
-${actionButtons('projects',p.id)}
-</div>`).join('')
-:'<div class="empty">No ocean project drafts yet.</div>';
+if(!data.projects.length){
+$('projectList').innerHTML = '<div class="empty">No ocean project drafts yet.</div>';
+return;
 }
 
-$('projectForm').addEventListener('submit',e=>{
-e.preventDefault();
+$('projectList').innerHTML = data.projects.slice().reverse().map(project => `
+<div class="post">
+<span class="pill">LOCAL PROJECT DRAFT</span>
+<h4>${safe(project.name)}</h4>
+<p>${safe(project.goal)}</p>
+<p class="post-meta">${safe(project.area || 'Location not specified')}</p>
+${actionButtons('projects', project.id)}
+</div>
+`).join('');
+}
 
-const name=$('projectName').value.trim();
-const goal=$('projectGoal').value.trim();
-const area=$('projectArea').value.trim();
+$('projectForm').addEventListener('submit', event => {
+event.preventDefault();
 
-if(!name||!goal){
+const name = $('projectName').value.trim();
+const goal = $('projectGoal').value.trim();
+const area = $('projectArea').value.trim();
+
+if(!name || !goal){
 toast('Project name and objective are required.');
 return;
 }
 
-if(data.projects.length>=500){
-toast('Workspace limit reached.');
+if(name.length > 100 || goal.length > 1000 || area.length > 100){
+toast('One or more fields exceed the allowed length.');
 return;
 }
 
-data.projects.push({id:makeId(),name,goal,area});
-e.target.reset();
+if(!hasRecordCapacity('projects'))return;
+
+data.projects.push({id: makeId(), name, goal, area});
+
+event.target.reset();
 saveSession();
 renderProjects();
 toast('Project draft saved in this session.');
 });
 
-/* RESEARCH */
+/* =========================================================
+   MARINE RESEARCH
+========================================================= */
+
 function renderResearch(){
-$('researchList').innerHTML=data.research.length
-?data.research.slice().reverse().map(r=>`
-<div class="post">
-<span class="pill">RESEARCH OUTLINE</span>
-<h4>${safe(r.title)}</h4>
-<p>${safe(r.question)}</p>
-${r.source?`<a href="${safe(r.source)}" target="_blank" rel="noopener noreferrer">Open reference ↗</a>`:''}
-${actionButtons('research',r.id)}
-</div>`).join('')
-:'<div class="empty">No marine research outlines yet.</div>';
+if(!data.research.length){
+$('researchList').innerHTML = '<div class="empty">No marine research outlines yet.</div>';
+return;
 }
 
-$('researchForm').addEventListener('submit',e=>{
-e.preventDefault();
+$('researchList').innerHTML = data.research.slice().reverse().map(research => `
+<div class="post">
+<span class="pill">RESEARCH OUTLINE</span>
+<h4>${safe(research.title)}</h4>
+<p>${safe(research.question)}</p>
+${research.source ? `<a href="${safe(research.source)}" target="_blank" rel="noopener noreferrer">Open reference ↗</a>` : ''}
+${actionButtons('research', research.id)}
+</div>
+`).join('');
+}
 
-const title=$('researchTitle').value.trim();
-const question=$('researchQuestion').value.trim();
-const source=$('researchSource').value.trim();
+$('researchForm').addEventListener('submit', event => {
+event.preventDefault();
 
-if(!title||!question){
+const title = $('researchTitle').value.trim();
+const question = $('researchQuestion').value.trim();
+const source = $('researchSource').value.trim();
+
+if(!title || !question){
 toast('Research topic and question are required.');
 return;
 }
 
-if(source&&!validHttpUrl(source)){
+if(title.length > 120 || question.length > 1000 || source.length > 500){
+toast('One or more fields exceed the allowed length.');
+return;
+}
+
+if(source && !validHttpUrl(source)){
 toast('Only valid HTTP or HTTPS reference links are allowed.');
 return;
 }
 
-if(data.research.length>=500){
-toast('Workspace limit reached.');
-return;
-}
+if(!hasRecordCapacity('research'))return;
 
-data.research.push({id:makeId(),title,question,source});
-e.target.reset();
+data.research.push({id: makeId(), title, question, source});
+
+event.target.reset();
 saveSession();
 renderResearch();
 toast('Research outline saved in this session.');
 });
 
-/* RECORD DOWNLOAD / DELETE */
-document.addEventListener('click',e=>{
-const download=e.target.closest('[data-download]');
+/* =========================================================
+   RECORD DOWNLOAD / DELETE
+========================================================= */
 
-if(download){
-const type=download.dataset.download;
-const id=download.dataset.id;
+document.addEventListener('click', event => {
+const downloadButton = event.target.closest('[data-download]');
 
-if(['posts','reports','projects','research'].includes(type)){
-downloadRecord(type,id);
+if(downloadButton){
+const type = downloadButton.dataset.download;
+const id = downloadButton.dataset.id;
+
+if(ALLOWED_RECORD_TYPES.includes(type)){
+downloadRecord(type, id);
 }
+return;
 }
 
-const del=e.target.closest('[data-delete]');
+const deleteButton = event.target.closest('[data-delete]');
 
-if(del){
-const type=del.dataset.delete;
-const id=del.dataset.id;
+if(deleteButton){
+const type = deleteButton.dataset.delete;
+const id = deleteButton.dataset.id;
 
-if(['posts','reports','projects','research'].includes(type)){
-deleteRecord(type,id);
+if(ALLOWED_RECORD_TYPES.includes(type)){
+deleteRecord(type, id);
 }
 }
 });
 
-/* DOWNLOAD ALL */
-$('downloadAll').addEventListener('click',()=>{
-const count=data.posts.length+data.reports.length+data.projects.length+data.research.length;
+/* =========================================================
+   DOWNLOAD ALL
+========================================================= */
 
-if(!count){
+$('downloadAll').addEventListener('click', () => {
+if(!totalRecords()){
 toast('There are no records to download yet.');
 return;
 }
 
-downloadJSON('blueconnect-backup-'+localDate()+'.json',{
-app:'EcoDrop BlueConnect',
-format:'BlueConnect workspace backup',
-version:2,
-exportedAt:new Date().toISOString(),
+downloadJSON(
+'blueconnect-backup-' + localDate() + '.json',
+{
+app: 'EcoDrop BlueConnect',
+format: 'BlueConnect workspace backup',
+version: 2,
+exportedAt: new Date().toISOString(),
 data
-});
+}
+);
 
 toast('Workspace backup download started.');
 });
 
-/* IMPORT AND REPLACE */
-$('importBtn').addEventListener('click',()=>{
+/* =========================================================
+   IMPORT AND REPLACE
+========================================================= */
+
+$('importBtn').addEventListener('click', () => {
 $('importFile').click();
 });
 
-$('importFile').addEventListener('change',async e=>{
-const file=e.target.files&&e.target.files[0];
+$('importFile').addEventListener('change', async event => {
+const file = event.target.files && event.target.files[0];
 if(!file)return;
 
 try{
-if(file.size>2*1024*1024){
+if(file.size > MAX_IMPORT_SIZE){
 throw new Error('File is too large. Maximum import size is 2 MB.');
 }
 
-const text=await file.text();
-const parsed=JSON.parse(text);
-const candidate=validateData(parsed.data||parsed);
+const fileText = await file.text();
+const parsed = JSON.parse(fileText);
+
+if(!isPlainObject(parsed)){
+throw new Error('The selected file is not a valid JSON object.');
+}
+
+if(parsed.app && parsed.app !== 'EcoDrop BlueConnect'){
+throw new Error('This backup belongs to a different application.');
+}
+
+const candidate = validateData(parsed.data || parsed);
 
 if(!candidate){
-throw new Error('This is not a valid BlueConnect backup.');
+throw new Error('Invalid BlueConnect backup. Check its record structure and field values.');
 }
 
-if(!confirm('Replace ALL current workspace records with the imported backup? This cannot be undone unless you downloaded a backup first.')){
-return;
-}
+const count =
+candidate.posts.length +
+candidate.reports.length +
+candidate.projects.length +
+candidate.research.length;
 
-data=candidate;
+const proceed = count === 0
+? confirm('The selected backup contains no records. Replace your current workspace with an empty workspace?')
+: confirm('Replace ALL current workspace records with the imported backup? This cannot be undone unless you downloaded a backup first.');
+
+if(!proceed)return;
+
+data = candidate;
 saveSession();
 renderAll();
 toast('Workspace replaced successfully.');
 
 }catch(error){
-toast(error.message||'Could not import this file.');
+toast(error.message || 'Could not import this file.');
 }finally{
-e.target.value='';
+event.target.value = '';
 }
 });
 
-/* CLEAR ALL */
-$('clearAll').addEventListener('click',()=>{
-const count=data.posts.length+data.reports.length+data.projects.length+data.research.length;
+/* =========================================================
+   CLEAR ALL
+========================================================= */
 
-if(!count){
+$('clearAll').addEventListener('click', () => {
+if(!totalRecords()){
 toast('Workspace is already empty.');
 return;
 }
 
-if(!confirm('Clear every post, report, project and research record in this workspace? Download a backup first if needed.')){
-return;
-}
+const confirmed = confirm(
+'Clear every post, report, project and research record in this workspace? Download a backup first if needed.'
+);
 
-data=emptyData();
+if(!confirmed)return;
+
+data = emptyData();
 saveSession();
 renderAll();
 toast('Workspace cleared.');
 });
 
-/* IMAGE GALLERY */
-function openImage(src,alt,title,description){
-$('modalImage').src=src;
-$('modalImage').alt=alt;
-$('modalTitle').textContent=title;
-$('modalDescription').textContent=description;
+/* =========================================================
+   IMAGE GALLERY
+========================================================= */
+
+function openImage(src, alt, title, description){
+if(!src)return;
+
+modalPreviousFocus = document.activeElement;
+
+$('modalImage').src = src;
+$('modalImage').alt = alt || 'Selected marine discovery';
+$('modalTitle').textContent = title || 'Marine Discovery';
+$('modalDescription').textContent = description || '';
+
 $('imageModal').classList.add('open');
 $('closeModal').focus();
 }
 
-$('oceanGallery').addEventListener('click',e=>{
-/* Do not open the modal when a visitor clicks an image-source link. */
-if(e.target.closest('a'))return;
+$('oceanGallery').addEventListener('click', event => {
+if(event.target.closest('a'))return;
 
-const card=e.target.closest('.gallery-card');
+const card = event.target.closest('.gallery-card');
 if(!card)return;
 
-const img=card.querySelector('img');
-if(!img || !img.src)return;
+const image = card.querySelector('img');
+if(!image || image.dataset.failed === 'true')return;
 
-openImage(img.src,img.alt,card.dataset.title,card.dataset.description);
+openImage(
+image.src,
+image.alt,
+card.dataset.title,
+card.dataset.description
+);
 });
 
-$('oceanGallery').addEventListener('keydown',e=>{
-if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('gallery-card')){
-e.preventDefault();
-e.target.click();
+$('oceanGallery').addEventListener('keydown', event => {
+if(
+(event.key === 'Enter' || event.key === ' ') &&
+event.target.classList.contains('gallery-card')
+){
+event.preventDefault();
+event.target.click();
 }
 });
 
-/* IMAGE ERROR FALLBACK */
-document.querySelectorAll('.gallery-card img').forEach(img=>{
-img.addEventListener('error',()=>{
-if(img.dataset.failed==='true')return;
-img.dataset.failed='true';
-img.style.display='none';
+/* IMAGE LOAD ERROR FALLBACK */
 
-const fallback=document.createElement('div');
-fallback.className='image-unavailable';
-fallback.textContent='This photograph could not be loaded. Open the image-source link below to view the original.';
-img.parentElement.insertBefore(fallback,img.nextSibling);
+document.querySelectorAll('.gallery-card img').forEach(image => {
+image.addEventListener('error', () => {
+if(image.dataset.failed === 'true')return;
+
+image.dataset.failed = 'true';
+image.style.display = 'none';
+
+const fallback = document.createElement('div');
+fallback.className = 'image-unavailable';
+fallback.textContent = 'This photograph could not be loaded. Open the image-source link below to view the original.';
+
+image.parentElement.insertBefore(fallback, image.nextSibling);
 });
 });
+
+/* =========================================================
+   MODAL CONTROLS
+========================================================= */
 
 function closeImageModal(){
+if(!$('imageModal').classList.contains('open'))return;
+
 $('imageModal').classList.remove('open');
-$('modalImage').src='';
+$('modalImage').src = '';
+
+if(
+modalPreviousFocus &&
+typeof modalPreviousFocus.focus === 'function' &&
+document.contains(modalPreviousFocus)
+){
+modalPreviousFocus.focus();
 }
 
-$('closeModal').addEventListener('click',closeImageModal);
+modalPreviousFocus = null;
+}
 
-$('imageModal').addEventListener('click',e=>{
-if(e.target===$('imageModal'))closeImageModal();
+$('closeModal').addEventListener('click', closeImageModal);
+
+$('imageModal').addEventListener('click', event => {
+if(event.target === $('imageModal')){
+closeImageModal();
+}
 });
 
-document.addEventListener('keydown',e=>{
-if(e.key==='Escape')closeImageModal();
+$('imageModal').addEventListener('keydown', event => {
+if(event.key !== 'Tab')return;
+
+const focusable = Array.from(
+$('imageModal').querySelectorAll(
+'button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])'
+)
+).filter(element => element.offsetParent !== null);
+
+if(!focusable.length)return;
+
+const first = focusable[0];
+const last = focusable[focusable.length - 1];
+
+if(event.shiftKey && document.activeElement === first){
+event.preventDefault();
+last.focus();
+}else if(!event.shiftKey && document.activeElement === last){
+event.preventDefault();
+first.focus();
+}
 });
 
-/* PERSONAL IMAGE PREVIEW */
-$('imageUpload').addEventListener('change',e=>{
-const files=Array.from(e.target.files||[]);
-const preview=$('uploadPreview');
-preview.innerHTML='';
+document.addEventListener('keydown', event => {
+if(event.key === 'Escape')closeImageModal();
+});
 
-let accepted=0;
+/* =========================================================
+   PERSONAL IMAGE PREVIEW
+   Android-friendly image validation:
+   - Accept standard image MIME types.
+   - If Android returns an empty or generic MIME type,
+     use the file extension as a fallback.
+   - Reject explicitly non-image MIME types.
+========================================================= */
 
-files.forEach(file=>{
-if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){
-return;
+function isSupportedImage(file){
+if(!file || typeof file.name !== 'string')return false;
+
+if(!file.size || file.size > MAX_IMAGE_SIZE)return false;
+
+const allowedMimeTypes = [
+'image/jpeg',
+'image/png',
+'image/webp',
+'image/gif'
+];
+
+const mime = String(file.type || '').toLowerCase().trim();
+
+if(allowedMimeTypes.includes(mime)){
+return true;
 }
 
-if(file.size>5*1024*1024){
-toast('An image exceeded the 5 MB limit and was skipped.');
-return;
+/* Some Android gallery providers return a generic MIME type. */
+if(mime !== '' && mime !== 'application/octet-stream'){
+return false;
 }
 
-const url=URL.createObjectURL(file);
-temporaryImageURLs.push(url);
-accepted++;
+const extension = file.name
+.split('.')
+.pop()
+.toLowerCase();
 
-const img=document.createElement('img');
-img.src=url;
-img.alt='Your marine observation image preview';
+const allowedExtensions = [
+'jpg',
+'jpeg',
+'png',
+'webp',
+'gif'
+];
 
-img.addEventListener('click',()=>{
+return allowedExtensions.includes(extension);
+}
+
+function clearImagePreviews(){
+temporaryImageURLs.forEach(url => {
+URL.revokeObjectURL(url);
+});
+
+temporaryImageURLs.clear();
+$('uploadPreview').innerHTML = '';
+}
+
+function showUploadStatus(message){
+$('uploadStatus').textContent = message;
+}
+
+function addImagePreview(file){
+const url = URL.createObjectURL(file);
+temporaryImageURLs.add(url);
+
+const image = document.createElement('img');
+
+image.alt = 'Your marine observation image preview';
+image.loading = 'lazy';
+image.tabIndex = 0;
+
+image.addEventListener('load', () => {
+image.dataset.loaded = 'true';
+});
+
+image.addEventListener('error', () => {
+image.dataset.failed = 'true';
+image.style.display = 'none';
+
+const message = document.createElement('p');
+message.className = 'muted small';
+message.textContent = 'This selected image could not be previewed by the browser.';
+
+image.parentElement.appendChild(message);
+
+URL.revokeObjectURL(url);
+temporaryImageURLs.delete(url);
+});
+
+image.addEventListener('click', () => {
+if(image.dataset.failed === 'true')return;
+
 openImage(
 url,
-img.alt,
+image.alt,
 'My Marine Discovery',
 'Temporary preview only. This image has not been uploaded or saved.'
 );
 });
 
-preview.appendChild(img);
+image.addEventListener('keydown', event => {
+if(event.key === 'Enter' || event.key === ' '){
+event.preventDefault();
+image.click();
+}
 });
 
-if(accepted){
-toast('Temporary image previews created. Nothing was uploaded.');
-}else if(files.length){
-toast('No supported images were selected.');
+image.src = url;
+$('uploadPreview').appendChild(image);
 }
 
-e.target.value='';
+$('imageUpload').addEventListener('change', event => {
+const input = event.currentTarget;
+const files = Array.from(input.files || []);
+
+clearImagePreviews();
+
+if(files.length === 0){
+showUploadStatus('No image file was returned by the device picker. Please try selecting the image again.');
+toast('No image was received. If this continues in the editor preview, its file picker may not be passing the selected file to the page.');
+return;
+}
+
+let accepted = 0;
+let skipped = 0;
+
+files.forEach(file => {
+if(!isSupportedImage(file)){
+skipped++;
+return;
+}
+
+addImagePreview(file);
+accepted++;
 });
 
-window.addEventListener('pagehide',()=>{
-temporaryImageURLs.forEach(url=>URL.revokeObjectURL(url));
+if(accepted > 0){
+const message = accepted + ' image preview(s) ready.' +
+(skipped ? ' ' + skipped + ' file(s) skipped.' : '') +
+' Images remain on this page only.';
+
+showUploadStatus(message);
+toast(message);
+}else{
+const message = 'No supported images were found. Choose a JPG, PNG, WebP or GIF image under 5 MB.';
+showUploadStatus(message);
+toast(message);
+}
+
+/* Clearing the value allows the same image to be selected again later. */
+input.value = '';
 });
 
-/* INITIALIZE */
+/* =========================================================
+   PAGE CLEANUP
+========================================================= */
+
+window.addEventListener('pagehide', () => {
+temporaryImageURLs.forEach(url => URL.revokeObjectURL(url));
+temporaryImageURLs.clear();
+});
+
+/* =========================================================
+   RENDER ALL
+========================================================= */
+
 function renderAll(){
 renderPosts();
 renderReports();
@@ -1125,10 +2065,15 @@ renderProjects();
 renderResearch();
 }
 
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
 loadSession();
 renderAll();
 
 })();
 </script>
+
 </body>
 </html>

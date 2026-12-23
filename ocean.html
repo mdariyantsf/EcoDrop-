@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06151b">
 <meta name="description" content="BluePulse is a global ocean intelligence platform for marine awareness, environmental learning and evidence-based ocean action.">
-<title>bluepluse | Global Ocean Intelligence</title>
+<title>BluePulse | Global Ocean Intelligence</title>
 
 <style>
 :root{
@@ -40,7 +40,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{
   outline-offset:3px;
 }
 
-/* SHARED HEADER: TWO DISTINCT NAVIGATION BARS */
 .site-header{
   position:sticky;
   top:0;
@@ -109,9 +108,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
   padding:8px 11px;
   border-radius:9px;
 }
-.modulebar{
-  background:rgba(7,26,33,.92);
-}
+.modulebar{background:rgba(7,26,33,.92)}
 .modulewrap{
   max-width:1250px;
   margin:auto;
@@ -149,7 +146,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 }
 .module-number{opacity:.75;font-size:10px}
 
-/* GENERAL LAYOUT */
 .container{max-width:1180px;margin:auto;padding:0 22px}
 .hero{
   padding:76px 0 46px;
@@ -337,7 +333,6 @@ input:focus{
   letter-spacing:-.8px;
   overflow-wrap:anywhere;
 }
-.metric .unit{font-size:11px;color:var(--muted);font-weight:500}
 .metric .note{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.5}
 .data-meta{
   display:flex;
@@ -367,6 +362,11 @@ input:focus{
   margin-top:17px;
 }
 .notice strong{color:var(--text)}
+.notice a{
+  color:var(--cyan);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
 .grid3{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -458,7 +458,6 @@ footer{
   white-space:nowrap;border:0;
 }
 
-/* RESPONSIVE DESIGN */
 @media(max-width:850px){
   .navlinks{
     display:none;
@@ -520,10 +519,7 @@ footer{
 
 <body>
 
-<!-- SHARED SITE HEADER -->
 <header class="site-header">
-
-  <!-- MAIN WEBSITE NAVIGATION: ONLY THREE LINKS -->
   <div class="topbar">
     <div class="navwrap">
       <a class="brand" href="index.html" aria-label="BluePulse home">
@@ -549,7 +545,6 @@ footer{
     </div>
   </div>
 
-  <!-- BLUEPULSE MODULE NAVIGATION: FIVE SEPARATE MODULES -->
   <div class="modulebar">
     <div class="modulewrap">
       <nav class="modulenav" aria-label="BluePulse module navigation">
@@ -575,7 +570,6 @@ footer{
 
 <main>
 
-<!-- HERO -->
 <section class="hero">
   <div class="container hero-content">
     <div class="eyebrow">SDG 14 · Life Below Water · Global Platform</div>
@@ -600,7 +594,6 @@ footer{
   </div>
 </section>
 
-<!-- GLOBAL MARINE EXPLORER -->
 <section class="section" id="explorer">
   <div class="container">
 
@@ -637,11 +630,7 @@ footer{
             </button>
           </div>
 
-          <div
-            class="results"
-            id="searchResults"
-            aria-live="polite">
-          </div>
+          <div class="results" id="searchResults" aria-live="polite"></div>
 
           <div class="statusline" id="searchStatus" role="status">
             Search for a city, island, coastal region or country.
@@ -690,7 +679,6 @@ footer{
 
       </div>
 
-      <!-- GLOBAL OCEAN SHORTCUTS -->
       <div class="notice">
         <strong>Global ocean shortcuts:</strong>
         Select a major ocean or sea to explore a representative point.
@@ -757,10 +745,9 @@ footer{
       </div>
     </div>
 
-    <!-- MARINE FORECAST -->
     <div class="section-head" style="margin-top:30px">
       <div>
-        <div class="eyebrow">Marine Forecast</div>
+        <div class="eyebrow">Marine Conditions</div>
         <h2 id="locationTitle">Select an ocean location</h2>
         <p id="locationDescription">
           Choose a global location above to request available marine forecast data.
@@ -803,22 +790,36 @@ footer{
 
     <div class="data-meta">
       <span id="coordinatesLabel">Coordinates: not selected</span>
-      <span id="updatedLabel">Forecast time: —</span>
+      <span id="updatedLabel">Data time: —</span>
       <span>Source: Open-Meteo Marine API</span>
     </div>
 
     <div class="notice">
       <strong>Scientific note:</strong>
-      These values are model-based marine forecast data, not direct ocean
-      sensor measurements. Coverage and available variables vary by location.
-      Wave height, temperature and current speed do not measure plastic
-      pollution, water cleanliness or biodiversity.
+      These values are model-based marine conditions and forecasts,
+      not direct ocean sensor measurements. Coverage and available
+      variables vary by location. Wave height, temperature and current
+      speed do not measure plastic pollution, water cleanliness or biodiversity.
+    </div>
+
+    <div class="notice">
+      <strong>Data attribution:</strong>
+      Marine data is provided through the Open-Meteo Marine API.
+      Underlying model providers may vary by variable and location and
+      can include
+      <a href="https://marine.copernicus.eu/" target="_blank" rel="noopener noreferrer">Copernicus Marine</a>,
+      <a href="https://www.ecmwf.int/" target="_blank" rel="noopener noreferrer">ECMWF</a>,
+      <a href="https://www.noaa.gov/" target="_blank" rel="noopener noreferrer">NOAA</a>
+      and
+      <a href="https://www.dwd.de/" target="_blank" rel="noopener noreferrer">DWD</a>.
+      Consult the
+      <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener noreferrer">official API documentation</a>
+      for model information and attribution requirements.
     </div>
 
   </div>
 </section>
 
-<!-- OCEAN CHALLENGES -->
 <section class="section" id="challenges">
   <div class="container">
 
@@ -899,7 +900,6 @@ footer{
   </div>
 </section>
 
-<!-- SDG 14 -->
 <section class="section" id="sdg">
   <div class="container">
 
@@ -957,7 +957,6 @@ footer{
   </div>
 </section>
 
-<!-- FIVE MODULES -->
 <section class="section" id="action">
   <div class="container">
 
@@ -1031,7 +1030,6 @@ footer{
   </div>
 </section>
 
-<!-- TRUSTED SOURCES -->
 <section class="section" id="sources">
   <div class="container">
 
@@ -1154,34 +1152,35 @@ document.querySelectorAll("#navlinks a").forEach(link => {
 /* APPLICATION STATE */
 let currentLocation = null;
 let requestSequence = 0;
+let searchSequence = 0;
 
 const metricDefinitions = [
   {
     icon:"🌡️",
     name:"Sea Surface Temperature",
     key:"sea_surface_temperature",
-    unit:"°C",
+    fallbackUnit:"°C",
     digits:1
   },
   {
     icon:"🌊",
     name:"Wave Height",
     key:"wave_height",
-    unit:"m",
+    fallbackUnit:"m",
     digits:2
   },
   {
     icon:"⏱️",
     name:"Wave Period",
     key:"wave_period",
-    unit:"s",
+    fallbackUnit:"s",
     digits:1
   },
   {
     icon:"🧭",
     name:"Ocean Current Velocity",
     key:"ocean_current_velocity",
-    unit:"m/s",
+    fallbackUnit:"m/s",
     digits:2
   }
 ];
@@ -1212,14 +1211,68 @@ function formatNumber(value, digits=1) {
     : null;
 }
 
+/*
+  Find the hourly forecast timestamp closest to now.
+
+  Open-Meteo timestamps are requested with timezone=auto.
+  Date.parse handles the returned ISO-style timestamps when
+  timezone offsets are included. If a timestamp cannot be parsed,
+  it is ignored rather than silently selected.
+*/
+function findNearestHourlyIndex(times) {
+  if (!Array.isArray(times) || !times.length) return -1;
+
+  const now = Date.now();
+  let nearestIndex = -1;
+  let smallestDifference = Infinity;
+
+  times.forEach((time, index) => {
+    const timestamp = Date.parse(time);
+
+    if (!Number.isFinite(timestamp)) return;
+
+    const difference = Math.abs(timestamp - now);
+
+    if (difference < smallestDifference) {
+      smallestDifference = difference;
+      nearestIndex = index;
+    }
+  });
+
+  return nearestIndex;
+}
+
 /* METRIC DISPLAY */
-function renderMetricCards(data, index) {
+function renderMetricCards(data, hourlyIndex) {
   const container = $("metrics");
   container.replaceChildren();
 
+  const current = data.current || {};
+  const hourly = data.hourly || {};
+  const currentUnits = data.current_units || {};
+  const hourlyUnits = data.hourly_units || {};
+
   metricDefinitions.forEach(item => {
-    const values = data.hourly?.[item.key];
-    const value = values?.[index];
+    const currentValue = current[item.key];
+    const hourlyValues = hourly[item.key];
+
+    const hasCurrentValue = Number.isFinite(currentValue);
+    const hourlyValue =
+      Array.isArray(hourlyValues) && hourlyIndex >= 0
+        ? hourlyValues[hourlyIndex]
+        : null;
+
+    const hasHourlyValue = Number.isFinite(hourlyValue);
+
+    const value = hasCurrentValue
+      ? currentValue
+      : hasHourlyValue
+        ? hourlyValue
+        : null;
+
+    const unit = hasCurrentValue
+      ? (currentUnits[item.key] || item.fallbackUnit)
+      : (hourlyUnits[item.key] || item.fallbackUnit);
 
     const card = document.createElement("div");
     card.className = "metric";
@@ -1240,8 +1293,11 @@ function renderMetricCards(data, index) {
 
     if (Number.isFinite(value)) {
       number.textContent =
-        formatNumber(value, item.digits) + " " + item.unit;
-      note.textContent = "Available forecast value";
+        formatNumber(value, item.digits) + " " + unit;
+
+      note.textContent = hasCurrentValue
+        ? "Current model-based condition"
+        : "Nearest available hourly forecast";
     } else {
       number.textContent = "Unavailable";
       note.textContent = "No value returned for this variable";
@@ -1303,7 +1359,7 @@ function renderLoadingCards() {
 
     const note = document.createElement("div");
     note.className = "note";
-    note.textContent = "Requesting forecast data";
+    note.textContent = "Requesting marine data";
 
     card.append(icon, name, value, note);
     container.appendChild(card);
@@ -1323,7 +1379,7 @@ function showLocation(name, country, lat, lon) {
     name + (country ? ", " + country : "");
 
   $("locationDescription").textContent =
-    "Marine forecast request for the selected global coordinates.";
+    "Marine conditions request for the selected global coordinates.";
 
   $("coordinatesLabel").textContent =
     "Coordinates: " + lat.toFixed(4) + ", " + lon.toFixed(4);
@@ -1342,6 +1398,8 @@ async function searchGlobalLocation() {
     setStatus("Enter at least two characters to search.", "error");
     return;
   }
+
+  const thisSearch = ++searchSequence;
 
   $("searchResults").replaceChildren();
 
@@ -1370,6 +1428,9 @@ async function searchGlobalLocation() {
     }
 
     const data = await response.json();
+
+    if (thisSearch !== searchSequence) return;
+
     const results = Array.isArray(data.results) ? data.results : [];
 
     if (!results.length) {
@@ -1417,7 +1478,7 @@ async function searchGlobalLocation() {
         );
 
         setStatus(
-          "Location selected. Requesting marine forecast...",
+          "Location selected. Requesting marine data...",
           "success"
         );
       });
@@ -1426,17 +1487,21 @@ async function searchGlobalLocation() {
     });
 
   } catch (error) {
+    if (thisSearch !== searchSequence) return;
+
     setStatus(
       "Could not search locations. Check your internet connection and try again.",
       "error"
     );
   } finally {
-    searchButton.disabled = false;
-    searchButton.textContent = "Search";
+    if (thisSearch === searchSequence) {
+      searchButton.disabled = false;
+      searchButton.textContent = "Search";
+    }
   }
 }
 
-/* MARINE FORECAST API */
+/* MARINE API REQUEST */
 async function loadMarineData(lat, lon) {
   if (!validCoordinates(lat, lon)) {
     setStatus("Invalid coordinates. Please check your input.", "error");
@@ -1445,8 +1510,8 @@ async function loadMarineData(lat, lon) {
 
   const thisRequest = ++requestSequence;
 
-  $("dataStatus").textContent = "Loading forecast...";
-  $("updatedLabel").textContent = "Forecast time: loading";
+  $("dataStatus").textContent = "Loading marine data...";
+  $("updatedLabel").textContent = "Data time: loading";
   $("metrics").classList.add("loading");
 
   renderLoadingCards();
@@ -1456,10 +1521,16 @@ async function loadMarineData(lat, lon) {
       "https://marine-api.open-meteo.com/v1/marine"
     );
 
+    const variables = metricDefinitions
+      .map(item => item.key)
+      .join(",");
+
     url.search = new URLSearchParams({
       latitude: String(lat),
       longitude: String(lon),
-      hourly: metricDefinitions.map(item => item.key).join(","),
+      current: variables,
+      hourly: variables,
+      wind_speed_unit: "ms",
       forecast_days: "3",
       timezone: "auto"
     });
@@ -1476,43 +1547,57 @@ async function loadMarineData(lat, lon) {
 
     if (!response.ok || data.error) {
       throw new Error(
-        data.reason || "Marine forecast unavailable for this location."
+        data.reason || "Marine data unavailable for this location."
       );
     }
-
-    const times = data.hourly?.time;
-
-    if (!Array.isArray(times) || !times.length) {
-      throw new Error(
-        "No forecast time series was returned for this location."
-      );
-    }
-
-    /*
-      Open-Meteo returns timestamps in the requested API timezone.
-      We deliberately use the first returned forecast timestamp rather
-      than comparing timezone-naive strings with the device's local clock.
-      This avoids incorrect time selection across different time zones.
-    */
-    const index = 0;
 
     if (thisRequest !== requestSequence) return;
 
-    renderMetricCards(data, index);
+    const times = data.hourly?.time;
+    const nearestIndex = findNearestHourlyIndex(times);
 
-    $("dataStatus").textContent = "Forecast loaded";
+    const currentTime = data.current?.time;
+    const hasAnyCurrentValue = metricDefinitions.some(item =>
+      Number.isFinite(data.current?.[item.key])
+    );
 
-    $("updatedLabel").textContent =
-      "First available forecast time: " +
-      times[index] +
-      " · API local time";
+    const hasAnyHourlyValue = metricDefinitions.some(item => {
+      const values = data.hourly?.[item.key];
+
+      return Array.isArray(values) &&
+        nearestIndex >= 0 &&
+        Number.isFinite(values[nearestIndex]);
+    });
+
+    if (!hasAnyCurrentValue && !hasAnyHourlyValue) {
+      throw new Error(
+        "No usable marine values were returned for this location."
+      );
+    }
+
+    renderMetricCards(data, nearestIndex);
+
+    $("dataStatus").textContent = "Marine data loaded";
+
+    if (hasAnyCurrentValue && currentTime) {
+      $("updatedLabel").textContent =
+        "Current conditions time: " + currentTime +
+        " · API local time";
+    } else if (nearestIndex >= 0) {
+      $("updatedLabel").textContent =
+        "Nearest available forecast: " + times[nearestIndex] +
+        " · API local time";
+    } else {
+      $("updatedLabel").textContent = "Data time: unavailable";
+    }
 
     $("locationDescription").textContent =
-      "Marine forecast information returned for the selected coordinates. " +
-      "The displayed values correspond to the first available forecast time.";
+      "Marine model data returned for the selected coordinates. " +
+      "Each variable uses current conditions when available; " +
+      "otherwise the nearest available hourly forecast is displayed.";
 
     setStatus(
-      "Marine forecast loaded. Review the availability of each variable.",
+      "Marine data loaded. Individual variables may use current conditions or hourly forecast values.",
       "success"
     );
 
@@ -1522,10 +1607,10 @@ async function loadMarineData(lat, lon) {
     renderUnavailableCards();
 
     $("dataStatus").textContent = "Data unavailable";
-    $("updatedLabel").textContent = "Forecast time: not available";
+    $("updatedLabel").textContent = "Data time: not available";
 
     $("locationDescription").textContent =
-      "The marine API did not provide forecast data for this location. " +
+      "The marine API did not provide usable data for this location. " +
       "This does not mean the ocean is safe or unsafe.";
 
     setStatus(

@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
+
+<meta name="description" content="Estimate monthly emissions from electricity use and transport with EcoDrop's transparent climate impact calculator.">
 
 <title>Climate Impact Calculator | EcoDrop</title>
 
@@ -16,13 +19,22 @@
   --muted:#718078;
   --border:#e2ece5;
   --bg:#ffffff;
+  --panel:#f7fbf8;
   --shadow:0 8px 28px rgba(16,70,43,.07);
+  --orange:#b66a1c;
+  --blue:#2563a8;
+  --purple:#7254b5;
 }
 
 *{
   margin:0;
   padding:0;
   box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:130px;
 }
 
 body{
@@ -113,7 +125,7 @@ header{
 }
 
 .hero{
-  padding:48px 20px;
+  padding:52px 20px;
   text-align:center;
   background:linear-gradient(135deg,#e0f7e9,#f5fcf7);
 }
@@ -140,7 +152,7 @@ header{
 }
 
 .hero p{
-  max-width:700px;
+  max-width:720px;
   margin:auto;
   color:#617269;
   font-size:15px;
@@ -156,7 +168,7 @@ header{
   background:#fff;
   border:1px solid var(--border);
   border-radius:17px;
-  padding:23px;
+  padding:24px;
   margin:20px 0;
   box-shadow:var(--shadow);
 }
@@ -189,7 +201,7 @@ header{
 }
 
 .field{
-  margin:15px 0;
+  margin:17px 0;
 }
 
 .field label{
@@ -203,7 +215,8 @@ header{
   display:block;
   color:var(--muted);
   font-size:11px;
-  margin-top:5px;
+  margin-top:6px;
+  line-height:1.6;
 }
 
 input,select{
@@ -228,7 +241,7 @@ button{
   background:var(--green);
   color:#fff;
   padding:14px 20px;
-  font-size:15px;
+  font-size:14px;
   font-weight:800;
   cursor:pointer;
   transition:.2s;
@@ -236,6 +249,11 @@ button{
 
 button:hover{
   background:var(--dark);
+}
+
+button:focus-visible{
+  outline:3px solid rgba(21,148,91,.35);
+  outline-offset:3px;
 }
 
 button.secondary{
@@ -252,11 +270,23 @@ button.secondary:hover{
   display:flex;
   gap:10px;
   flex-wrap:wrap;
-  margin-top:18px;
+  margin-top:20px;
 }
 
 .button-row button{
   flex:1;
+  min-width:150px;
+}
+
+.error{
+  display:none;
+  background:#fff2f2;
+  border:1px solid #f0d0d0;
+  border-radius:10px;
+  color:#a33d3d;
+  padding:12px;
+  font-size:13px;
+  margin-top:15px;
 }
 
 .results{
@@ -271,6 +301,7 @@ button.secondary:hover{
   border-radius:14px;
   background:#f3fbf6;
   border:1px solid #e0efe5;
+  min-width:0;
 }
 
 .result.orange{
@@ -295,7 +326,7 @@ button.secondary:hover{
 }
 
 .result-value{
-  font-size:27px;
+  font-size:clamp(21px,4vw,27px);
   font-weight:800;
   color:var(--dark);
   margin-top:5px;
@@ -303,15 +334,15 @@ button.secondary:hover{
 }
 
 .result.orange .result-value{
-  color:#b66a1c;
+  color:var(--orange);
 }
 
 .result.blue .result-value{
-  color:#2563a8;
+  color:var(--blue);
 }
 
 .result.purple .result-value{
-  color:#7254b5;
+  color:var(--purple);
 }
 
 .result-description{
@@ -321,12 +352,18 @@ button.secondary:hover{
 }
 
 .breakdown{
-  margin-top:17px;
+  margin-top:20px;
+}
+
+.breakdown h3{
+  font-size:16px;
+  margin-bottom:8px;
 }
 
 .breakdown-row{
   display:flex;
   justify-content:space-between;
+  align-items:flex-start;
   gap:15px;
   padding:12px 0;
   border-bottom:1px solid var(--border);
@@ -337,9 +374,59 @@ button.secondary:hover{
   border-bottom:0;
 }
 
+.breakdown-row span{
+  color:#68776e;
+}
+
 .breakdown-row strong{
   color:var(--dark);
   text-align:right;
+  overflow-wrap:anywhere;
+}
+
+.contribution{
+  margin-top:20px;
+}
+
+.contribution h3{
+  font-size:16px;
+  margin-bottom:13px;
+}
+
+.bar-item{
+  margin:14px 0;
+}
+
+.bar-heading{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+.bar-heading strong{
+  color:var(--dark);
+}
+
+.bar-track{
+  width:100%;
+  height:10px;
+  background:#edf2ee;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar-fill{
+  height:100%;
+  width:0;
+  border-radius:20px;
+  background:var(--green);
+  transition:width .5s ease;
+}
+
+.bar-fill.transport{
+  background:#3982c9;
 }
 
 .note{
@@ -364,17 +451,6 @@ button.secondary:hover{
   margin-top:15px;
 }
 
-.error{
-  display:none;
-  background:#fff2f2;
-  border:1px solid #f0d0d0;
-  border-radius:10px;
-  color:#a33d3d;
-  padding:12px;
-  font-size:13px;
-  margin-top:15px;
-}
-
 .advice-list{
   padding-left:20px;
   color:#53665a;
@@ -383,6 +459,20 @@ button.secondary:hover{
 
 .advice-list li{
   margin:9px 0;
+}
+
+.formula{
+  background:#f7fbf8;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  margin:12px 0;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.formula strong{
+  color:var(--dark);
 }
 
 footer{
@@ -398,6 +488,7 @@ footer strong{
 }
 
 @media(max-width:650px){
+
   .header-inner{
     flex-direction:column;
     align-items:flex-start;
@@ -431,6 +522,19 @@ footer strong{
   .header-inner{
     padding:13px 15px;
   }
+
+  .breakdown-row{
+    font-size:12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -438,7 +542,6 @@ footer strong{
 <body>
 
 <header>
-
   <div class="header-inner">
 
     <a class="logo" href="index.html">
@@ -446,7 +549,7 @@ footer strong{
       EcoDrop
     </a>
 
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="explore.html">Explore</a>
       <a href="founder.html">Meet the Founder</a>
@@ -454,16 +557,15 @@ footer strong{
 
   </div>
 
-  <nav class="tabs">
+  <nav class="tabs" aria-label="Climate navigation">
     <a href="climate.html">Knowledge</a>
     <a href="ai.html">AI Climate Lab</a>
     <a href="map.html">Climate Map</a>
-    <a href="calculator.html" class="active">Calculator</a>
+    <a href="calculator.html" class="active" aria-current="page">Calculator</a>
     <a href="simulator.html">Simulator</a>
     <a href="game.html">Climate Game</a>
     <a href="business.html">Business Model</a>
   </nav>
-
 </header>
 
 <section class="hero">
@@ -476,7 +578,7 @@ footer strong{
 
   <p>
     Estimate selected monthly carbon emissions, understand
-    your environmental footprint, and explore practical
+    your activity-level footprint, and explore practical
     ways to support climate action.
   </p>
 
@@ -489,17 +591,15 @@ footer strong{
     <h2>How to Use</h2>
 
     <p class="subtitle">
-      Follow these steps to calculate an educational estimate
-      of your monthly carbon emissions.
+      Enter your activity data and emission factors to calculate
+      a transparent estimate of selected monthly emissions.
     </p>
 
     <div class="grid">
-
       <div class="step">① Select Your Country</div>
       <div class="step">② Enter Electricity Usage</div>
       <div class="step">③ Enter Transport Distance</div>
-      <div class="step">④ Calculate Your Impact</div>
-
+      <div class="step">④ Review Your Results</div>
     </div>
 
   </section>
@@ -509,13 +609,14 @@ footer strong{
     <h2>Personal Carbon Footprint Inputs</h2>
 
     <p class="subtitle">
-      Enter your estimated monthly household electricity usage
-      and personal transport distance.
+      This calculator combines household electricity emissions
+      with transport activity emissions. These categories may
+      represent different reporting boundaries.
     </p>
 
     <div class="field">
 
-      <label for="country">Country</label>
+      <label for="country">Country or Reporting Location</label>
 
       <select id="country">
         <option value="Bangladesh">Bangladesh</option>
@@ -531,23 +632,32 @@ footer strong{
       </select>
 
       <small>
-        Country selection is for reporting context. It does not
-        automatically change the emission factors below.
+        This selection identifies your reporting location only.
+        It does not automatically select a country-specific
+        electricity emission factor.
       </small>
 
     </div>
 
     <div class="field">
 
-      <label for="elec">Monthly Electricity Usage (kWh)</label>
+      <label for="elec">
+        Monthly Household Electricity Usage (kWh)
+      </label>
 
       <input
         id="elec"
         type="number"
         min="0"
         step="any"
+        inputmode="decimal"
         placeholder="Example: 150"
       >
+
+      <small>
+        Enter the total electricity used by your household
+        during one month, as shown on your electricity bill.
+      </small>
 
     </div>
 
@@ -562,35 +672,65 @@ footer strong{
         type="number"
         min="0"
         step="any"
+        inputmode="decimal"
         value="0.42"
       >
 
       <small>
-        Example assumption: 0.42. This is not a verified
-        country-specific grid factor. Replace it with an
-        appropriate official factor when available.
+        Default: 0.42 kg CO₂e/kWh. This is an illustrative
+        assumption, not a verified current Bangladesh grid
+        emission factor. Replace it with a documented factor
+        appropriate to your electricity system and reporting year.
       </small>
 
     </div>
 
     <div class="field">
 
-      <label for="trans">Monthly Transport Distance (km)</label>
+      <label for="trans">
+        Monthly Transport Distance (km)
+      </label>
 
       <input
         id="trans"
         type="number"
         min="0"
         step="any"
+        inputmode="decimal"
         placeholder="Example: 200"
       >
+
+      <small id="distanceHelp">
+        Enter your personal passenger distance or the total
+        distance travelled by a vehicle, depending on the
+        transport calculation basis selected below.
+      </small>
+
+    </div>
+
+    <div class="field">
+
+      <label for="transportBasis">
+        Transport Distance Basis
+      </label>
+
+      <select id="transportBasis">
+        <option value="passenger">Passenger-kilometres (personal travel)</option>
+        <option value="vehicle">Vehicle-kilometres (total vehicle travel)</option>
+      </select>
+
+      <small id="basisHelp">
+        Passenger-kilometres represent the distance travelled
+        by one passenger. For example, one passenger travelling
+        10 km represents 10 passenger-km.
+      </small>
 
     </div>
 
     <div class="field">
 
       <label for="transportFactor">
-        Transport Emission Factor (kg CO₂e/km)
+        Transport Emission Factor (kg CO₂e per km)
       </label>
 
       <input
@@ -598,32 +738,38 @@ footer strong{
         type="number"
         min="0"
         step="any"
+        inputmode="decimal"
         value="0.18"
       >
 
-      <small>
-        Example assumption: 0.18. Actual emissions depend on
-        vehicle type, fuel, occupancy and operating conditions.
+      <small id="transportFactorHelp">
+        Default: 0.18 kg CO₂e per passenger-km. This is an
+        illustrative assumption, not a verified factor for
+        every vehicle or transport mode. Use a factor with
+        the same distance basis selected above.
       </small>
 
     </div>
 
     <div class="field">
 
-      <label for="plastic">Monthly Plastic Waste (kg)</label>
+      <label for="plastic">
+        Monthly Plastic Waste (kg)
+      </label>
 
       <input
         id="plastic"
         type="number"
         min="0"
         step="any"
+        inputmode="decimal"
         placeholder="Example: 3"
       >
 
       <small>
-        Plastic waste is reported separately. It is not added
-        to the CO₂ total because its life-cycle emissions depend
-        on material type and waste treatment.
+        Enter the approximate plastic waste generated in one
+        month. It is reported separately and is not included
+        in the CO₂e total.
       </small>
 
     </div>
@@ -640,11 +786,16 @@ footer strong{
 
     </div>
 
-    <div class="error" id="errorBox" role="alert"></div>
+    <div
+      class="error"
+      id="errorBox"
+      role="alert"
+      aria-live="assertive"
+    ></div>
 
   </section>
 
-  <section class="card" id="resultsSection">
+  <section class="card" id="resultsSection" aria-live="polite">
 
     <h2>Climate Impact Dashboard</h2>
 
@@ -666,7 +817,7 @@ footer strong{
         <div class="result-label">Electricity Emissions</div>
         <div class="result-value" id="electricityResult">--</div>
         <div class="result-description">
-          Based on your electricity input and selected factor
+          Calculated from household electricity usage
         </div>
       </div>
 
@@ -674,7 +825,7 @@ footer strong{
         <div class="result-label">Transport Emissions</div>
         <div class="result-value" id="transportResult">--</div>
         <div class="result-description">
-          Based on your transport distance and selected factor
+          Calculated using the selected distance basis
         </div>
       </div>
 
@@ -690,18 +841,35 @@ footer strong{
 
     <div class="breakdown">
 
+      <h3>Calculation Details</h3>
+
       <div class="breakdown-row">
         <span>Selected country</span>
         <strong id="countryResult">--</strong>
       </div>
 
       <div class="breakdown-row">
-        <span>Electricity factor used</span>
+        <span>Monthly electricity usage</span>
+        <strong id="electricityUsageResult">--</strong>
+      </div>
+
+      <div class="breakdown-row">
+        <span>Electricity emission factor</span>
         <strong id="electricityFactorResult">--</strong>
       </div>
 
       <div class="breakdown-row">
-        <span>Transport factor used</span>
+        <span>Monthly transport distance</span>
+        <strong id="transportUsageResult">--</strong>
+      </div>
+
+      <div class="breakdown-row">
+        <span>Transport calculation basis</span>
+        <strong id="transportBasisResult">--</strong>
+      </div>
+
+      <div class="breakdown-row">
+        <span>Transport emission factor</span>
         <strong id="transportFactorResult">--</strong>
       </div>
 
@@ -712,12 +880,65 @@ footer strong{
 
     </div>
 
+    <div class="contribution">
+
+      <h3>Emission Contribution</h3>
+
+      <div class="bar-item">
+
+        <div class="bar-heading">
+          <span>Electricity</span>
+          <strong id="electricityShare">--</strong>
+        </div>
+
+        <div
+          class="bar-track"
+          role="progressbar"
+          aria-label="Electricity contribution"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="electricityProgress"
+        >
+          <div class="bar-fill" id="electricityBar"></div>
+        </div>
+
+      </div>
+
+      <div class="bar-item">
+
+        <div class="bar-heading">
+          <span>Transport</span>
+          <strong id="transportShare">--</strong>
+        </div>
+
+        <div
+          class="bar-track"
+          role="progressbar"
+          aria-label="Transport contribution"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="transportProgress"
+        >
+          <div class="bar-fill transport" id="transportBar"></div>
+        </div>
+
+      </div>
+
+    </div>
+
     <div class="note">
+
       <strong>How to interpret this result:</strong>
+
       This is an estimate of emissions from the two selected
-      activities only. It is not your complete personal or
-      household carbon footprint. Other sources such as food,
-      heating, purchases and services are not included.
+      activities only. It is not a complete personal or
+      household carbon footprint.
+
+      Other sources such as food, heating, purchases, services
+      and waste treatment are not included in the CO₂e total.
+
     </div>
 
   </section>
@@ -739,7 +960,7 @@ footer strong{
 
       <li>
         Walk, cycle or use public transport for suitable
-        short journeys when safe and practical.
+        journeys when safe and practical.
       </li>
 
       <li>
@@ -771,26 +992,36 @@ footer strong{
     <h2>Scientific Methodology</h2>
 
     <p class="subtitle">
-      Understand how this calculator estimates emissions.
+      Understand the calculation boundaries and assumptions.
     </p>
 
-    <div class="note">
+    <div class="formula">
 
-      <strong>Electricity emissions:</strong><br>
+      <strong>1. Electricity emissions</strong>
+
+      <br>
 
       Monthly electricity usage (kWh) × electricity emission
       factor (kg CO₂e/kWh).
 
-      <br><br>
+    </div>
 
-      <strong>Transport emissions:</strong><br>
+    <div class="formula">
 
-      Monthly transport distance (km) × transport emission
-      factor (kg CO₂e/km).
+      <strong>2. Transport emissions</strong>
 
-      <br><br>
+      <br>
 
-      <strong>Estimated total:</strong><br>
+      Monthly distance (km) × transport emission factor
+      (kg CO₂e/km).
+
+    </div>
+
+    <div class="formula">
+
+      <strong>3. Estimated combined emissions</strong>
+
+      <br>
 
       Electricity emissions + transport emissions.
 
@@ -798,21 +1029,40 @@ footer strong{
 
     <div class="warning">
 
-      <strong>Important scientific limitation:</strong><br>
+      <strong>Important scientific limitations:</strong>
 
-      The default factors are illustrative assumptions carried
-      over from the original calculator, not verified official
-      values for every country or transport type.
+      <br><br>
 
-      For accurate reporting, use appropriate country-specific
-      electricity factors and transport factors with documented
-      sources, boundaries and units.
+      • Emission factors are user-editable assumptions.
+      The default values are illustrative, not verified
+      official country-specific factors.
 
-      Plastic waste is excluded from the CO₂e total because
-      its emissions depend on the material and its full
-      life-cycle and disposal pathway.
+      <br><br>
 
-      No tree-offset estimate is provided because carbon
+      • The electricity calculation represents household
+      electricity usage. It should not be interpreted as
+      an individual share unless household usage is allocated
+      appropriately.
+
+      <br><br>
+
+      • The transport factor must match the selected basis.
+      Passenger-km and vehicle-km factors are not interchangeable.
+
+      <br><br>
+
+      • Transport emissions can vary with vehicle type,
+      fuel, occupancy, energy source and calculation boundary.
+
+      <br><br>
+
+      • Plastic waste is excluded from the CO₂e total because
+      its emissions depend on material composition, production,
+      collection, recycling and disposal pathways.
+
+      <br><br>
+
+      • No tree-offset estimate is provided because carbon
       sequestration varies by species, age, location and time.
 
     </div>
@@ -822,17 +1072,21 @@ footer strong{
 </main>
 
 <footer>
+
   <strong>EcoDrop</strong> · SDG 13 — Climate Action
+
   <br>
+
   Created by Ariyan Tausif
+
 </footer>
 
 <script>
 "use strict";
 
-/* --------------------------------
+/* =================================
    ELEMENT REFERENCES
---------------------------------- */
+================================= */
 
 const elecInput = document.getElementById("elec");
 const transInput = document.getElementById("trans");
@@ -844,65 +1098,188 @@ const electricityFactorInput =
 const transportFactorInput =
   document.getElementById("transportFactor");
 
-const countryInput = document.getElementById("country");
+const countryInput =
+  document.getElementById("country");
 
-const errorBox = document.getElementById("errorBox");
+const transportBasisInput =
+  document.getElementById("transportBasis");
 
-/* --------------------------------
+const errorBox =
+  document.getElementById("errorBox");
+
+
+/* =================================
    NUMBER VALIDATION
---------------------------------- */
+================================= */
 
-function readNumber(input,label){
+function readNumber(input, label){
 
   const raw = input.value.trim();
 
-  if(raw===""){
+  if(raw === ""){
     return 0;
   }
 
   const value = Number(raw);
 
-  if(!Number.isFinite(value) || value<0){
+  if(
+    !Number.isFinite(value) ||
+    value < 0
+  ){
+
     throw new Error(
-      label + " must be a valid number equal to or greater than zero."
+      label +
+      " must be a valid number equal to or greater than zero."
     );
+
   }
 
   return value;
 }
 
-/* --------------------------------
-   FORMATTING
---------------------------------- */
+
+/* =================================
+   NUMBER FORMATTING
+================================= */
 
 function formatNumber(value){
 
-  return value.toLocaleString("en-US",{
+  return new Intl.NumberFormat("en-US",{
     minimumFractionDigits:2,
     maximumFractionDigits:2
-  });
+  }).format(value);
 
 }
 
-/* --------------------------------
+
+/* =================================
+   TRANSPORT BASIS UI
+================================= */
+
+function updateTransportBasis(){
+
+  const basis = transportBasisInput.value;
+
+  const help =
+    document.getElementById("basisHelp");
+
+  const factorHelp =
+    document.getElementById("transportFactorHelp");
+
+  const factorLabel =
+    document.querySelector('label[for="transportFactor"]');
+
+  if(basis === "vehicle"){
+
+    help.textContent =
+      "Vehicle-kilometres represent the total distance travelled by the vehicle, regardless of how many passengers are inside.";
+
+    factorLabel.textContent =
+      "Transport Emission Factor (kg CO₂e/vehicle-km)";
+
+    factorHelp.textContent =
+      "Use a documented vehicle-km factor that matches the vehicle type, fuel and calculation boundary. The current default of 0.18 is only an illustrative starting assumption.";
+
+  }else{
+
+    help.textContent =
+      "Passenger-kilometres represent the distance travelled by one passenger. For example, one passenger travelling 10 km represents 10 passenger-km.";
+
+    factorLabel.textContent =
+      "Transport Emission Factor (kg CO₂e/passenger-km)";
+
+    factorHelp.textContent =
+      "Default: 0.18 kg CO₂e per passenger-km. This is an illustrative assumption, not a verified factor for every transport mode. Use a documented factor matching this distance basis.";
+
+  }
+
+}
+
+
+/* =================================
+   PROGRESS BAR UPDATE
+================================= */
+
+function updateContribution(
+  electricityEmissions,
+  transportEmissions,
+  total
+){
+
+  let electricityPercentage = 0;
+  let transportPercentage = 0;
+
+  if(total > 0){
+
+    electricityPercentage =
+      (electricityEmissions / total) * 100;
+
+    transportPercentage =
+      (transportEmissions / total) * 100;
+
+  }
+
+  electricityPercentage =
+    Math.max(0,Math.min(100,electricityPercentage));
+
+  transportPercentage =
+    Math.max(0,Math.min(100,transportPercentage));
+
+  document.getElementById("electricityBar").style.width =
+    electricityPercentage + "%";
+
+  document.getElementById("transportBar").style.width =
+    transportPercentage + "%";
+
+  document.getElementById("electricityShare").textContent =
+    formatNumber(electricityPercentage) + "%";
+
+  document.getElementById("transportShare").textContent =
+    formatNumber(transportPercentage) + "%";
+
+  document.getElementById("electricityProgress")
+    .setAttribute(
+      "aria-valuenow",
+      electricityPercentage.toFixed(2)
+    );
+
+  document.getElementById("transportProgress")
+    .setAttribute(
+      "aria-valuenow",
+      transportPercentage.toFixed(2)
+    );
+
+}
+
+
+/* =================================
    CALCULATION
---------------------------------- */
+================================= */
 
 function calculateImpact(){
 
-  errorBox.style.display="none";
-  errorBox.textContent="";
+  errorBox.style.display = "none";
+  errorBox.textContent = "";
 
   try{
 
     const electricity =
-      readNumber(elecInput,"Electricity usage");
+      readNumber(
+        elecInput,
+        "Electricity usage"
+      );
 
     const transport =
-      readNumber(transInput,"Transport distance");
+      readNumber(
+        transInput,
+        "Transport distance"
+      );
 
     const plastic =
-      readNumber(plasticInput,"Plastic waste");
+      readNumber(
+        plasticInput,
+        "Plastic waste"
+      );
 
     const electricityFactor =
       readNumber(
@@ -916,6 +1293,17 @@ function calculateImpact(){
         "Transport emission factor"
       );
 
+    if(
+      !Number.isFinite(electricity * electricityFactor) ||
+      !Number.isFinite(transport * transportFactor)
+    ){
+
+      throw new Error(
+        "The entered values are too large to calculate safely. Please check your inputs."
+      );
+
+    }
+
     const electricityEmissions =
       electricity * electricityFactor;
 
@@ -925,9 +1313,30 @@ function calculateImpact(){
     const total =
       electricityEmissions + transportEmissions;
 
+    if(!Number.isFinite(total)){
+
+      throw new Error(
+        "The combined result is outside the supported calculation range."
+      );
+
+    }
+
     const country = countryInput.value;
 
-    /* DISPLAY RESULTS */
+    const basis = transportBasisInput.value;
+
+    const basisLabel =
+      basis === "vehicle"
+        ? "Vehicle-kilometres"
+        : "Passenger-kilometres";
+
+    const factorUnit =
+      basis === "vehicle"
+        ? "kg CO₂e/vehicle-km"
+        : "kg CO₂e/passenger-km";
+
+
+    /* RESULT CARDS */
 
     document.getElementById("totalResult").textContent =
       formatNumber(total) + " kg CO₂e";
@@ -941,17 +1350,45 @@ function calculateImpact(){
     document.getElementById("plasticResult").textContent =
       formatNumber(plastic) + " kg";
 
+
+    /* CALCULATION DETAILS */
+
     document.getElementById("countryResult").textContent =
       country;
+
+    document.getElementById("electricityUsageResult").textContent =
+      formatNumber(electricity) + " kWh";
 
     document.getElementById("electricityFactorResult").textContent =
       formatNumber(electricityFactor) + " kg CO₂e/kWh";
 
+    document.getElementById("transportUsageResult").textContent =
+      formatNumber(transport) + " km";
+
+    document.getElementById("transportBasisResult").textContent =
+      basisLabel;
+
     document.getElementById("transportFactorResult").textContent =
-      formatNumber(transportFactor) + " kg CO₂e/km";
+      formatNumber(transportFactor) + " " + factorUnit;
+
+
+    /* CONTRIBUTION */
+
+    updateContribution(
+      electricityEmissions,
+      transportEmissions,
+      total
+    );
+
+
+    /* RESULT SUMMARY */
 
     document.getElementById("resultSubtitle").textContent =
-      "Estimated monthly results for " + country + ".";
+      "Estimated monthly results for " + country +
+      ". These results include electricity and transport only.";
+
+
+    /* DISPLAY RESULTS */
 
     document.getElementById("resultsSection")
       .scrollIntoView({
@@ -961,54 +1398,94 @@ function calculateImpact(){
 
   }catch(error){
 
-    errorBox.textContent = error.message;
-    errorBox.style.display = "block";
+    errorBox.textContent =
+      error.message;
+
+    errorBox.style.display =
+      "block";
+
+    errorBox.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
 
   }
 
 }
 
-/* --------------------------------
+
+/* =================================
    RESET
---------------------------------- */
+================================= */
 
 function resetCalculator(){
 
-  elecInput.value="";
-  transInput.value="";
-  plasticInput.value="";
+  elecInput.value = "";
+  transInput.value = "";
+  plasticInput.value = "";
 
-  electricityFactorInput.value="0.42";
-  transportFactorInput.value="0.18";
+  electricityFactorInput.value = "0.42";
+  transportFactorInput.value = "0.18";
 
-  countryInput.value="Bangladesh";
+  countryInput.value = "Bangladesh";
+  transportBasisInput.value = "passenger";
 
-  document.getElementById("totalResult").textContent="--";
-  document.getElementById("electricityResult").textContent="--";
-  document.getElementById("transportResult").textContent="--";
-  document.getElementById("plasticResult").textContent="--";
+  document.getElementById("totalResult").textContent = "--";
+  document.getElementById("electricityResult").textContent = "--";
+  document.getElementById("transportResult").textContent = "--";
+  document.getElementById("plasticResult").textContent = "--";
 
-  document.getElementById("countryResult").textContent="--";
-  document.getElementById("electricityFactorResult").textContent="--";
-  document.getElementById("transportFactorResult").textContent="--";
+  document.getElementById("countryResult").textContent = "--";
+
+  document.getElementById("electricityUsageResult").textContent = "--";
+  document.getElementById("electricityFactorResult").textContent = "--";
+
+  document.getElementById("transportUsageResult").textContent = "--";
+  document.getElementById("transportBasisResult").textContent = "--";
+  document.getElementById("transportFactorResult").textContent = "--";
+
+  document.getElementById("electricityShare").textContent = "--";
+  document.getElementById("transportShare").textContent = "--";
+
+  document.getElementById("electricityBar").style.width = "0%";
+  document.getElementById("transportBar").style.width = "0%";
+
+  document.getElementById("electricityProgress")
+    .setAttribute("aria-valuenow","0");
+
+  document.getElementById("transportProgress")
+    .setAttribute("aria-valuenow","0");
 
   document.getElementById("resultSubtitle").textContent =
     "Your results will appear here after calculation.";
 
-  errorBox.textContent="";
-  errorBox.style.display="none";
+  errorBox.textContent = "";
+  errorBox.style.display = "none";
+
+  updateTransportBasis();
 
 }
 
-/* --------------------------------
-   BUTTON EVENTS
---------------------------------- */
+
+/* =================================
+   EVENT LISTENERS
+================================= */
 
 document.getElementById("calculateBtn")
   .addEventListener("click",calculateImpact);
 
 document.getElementById("resetBtn")
   .addEventListener("click",resetCalculator);
+
+transportBasisInput
+  .addEventListener("change",updateTransportBasis);
+
+
+/* =================================
+   INITIALIZATION
+================================= */
+
+updateTransportBasis();
 
 </script>
 
